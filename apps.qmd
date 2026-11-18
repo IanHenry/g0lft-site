@@ -41,6 +41,7 @@ circuit again from a nodal analysis: the readings update, the waveforms redraw,
 the working underneath substitutes the new values, and the charge moving round
 the schematic changes speed to match the current in each branch.
 
-The pages work offline once loaded, and are meant to sit alongside a course and
-the books rather than replace them. Tuned circuits and semiconductors are up so
-far, with further syllabus groups to come.
+The pages work offline once loaded. They sit alongside the free
+[amateur radio training course](https://course.g0lft.org) and the books rather than
+replacing them. Pages so far: tuned circuits (2H), semiconductors (2I) and sampling
+(2F), with further syllabus groups to come.

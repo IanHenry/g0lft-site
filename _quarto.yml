@@ -24,6 +24,8 @@ website:
         href: projects.qmd
       - text: Apps
         href: apps.qmd
+      - text: Training
+        href: https://course.g0lft.org
       - text: Blog
         href: blog.qmd
       - text: Thinking
