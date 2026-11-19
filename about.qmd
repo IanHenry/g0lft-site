@@ -11,7 +11,7 @@ I discovered amateur radio by chance in April 2025 and progressed through the Fo
 
 My interests centre on digital modes, SDR, and the theory that sits behind modern amateur radio practice. I spend a lot of time working with modes such as FT8 and JS8, [experimenting with packet radio](projects/gb7cam.qmd), and [building or configuring SDR-based systems](projects.qmd). I’m equally interested in how people learn these technologies and how we explain complex ideas clearly.
 
-Alongside operating, I’m passionate about teaching, training, and helping others enjoy the hobby, particularly by demystifying the underlying concepts rather than focusing only on procedures or equipment.
+Alongside operating, I’m passionate about teaching, training, and helping others enjoy the hobby, particularly by demystifying the underlying concepts rather than focusing only on procedures or equipment. I’m happy to give talks or run tutorials for clubs and groups; the [Talks & Publications](talks.qmd) page has the details.
 
 That runs through everything here: writing that explains *why* things work rather than only how, and [projects](projects.qmd) that try to make the invisible parts of radio visible. The [home page](index.qmd) lists the sections of the site.
 

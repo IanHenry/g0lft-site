@@ -9,8 +9,24 @@ Writing and speaking on amateur radio, digital modes, and the theory behind
 them. I'm particularly interested in explaining *why* things work rather than
 only how, and in finding the parallels between radio and other technical fields.
 
-If you'd like me to speak to your club or group, contact details are in the
-footer.
+## Invite me
+
+I'm happy to give talks, run tutorials and help with training, online or in
+person within reach of Cambridge. Recent subjects include FT8 and weak-signal
+decoding, I and Q and how an SDR sees a signal, and the free
+[licence course](https://course.g0lft.org) and [Bench Test](https://bench.g0lft.org)
+pages on this site.
+
+For a club or group, that might be:
+
+- a talk for a club evening or a convention;
+- exam tutorials or revision sessions for Foundation, Intermediate or Full
+  candidates;
+- help running a licence course with the material at
+  [course.g0lft.org](https://course.g0lft.org).
+
+Email [ian@g0lft.org](mailto:ian@g0lft.org) with what you have in mind and a
+rough date.
 
 ## Publications
 
