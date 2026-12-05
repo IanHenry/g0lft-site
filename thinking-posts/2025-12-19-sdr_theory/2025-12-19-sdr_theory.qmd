@@ -1,22 +1,183 @@
 ---
-title: "Why SDRs Are Great Teaching Tools"
+title: "What your SDR sees: I and Q in pictures"
 date: 2025-12-19
-categories: [SDR, Teaching]
-description: "Exploring how software-defined radios help in learning radio theory."
+date-modified: 2026-12-05
+author: "Ian Henry, G0LFT"
+categories: [SDR, IQ, DSP, Teaching]
+description: "A wave is the shadow of something rotating. From that one picture: what I and Q are, why every modern radio uses them, and why each mode draws a shape of its own."
+image: ./images/shapes.svg
+format:
+  html:
+    toc: true
 ---
 
-## Introduction
+# What your SDR sees: I and Q in pictures
 
-Software-defined radios (SDRs) are not just tools for communication—they are powerful platforms for teaching the underlying theory of radio systems.  
+*Rewritten in December 2026. This page started as a short note on why SDRs are
+good teaching tools. It now holds the argument of my talk, Making the invisible
+visible, which I gave at CDARC and at the RSGB Convention in 2026.*
 
-### Benefits for Learning
+Your radio thinks in I and Q and will not show you. Almost every modern receiver
+turns what arrives at the aerial into two streams of numbers, called I and Q, and
+everything you see and hear is worked out from them: the waterfall, the audio,
+the decoded text. This post builds them up from one picture, with very little
+mathematics.
 
-- Immediate feedback: you can see signals in real time.  
-- Experimentation: easily test modulation, filters, and antennas.  
-- Visualisation: spectrum displays make abstract concepts tangible.  
+The figures on this page are drawings and simulations I made for the post. For
+real signals off the air, see
+[broadcast FM](../2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.qmd) and
+[an FM repeater](../2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.qmd),
+or open [Signal Explorer](../../apps/signal-explorer/index.qmd) and move the
+controls yourself.
 
-### Conclusion
+## A wave is a shadow
 
-Treating SDRs as learning spaces allows students to connect theory to practice quickly and safely.
+When you think of a radio wave you probably picture a sine wave going up and
+down. Try another picture. An arrow turns steadily, like the valve on a car
+wheel. Put a light above it and watch the shadow of its tip on the ground. The
+shadow slides out, comes back through the middle, goes out the other side and
+comes back again. Plot where the shadow is as time passes and you have drawn a
+sine wave.
+
+![An arrow turning at a steady rate, and the shadow of its tip plotted against time.](images/shadow.svg)
+
+So the wave is what you get when you look at a rotation from one side. The arrow
+has a name, a phasor, but the picture matters more than the word.
+
+## One shadow is not enough
+
+Here is the catch. Turn the arrow the other way and the shadow does exactly the
+same thing.
+
+![Two arrows turning opposite ways throw the same shadow.](images/ambiguity.svg)
+
+From the shadow alone you cannot tell which way the arrow is turning. In radio
+that direction matters: it is the difference between upper and lower sideband. A
+single measurement of a wave has lost it.
+
+There is another way to say the same thing. An ordinary wave, the kind you see
+on an oscilloscope, behaves like two arrows turning opposite ways at once. Their
+up and down parts cancel, and you only ever see the sum along one line. It
+cannot tell you its direction because it contains both.
+
+## A second shadow settles it
+
+The answer is to look from two directions, ninety degrees apart. Keep the first
+shadow and add a second one, on a wall at right angles to the floor.
+
+![One arrow with two shadows. Turning anticlockwise and clockwise, the first shadow is the same and the second is upside down.](images/second-shadow.svg)
+
+Now the two directions look different. The first shadow is the same either way,
+and the second one flips. With both shadows you know everything about the arrow:
+how long it is, where it is pointing, which way it is turning and how fast.
+
+The first shadow is called **I**, for in-phase. The second is called **Q**, for
+quadrature, which only means ninety degrees. I is a cosine and Q is a sine: two
+shadows of one rotation. Together they are complete, and nothing has been lost.
+
+## Why your radio does this
+
+A software-defined radio makes these two shadows on purpose. In the classic
+arrangement the incoming signal is split in two, and each half is mixed with a
+copy of the local oscillator, the two copies ninety degrees apart. Each half is
+then filtered and digitised, and out come two streams of samples, I and Q. A
+radio that digitises straight from the aerial does the same job in arithmetic
+after the converter. Either way the result is the same two streams, and the
+waterfall you already use is calculated from them.
+
+Tuning matters here. Tune to 7.100 MHz and the radio in effect subtracts
+7.100 MHz from everything it hears, so a carrier exactly on your frequency stops
+turning and sits still. The centre of an IQ plot is the frequency you are tuned
+to, and how fast something turns around it is how far it is from that frequency.
+That is why a sideband signal on 14 MHz and one on 21 MHz look the same.
+
+## Reading an IQ plot
+
+Plot I across and Q up, one dot for each sample, and you are looking straight
+down the axis of the rotation.
+
+![A point on the IQ plane. Its distance from the centre is amplitude, its angle is phase, and how fast it goes round is frequency.](images/reading.svg){width=420}
+
+There are three things to read, in this order:
+
+- **Distance** from the centre is amplitude.
+- **Angle** is phase.
+- **How fast it goes round** is frequency, measured from where you are tuned.
+
+Four pictures give you the vocabulary for everything else.
+
+![No signal, a carrier tuned exactly, the same carrier tuned slightly off, and CW. Simulated.](images/vocabulary.svg)
+
+- **No signal.** Noise in the receiver is a cloud at the centre. The size of the
+  cloud is your noise floor, and every signal has to compete with it.
+- **A carrier, tuned exactly.** One dot, sitting still. How far out it sits is how
+  strong it is.
+- **The same carrier, tuned slightly off.** Even a fraction of a hertz makes the
+  dot creep round in a circle. The slower it turns, the closer you are.
+- **CW.** The carrier is keyed on and off. Key down, the dot is out at the
+  carrier's distance. Key up, it drops back into the noise at the centre. This is
+  on-off keying, the simplest digital modulation there is.
+
+## Every mode has a shape
+
+That is the whole toolkit. A transmitter can change three things about its
+arrow: its length, its rate of turn and its angle. Each mode is a choice among
+those three, and each choice draws a shape.
+
+![Six modes as IQ plots: FM, AM, SSB voice, BPSK, QPSK and 16-QAM. Simulated.](images/shapes.svg)
+
+- **FM** keeps the amplitude constant and changes the frequency, so the dot stays
+  at one distance and runs round a **ring**. The two posts on
+  [broadcast FM](../2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.qmd)
+  and
+  [a repeater](../2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.qmd)
+  show the ring in real captures.
+- **AM** changes the amplitude and leaves the phase alone, so the dot moves in and
+  out along one **line**. It looks as if it is breathing.
+- **SSB** is the audio itself, moved up to radio frequency. A single tone is one
+  dot going round, one way for upper sideband and the other way for lower. This
+  is the one place where the direction of rotation is in plain sight. Speech is
+  hundreds of components at once, each turning at its own rate, so a voice fills
+  a **cloud** that swells on the vowels and collapses in the pauses.
+- **Digital modes** key one of the three. Keying the frequency, as RTTY does,
+  gives two rates of turn. Keying the phase gives **points**: two for BPSK, four
+  for QPSK, eight for 8PSK. Keying amplitude and phase together gives a **grid**:
+  16-QAM, 64-QAM and beyond.
+
+Noise decides how many points you can afford. Every received point is smeared by
+the noise cloud from the first of the four pictures. The closer the points are
+packed, the less noise it takes for one to be mistaken for its neighbour. Modes
+with few points get through in poor conditions, and modes with many points need a
+strong, clean signal.
+
+## See it move
+
+Each of these is a panel in Signal Explorer, with sliders for noise, tuning
+error and fading:
+[no signal](../../apps/signal-explorer/index.qmd#4a),
+[a carrier](../../apps/signal-explorer/index.qmd#4b),
+[CW](../../apps/signal-explorer/index.qmd#6a),
+[broadcast FM](../../apps/signal-explorer/index.qmd#5a),
+[broadcast AM](../../apps/signal-explorer/index.qmd#5c),
+[an upper sideband tone](../../apps/signal-explorer/index.qmd#5e),
+[a lower sideband tone](../../apps/signal-explorer/index.qmd#5f),
+[sideband voice](../../apps/signal-explorer/index.qmd#5i),
+[RTTY](../../apps/signal-explorer/index.qmd#6b),
+[BPSK](../../apps/signal-explorer/index.qmd#6d),
+[QPSK](../../apps/signal-explorer/index.qmd#6e) and
+[16-QAM](../../apps/signal-explorer/index.qmd#6g).
+
+To do it with your own receiver:
+
+- [Setup for IQ visualisation and digital signal processing](../../guides-posts/2026-05-10-visualising-iq-setup/2026-05-10-visualising-iq-setup.qmd),
+  which gets the whole toolchain running
+- [sdrconnect-iq-visualiser](https://github.com/IanHenry/sdrconnect-iq-visualiser),
+  an SDRconnect plug-in for IQ plots without the GNU Radio learning curve
+- [sdrplay-gnuradio-examples](https://github.com/IanHenry/sdrplay-gnuradio-examples),
+  GNU Radio flow graphs for capturing IQ from an SDRplay
+
+The same ground is covered in print in *Seeing signals: I and Q from first
+principles*, in RadCom for September 2026. The article and the talks are listed
+on the [Talks](../../talks.qmd) page.
 
 {{< include ../../_includes/_comments.md >}}

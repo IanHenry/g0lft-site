@@ -55,7 +55,7 @@ Getting a software-defined radio to hand over its raw samples.
 
 *Seeing signals*, RadCom, September 2026. What an SDR actually sees.
 
-[The article](talks.qmd#seeing-signals-i-and-q-from-first-principles) · [Signal Explorer](apps/signal-explorer/index.qmd)
+[The article](talks.qmd#seeing-signals-i-and-q-from-first-principles) · [In pictures](thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd) · [Signal Explorer](apps/signal-explorer/index.qmd)
 :::
 
 ::: {.stage}

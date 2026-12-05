@@ -120,7 +120,10 @@ def check_links() -> list[str]:
                 problems.append(f"{src.relative_to(SITE).as_posix()}: broken link {link!r}")
                 continue
             frag = unquote(parts.fragment)
-            if frag and target.suffix == ".html":
+            # Under apps/ a #fragment is read by the app itself (#5d opens a panel
+            # of Signal Explorer), so there is no element with that id to find.
+            in_app = target.relative_to(SITE).as_posix().startswith("apps/")
+            if frag and target.suffix == ".html" and not in_app:
                 page = cache.get(target) or cache.setdefault(target, parse(target))
                 if frag not in page.ids:
                     problems.append(f"{src.relative_to(SITE).as_posix()}: no #{frag} on {target.relative_to(SITE).as_posix()}")

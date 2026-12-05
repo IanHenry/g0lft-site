@@ -18,8 +18,12 @@ Modern software-defined radios (SDRs) do not deliver audio directly. Instead, th
 Representing a signal as IQ turns the radio waveform into a rotating vector in the complex plane. For signals with a carrier, this rotation is not an error but a fundamental part of the signal’s structure. By plotting these IQ samples directly, we can build visual intuition for how different modulations work, what changes, what stays the same, and where the information really lives.
 
 
-This post is the first in a short series  exploring what different radio signals look like in IQ space.  It begins with broadcast FM, moves on to narrowband FM and airband AM, and finishes with DAB, where the limits of time-domain IQ visualisation become clear.  In the future I may add posts around digital modes as IQ plots are especially good at investigating modulation patterns
-
+This post is the first of two worked examples from real captures. If I and Q are
+new to you, start with [What your SDR sees: I and Q in pictures](../2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd),
+which builds the idea up from scratch. The second example is
+[an FM repeater](../2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.qmd).
+You can also build a simulated version of the picture below in [Signal Explorer](../../apps/signal-explorer/index.qmd#5a) and push
+it around with the noise and tuning sliders.
 
 ## Broadcast FM in IQ Space
 
@@ -252,7 +256,7 @@ The audio-synchronised MP4 is included solely to illustrate how audio maps onto 
 
 ## What broadcast FM teaches us
 
-Broadcast FM establishes three ideas that will carry through the rest of this series:
+Broadcast FM establishes three ideas that carry through to every other mode:
 
 - IQ represents a rotating vector, not a static point
 - A visible carrier produces rotation

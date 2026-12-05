@@ -11,6 +11,9 @@ format:
 
 # Seeing an FM Repeater in IQ Space
 
+*This is the second of two worked examples. [What your SDR sees: I and Q in pictures](../2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd)
+builds the idea up from scratch, and [Signal Explorer](../../apps/signal-explorer/index.qmd#5b) has a simulated FM repeater to compare this capture with.*
+
 In the previous post we looked at broadcast FM, where a strong, continuous carrier produces a clean and steady pattern in IQ space. In this post, we’ll look at a narrowband FM repeater signal and see how the same underlying geometry appears in a much more dynamic, real-world setting.
 
 The capture shown here is from the **GB3PI** repeater, and includes silence, background noise, the repeater keying up, a spoken time announcement, and the carrier dropping again. Nothing about the modulation itself has changed, but the behaviour in IQ space becomes far richer.
@@ -252,6 +255,10 @@ being tidied up for release.*
 
 ## Where next
 
-So far, all the signals we’ve looked at have used frequency modulation and contained a clear carrier. In the next post, we’ll switch modulation entirely and look at airband AM, where the carrier remains but the information moves from rotation rate to amplitude, producing a very different picture in IQ space.
-
+So far, all the signals we have looked at have used frequency modulation and contained a
+clear carrier. The natural comparison is AM, where the carrier remains but the
+information moves from rotation rate to amplitude, and the ring becomes a line that
+breathes. You can see that in Signal Explorer, for [broadcast AM](../../apps/signal-explorer/index.qmd#5c) and for
+[airband AM](../../apps/signal-explorer/index.qmd#5d), and [What your SDR sees](../2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd) sets FM, AM, sideband and
+the digital modes side by side.
 {{< include ../../_includes/_comments.md >}}
