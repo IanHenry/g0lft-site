@@ -1,0 +1,188 @@
+---
+title: "An ON AIR sign that listens to the shack"
+description: "A 3D-printed, two-colour ON AIR sign with a XIAO ESP32-S3 inside, driven by the FLEX-8400 over MQTT."
+author: "Ian Henry, G0LFT"
+date: "2026-12-05"
+image: ./images/sign-white.png
+categories:
+  - Builds
+  - 3D Printing
+  - ESP32
+  - MQTT
+  - FlexRadio
+format:
+  html:
+    toc: true
+---
+
+# An ON AIR sign that listens to the shack
+
+![The bar sign lit white, its usual state. This is a drawing made from the sign's own artwork, not a photograph: photos will replace it.](images/sign-white.png)
+
+Whenever I key up, the family needs to know not to wander in and start a conversation. A
+switch on the wall gets forgotten, so this sign doesn't have one. It listens to the same MQTT
+feed the rest of my shack uses and changes colour by itself:
+
+| Colour | Meaning |
+|---|---|
+| **White** | All is well: the callsign is simply lit |
+| **Green** | SmartSDR is connected to the FLEX-8400 |
+| **Red** | On air (TUNE included) |
+| **Slow blue pulse** | Not connected: the sign can't hear the shack |
+
+I went through a phase of giving it more colours (amber for TUNE, purple while FT8 was
+running, cyan for the DMR hotspot, green blinks for PSK Reporter spots) and took them all out
+again. A sign is most useful when you can read it from the doorway without a key.
+
+::: {layout-ncol=3}
+![Green: SmartSDR is connected.](images/sign-green.png)
+
+![Red: on air.](images/sign-red.png)
+
+![Blue, pulsing slowly: the sign cannot hear the shack.](images/sign-blue.png)
+:::
+
+The same drawing in the other three colours.
+
+## The enclosure
+
+There are three versions from the same OpenSCAD model. I built the bar.
+
+| Version | Size (W × H × D) | LEDs (60/m strip) |
+|---|---|---|
+| Bar: logo left, divider, big ON AIR right | 240 × 64 × 46 mm | 12 |
+| Stack: full logo over ON AIR | 180 × 96 × 48 mm | 9 |
+| Tile: square, for beside a door | 110 × 110 × 46 mm | 5 |
+
+Each one is three printed parts and four screws. There's no glue and no tape.
+
+- **The body** prints front face down on a textured plate, so the bezel comes out with a nice
+  finish, and it needs no supports. The inside corners have a 14 mm radius, which leaves
+  solid corners for the screws, so there are no posts inside to get in the way.
+- **The front plate** drops into the body from the back and rests on a 2 mm lip behind the
+  bezel.
+- **The lid** is the chassis. The LED strip sits between two rails, the XIAO presses into a
+  pocket, the Wi-Fi antenna sticks flat beside it, and the USB cable weaves round two pegs, so
+  a tug pulls on the pegs and not the board. Eight ribs on the lid reach forward and press the
+  plate's edge 0.2 mm into the bezel when you screw the lid down, which clamps it with no
+  rattle. The ribs land on a part of the plate hidden behind the bezel, so they cast no
+  shadows.
+- **Four M2.5 machine screws** cut their own thread in the PLA. Stop at snug.
+
+![The lid from the inside, as the model draws it: the two rails for the LED strip, the pocket for the XIAO, the two cable pegs and the ribs that press the plate forward.](images/lid-inside.png)
+
+### The front plate
+
+The plate is the interesting part. It's a two-colour print, black and white, printed face
+down so the front is the smooth first layer:
+
+| Depth from the front | What's there |
+|---|---|
+| 0 – 0.6 mm | White artwork, flush with the black around it |
+| 0.6 – 1.0 mm | Black all round, with an open pocket behind each white shape |
+| 1.0 – 1.8 mm | A thin white rim round the edge only, hidden behind the bezel, for the lid ribs |
+
+The light only has to get through 0.6 mm of white, while the black stays a full millimetre
+deep so it doesn't glow. The LED strip sits about 38 mm behind the plate, which is far enough
+for the light to spread evenly without a diffuser. More on how I got there below.
+
+The model also exports each plate as a single 3MF with both colours locked in place, so the
+slicer can't shift one colour against the other.
+
+## The electronics
+
+![Wiring: XIAO 5V and GND to the strip, D0 through 330 Ω to DIN, 470 µF across 5V and GND](images/wiring.svg)
+
+| Part | Notes |
+|---|---|
+| Seeed XIAO ESP32-S3 Plus, with its antenna | The plain XIAO ESP32-S3 works too |
+| WS2812B strip, 60 LEDs/m | 12 LEDs (200 mm) for the bar |
+| 330 Ω resistor | In the data line |
+| 470 µF, 16 V electrolytic | Across 5 V and GND |
+| USB-C cable and a 5 V charger | It draws under an amp |
+
+The strip runs from the XIAO's 5 V pin, and the data comes from D0 (GPIO1) through the
+resistor. That's 3.3 V data into a 5 V strip, which is outside the WS2812B's spec on paper,
+but with a short lead it has been perfectly happy.
+
+The firmware is an Arduino sketch: PubSubClient for MQTT and Adafruit NeoPixel for the strip.
+Wi-Fi and broker passwords live in a separate `secrets.h` that git ignores. After the first
+USB flash, updates go over Wi-Fi.
+
+## How it knows you're on air
+
+My shack already has an MQTT broker on a Raspberry Pi, with a bridge talking to the
+FLEX-8400's TCP API. The bridge publishes:
+
+- `g0lft/rig/flex8400/tx`: `1` or `0`, sent the moment it changes and repeated every 2 s;
+- `g0lft/rig/flex8400/status`: `online` or `offline`, also set as the bridge's MQTT last will,
+  so it changes to `offline` if the bridge dies;
+- `g0lft/rig/flex8400/state`: JSON that includes the transmit slice.
+
+The sign has its own login, which can only read those topics and write its own status.
+
+A few rules keep it honest:
+
+- **It can't stick on red.** A `tx` of `1` only counts for 10 seconds, and the bridge repeats
+  it every 2, so if the bridge crashes mid-over the sign drops out of red on its own.
+- **If the bridge goes away,** its last will sets the rig to offline, and the sign goes back to
+  white.
+- **If the sign can't hear anything for 20 seconds,** or can't reach the broker, it pulses blue.
+- **Green comes from the radio's slices.** On a FLEX the slices belong to whichever GUI client
+  is connected, so they only exist while SmartSDR (or Maestro, or the iOS app) is running. If
+  the bridge's state shows a transmit slice, SmartSDR is up.
+
+## What I learned on the way
+
+**Matte white PLA is very opaque.** My first plate had 1.8 mm of white between the LEDs and the
+front: 1 mm of artwork plus a 0.8 mm diffuser layer behind the whole plate. Even at full red it
+was too dim. The strip is far enough back that it doesn't need a diffuser, so the backing went,
+and then the white letters were thinned to 0.6 mm, leaving a pocket behind each one. Basic or
+translucent white PLA would let through more again.
+
+**Removing the backing turned the blue letters green.** The original logo had "LFT" in light
+blue with a thin layer of black behind it. Once the white backing had gone, the LEDs shone
+straight through that thin black and tinted the blue. A piece of cardboard proved the point.
+The fix was simpler than more black: print everything that lights up in white. The whole
+callsign now glows evenly, and the plate is two colours instead of three, which is quicker to
+print.
+
+**Tall thin ribs don't survive a printer pause.** The ribs were 1.6 mm thick and 38 mm tall, and
+two snapped off after a print error. They're now 2.4 mm with a small brace at the base,
+stepping down to 1.6 mm only for the last 3 mm that touches the plate, so the contact still
+hides behind the bezel. On a lid that's already printed, superglue or a 38 mm strip of craft
+foam where the rib was does the same job.
+
+**ESP32 Wi-Fi power saving adds lag.** The sign was noticeably slower to go red than another
+MQTT device in the shack. By default the ESP32 dozes between the router's beacons, and pings to
+it varied from 7 to 219 ms. `WiFi.setSleep(false)` brought that down to a steady 4–6 ms, and
+redrawing the LEDs as soon as the `tx` message arrives did the rest. It now changes the instant
+the radio does.
+
+**Don't let USB logging block.** On the ESP32-S3's built-in USB, serial writes can wait when
+nothing on the PC is reading. Logging every MQTT message was adding delay. The sign now only
+logs changes, and never waits on the port.
+
+**Two nozzles, two positions.** On a dual-nozzle printer, the slicer's "auto" filament grouping
+can put black and white on different nozzles to save purging. Any error in the nozzle offset
+then shifts the white against the black. Putting both colours on the same nozzle fixes it.
+
+**Test patterns should keep Wi-Fi.** I flashed a quick colour-cycle test with no Wi-Fi in it,
+and then needed the USB cable again to put the real firmware back. Any test build now keeps
+over-the-air updates running.
+
+## Running it all the time
+
+It's on permanently. Red runs at full brightness, but white, which it shows most of the time,
+runs at about 60%: easy on the eye, and it keeps the heat in the closed PLA box down. On white
+it draws roughly half an amp at 5 V, comfortably within any USB charger. After a power cut, a
+Wi-Fi drop or a broker restart, it recovers by itself.
+
+## Files
+
+The enclosure model (OpenSCAD, with the STLs and the 3MF front plates), the firmware and
+a step-by-step electronics guide are not online yet. I will link them here when they are.
+
+73, Ian G0LFT
+
+{{< include ../../_includes/_comments.md >}}
