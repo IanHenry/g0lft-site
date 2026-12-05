@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-55dafd1c916ec4cb4cdcca3101f4691d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1de9f340d2c1d21aac900cfcff1ec996.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-image','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-title','listing-description','listing-status','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
       searchColumns: ["listing-title","listing-author","listing-image","listing-description","listing-categories"],
     };
@@ -111,11 +111,12 @@ ul.task-list li input[type="checkbox"] {
 
 <!-- intentionally empty — GA is handled by _cookie_consent.html -->
 
+<link rel="icon" type="image/svg+xml" href="./images/mark.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
 <link rel="manifest" href="./images/site.webmanifest">
-<meta name="theme-color" content="#1ecbe1">
+<meta name="theme-color" content="#1f74bd">
 
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -158,46 +159,36 @@ window.Quarto = {
   <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo light-content">
+    <img src="./images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo dark-content">
+    </a>
+  </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
+    <a class="nav-link" href="./writing.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./apps.html"> 
+<span class="menu-text">Tools</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./projects.html" aria-current="page"> 
 <span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./apps.html"> 
-<span class="menu-text">Apps</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="https://course.g0lft.org"> 
-<span class="menu-text">Training</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./blog.html"> 
-<span class="menu-text">Blog</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./thinking.html"> 
-<span class="menu-text">Thinking</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./guides.html"> 
-<span class="menu-text">Guides</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./notebook.html"> 
-<span class="menu-text">Notebook</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./talks.html"> 
-<span class="menu-text">Talks &amp; Publications</span></a>
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./learn.html"> 
+<span class="menu-text">Learn</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
@@ -226,9 +217,8 @@ window.Quarto = {
 </header>
 
 
-<p><img src="images/main_logo.png" class="centered-image"></p>
-<section id="projects" class="level2">
-<h2 class="anchored" data-anchor-id="projects">Projects</h2>
+<section id="projects" class="level1">
+<h1>Projects</h1>
 <p>A home for the things I’m building around amateur radio: packet infrastructure, machine learning for signal identification, SDR experiments, and tools that make the underlying DSP visible.</p>
 <p>Each project has its own page describing what it is, why I built it, where it’s at now, and links to related writing. Some are live services, others are ongoing experiments and works in progress.</p>
 
@@ -238,7 +228,7 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
 <div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="WWFlc3UlMkNSZXBlYXRlcnMlMkNBdXRvbWF0aW9uJTJDQzRGTQ==" data-listing-file-modified-sort="1795058911110" data-listing-reading-time-sort="4" data-listing-word-count-sort="705">
+<div class="g-col-1" data-index="0" data-categories="WWFlc3UlMkNSZXBlYXRlcnMlMkNBdXRvbWF0aW9uJTJDQzRGTQ==" data-listing-file-modified-sort="1796486518104" data-listing-reading-time-sort="4" data-listing-word-count-sort="705">
 <a href="./projects/radio-memory-builder.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -262,37 +252,22 @@ Radio Memory Builder
 <div class="card-text listing-description">
 <p>Generating organised memory-channel files for Yaesu FT5D and FTM-310 radios from the RSGB repeater list.</p>
 </div>
+<table class="card-other-values">
+
+<tbody><tr>
+<td>
+Status
+</td>
+<td class="status">
+Working
+</td>
+</tr>
+
+</tbody></table>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="UGFja2V0JTIwUmFkaW8lMkNBWC4yNSUyQ0xpbkJQUSUyQ0luZnJhc3RydWN0dXJl" data-listing-file-modified-sort="1795058911110" data-listing-reading-time-sort="2" data-listing-word-count-sort="322">
-<a href="./projects/gb7cam.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./images/GB7CAM_square_cropped.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-GB7CAM Packet Node
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('UGFja2V0JTIwUmFkaW8='); return false;">Packet Radio</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QVguMjU='); return false;">AX.25</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TGluQlBR'); return false;">LinBPQ</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('SW5mcmFzdHJ1Y3R1cmU='); return false;">Infrastructure</div>
-
-</div>
-<div class="card-text listing-description">
-<p>A licensed packet radio node and supporting web infrastructure for the Cambridge area.</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2" data-categories="U0RSJTJDUmFzcGJlcnJ5JTIwUGklMkNJUSUyQ0dOVSUyMFJhZGlvJTJDRFNQ" data-listing-file-modified-sort="1795058911110" data-listing-reading-time-sort="2" data-listing-word-count-sort="388">
+<div class="g-col-1" data-index="1" data-categories="U0RSJTJDUmFzcGJlcnJ5JTIwUGklMkNJUSUyQ0dOVSUyMFJhZGlvJTJDRFNQ" data-listing-file-modified-sort="1796486518104" data-listing-reading-time-sort="2" data-listing-word-count-sort="388">
 <a href="./projects/raspberry-pi-sdr.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -318,64 +293,22 @@ Raspberry Pi SDR
 <div class="card-text listing-description">
 <p>A self-contained, off-the-shelf device that shows IQ data live on a touchscreen and lets you listen to what you’re looking at.</p>
 </div>
+<table class="card-other-values">
+
+<tbody><tr>
+<td>
+Status
+</td>
+<td class="status">
+Built and working
+</td>
+</tr>
+
+</tbody></table>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="TWFjaGluZSUyMExlYXJuaW5nJTJDU0RSJTJDRGlnaXRhbCUyME1vZGVzJTJDRFNQ" data-listing-file-modified-sort="1795058911109" data-listing-reading-time-sort="3" data-listing-word-count-sort="457">
-<a href="./projects/ai-signal-classifier.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./images/constellation.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-AI Signal Classifier
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('TWFjaGluZSUyMExlYXJuaW5n'); return false;">Machine Learning</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U0RS'); return false;">SDR</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RGlnaXRhbCUyME1vZGVz'); return false;">Digital Modes</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RFNQ'); return false;">DSP</div>
-
-</div>
-<div class="card-text listing-description">
-<p>A machine-learning system that identifies amateur-radio modes from IQ, trained on real off-air recordings from public receivers.</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="4" data-categories="RFNQJTJDSVElMkNTRFIlMkNUZWFjaGluZw==" data-listing-file-modified-sort="1795058911110" data-listing-reading-time-sort="3" data-listing-word-count-sort="489">
-<a href="./projects/dsp-visualisations.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./images/iq-analyser.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-DSP Visualisations
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('RFNQ'); return false;">DSP</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('SVE='); return false;">IQ</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U0RS'); return false;">SDR</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('VGVhY2hpbmc='); return false;">Teaching</div>
-
-</div>
-<div class="card-text listing-description">
-<p>Tools and writing that make IQ data and digital signal processing visible and intuitive.</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="5" data-categories="RGlnaXRhbCUyMFZvaWNlJTJDQzRGTSUyQ01NRFZNJTJDUmFzcGJlcnJ5JTIwUGklMkNXUFNE" data-listing-file-modified-sort="1795058911110" data-listing-reading-time-sort="2" data-listing-word-count-sort="293">
+<div class="g-col-1" data-index="2" data-categories="RGlnaXRhbCUyMFZvaWNlJTJDQzRGTSUyQ01NRFZNJTJDUmFzcGJlcnJ5JTIwUGklMkNXUFNE" data-listing-file-modified-sort="1796486518104" data-listing-reading-time-sort="2" data-listing-word-count-sort="293">
 <a href="./projects/mmdvm-hotspot.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="listing-item-img-placeholder card-img-top" style="height: 150px;">&nbsp;</div>
@@ -399,6 +332,135 @@ MMDVM Digital Voice Hotspot
 <div class="card-text listing-description">
 <p>A Raspberry Pi and MMDVM hat running WPSD, giving low-power access to the digital voice networks from home.</p>
 </div>
+<table class="card-other-values">
+
+<tbody><tr>
+<td>
+Status
+</td>
+<td class="status">
+In daily use
+</td>
+</tr>
+
+</tbody></table>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="3" data-categories="RFNQJTJDSVElMkNTRFIlMkNUZWFjaGluZw==" data-listing-file-modified-sort="1796486518104" data-listing-reading-time-sort="3" data-listing-word-count-sort="489">
+<a href="./projects/dsp-visualisations.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./images/iq-analyser.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+DSP Visualisations
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('RFNQ'); return false;">DSP</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('SVE='); return false;">IQ</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U0RS'); return false;">SDR</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('VGVhY2hpbmc='); return false;">Teaching</div>
+
+</div>
+<div class="card-text listing-description">
+<p>Tools and writing that make IQ data and digital signal processing visible and intuitive.</p>
+</div>
+<table class="card-other-values">
+
+<tbody><tr>
+<td>
+Status
+</td>
+<td class="status">
+Ongoing
+</td>
+</tr>
+
+</tbody></table>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="4" data-categories="UGFja2V0JTIwUmFkaW8lMkNBWC4yNSUyQ0xpbkJQUSUyQ0luZnJhc3RydWN0dXJl" data-listing-file-modified-sort="1796486518104" data-listing-reading-time-sort="2" data-listing-word-count-sort="322">
+<a href="./projects/gb7cam.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./images/GB7CAM_square_cropped.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+GB7CAM Packet Node
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('UGFja2V0JTIwUmFkaW8='); return false;">Packet Radio</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QVguMjU='); return false;">AX.25</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TGluQlBR'); return false;">LinBPQ</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('SW5mcmFzdHJ1Y3R1cmU='); return false;">Infrastructure</div>
+
+</div>
+<div class="card-text listing-description">
+<p>A licensed packet radio node and supporting web infrastructure for the Cambridge area.</p>
+</div>
+<table class="card-other-values">
+
+<tbody><tr>
+<td>
+Status
+</td>
+<td class="status">
+Live
+</td>
+</tr>
+
+</tbody></table>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="5" data-categories="TWFjaGluZSUyMExlYXJuaW5nJTJDU0RSJTJDRGlnaXRhbCUyME1vZGVzJTJDRFNQ" data-listing-file-modified-sort="1796486518103" data-listing-reading-time-sort="3" data-listing-word-count-sort="457">
+<a href="./projects/ai-signal-classifier.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./images/constellation.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+AI Signal Classifier
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('TWFjaGluZSUyMExlYXJuaW5n'); return false;">Machine Learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U0RS'); return false;">SDR</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RGlnaXRhbCUyME1vZGVz'); return false;">Digital Modes</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RFNQ'); return false;">DSP</div>
+
+</div>
+<div class="card-text listing-description">
+<p>A machine-learning system that identifies amateur-radio modes from IQ, trained on real off-air recordings from public receivers.</p>
+</div>
+<table class="card-other-values">
+
+<tbody><tr>
+<td>
+Status
+</td>
+<td class="status">
+In progress
+</td>
+</tr>
+
+</tbody></table>
 </div>
 </div></a>
 </div>
@@ -406,12 +468,12 @@ MMDVM Digital Voice Hotspot
 <div class="listing-no-matching d-none">No matching items</div>
 </div></main> <!-- /main -->
 <!-- Cookie / Privacy Banner -->
-<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#222; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
+<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
   <div style="flex:1; min-width:250px;">
     We use Google Analytics to collect anonymous data on site usage. 
-    <a href="https://g0lft.org/privacy.html" style="color:#1ecbe1; text-decoration:underline;">Learn more</a>.
+    <a href="https://g0lft.org/privacy.html" style="color:#4fb3ea; text-decoration:underline;">Learn more</a>.
   </div>
-  <button id="accept-cookies" style="background:#1ecbe1; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
+  <button id="accept-cookies" style="background:#4fb3ea; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
 </div>
 
 <script>
@@ -465,24 +527,6 @@ MMDVM Digital Voice Hotspot
    <a href="https://www.youtube.com/@G0LFT-AmateurRadio">YouTube</a>
   </div>
 </div>
-<!-- Desktop-only navbar logo -->
-<a href="https://g0lft.org" class="navbar-desktop-logo-link">
-  <img src="./images/G0LFT_square_cropped.png" alt="Main Hub" class="navbar-desktop-logo">
-</a>
-
-<script>
-  // Move the logo into the desktop navbar on page load
-  document.addEventListener("DOMContentLoaded", function() {
-    const navbar = document.querySelector('.navbar');
-    const logo = document.querySelector('.navbar-desktop-logo-link');
-    if (navbar && logo) {
-      navbar.insertBefore(logo, navbar.firstChild);
-	  //navbar.insertBefore(logo, navbar.lastChild);
-    }
-  });
-</script>
-
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

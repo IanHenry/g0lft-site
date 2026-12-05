@@ -84,7 +84,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-55dafd1c916ec4cb4cdcca3101f4691d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-1de9f340d2c1d21aac900cfcff1ec996.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/videojs/video.min.js"></script>
 <link href="../../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -125,11 +125,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <!-- intentionally empty — GA is handled by _cookie_consent.html -->
 
+<link rel="icon" type="image/svg+xml" href="../../images/mark.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicon-16x16.png">
 <link rel="manifest" href="../../images/site.webmanifest">
-<meta name="theme-color" content="#1ecbe1">
+<meta name="theme-color" content="#1f74bd">
 
 
 
@@ -143,46 +144,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo light-content">
+    <img src="../../images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo dark-content">
+    </a>
+  </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
-<span class="menu-text">Home</span></a>
+    <a class="nav-link" href="../../writing.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../apps.html"> 
+<span class="menu-text">Tools</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../apps.html"> 
-<span class="menu-text">Apps</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="https://course.g0lft.org"> 
-<span class="menu-text">Training</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../blog.html"> 
-<span class="menu-text">Blog</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../thinking.html"> 
-<span class="menu-text">Thinking</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../guides.html"> 
-<span class="menu-text">Guides</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../notebook.html"> 
-<span class="menu-text">Notebook</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../talks.html"> 
-<span class="menu-text">Talks &amp; Publications</span></a>
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../learn.html"> 
+<span class="menu-text">Learn</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../about.html"> 
@@ -235,13 +226,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<div class="post-meta">
+<p>Thinking · 5 January 2026</p>
+</div>
 <section id="seeing-broadcast-fm-in-iq-space" class="level1">
 <h1>Seeing Broadcast FM in IQ Space</h1>
+<div class="standfirst">
+<p>This post is the first in a short series exploring what different radio signals look like in IQ space. It begins with broadcast FM.</p>
+</div>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Modern software-defined radios (SDRs) do not deliver audio directly. Instead, they provide a stream of complex samples known as I and Q, which together describe the radio signal at baseband. This representation preserves both amplitude and phase, allowing software to examine, demodulate, or decode a wide range of signals long after they have been captured. In this series of posts, I’ll use raw IQ data to look at what familiar radio signals actually look like before demodulation.</p>
 <p>Representing a signal as IQ turns the radio waveform into a rotating vector in the complex plane. For signals with a carrier, this rotation is not an error but a fundamental part of the signal’s structure. By plotting these IQ samples directly, we can build visual intuition for how different modulations work, what changes, what stays the same, and where the information really lives.</p>
-<p>This post is the first in a short series exploring what different radio signals look like in IQ space. It begins with broadcast FM, moves on to narrowband FM and airband AM, and finishes with DAB, where the limits of time-domain IQ visualisation become clear. In the future I may add posts around digital modes as IQ plots are especially good at investigating modulation patterns</p>
+<p>This post is the first of two worked examples from real captures. If I and Q are new to you, start with <a href="../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.html">What your SDR sees: I and Q in pictures</a>, which builds the idea up from scratch. The second example is <a href="../../thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.html">an FM repeater</a>. You can also build a simulated version of the picture below in <a href="../../apps/signal-explorer/index.html#5a">Signal Explorer</a> and push it around with the noise and tuning sliders.</p>
 </section>
 <section id="broadcast-fm-in-iq-space" class="level2">
 <h2 class="anchored" data-anchor-id="broadcast-fm-in-iq-space">Broadcast FM in IQ Space</h2>
@@ -486,7 +483,7 @@ Figure&nbsp;7: Animated IQ plot with audio overlay
 </section>
 <section id="what-broadcast-fm-teaches-us" class="level2">
 <h2 class="anchored" data-anchor-id="what-broadcast-fm-teaches-us">What broadcast FM teaches us</h2>
-<p>Broadcast FM establishes three ideas that will carry through the rest of this series:</p>
+<p>Broadcast FM establishes three ideas that carry through to every other mode:</p>
 <ul>
 <li>IQ represents a rotating vector, not a static point</li>
 <li>A visible carrier produces rotation</li>
@@ -562,12 +559,12 @@ so there may be a short delay before yours shows up.</p>
 
 </main> <!-- /main -->
 <!-- Cookie / Privacy Banner -->
-<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#222; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
+<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
   <div style="flex:1; min-width:250px;">
     We use Google Analytics to collect anonymous data on site usage. 
-    <a href="https://g0lft.org/privacy.html" style="color:#1ecbe1; text-decoration:underline;">Learn more</a>.
+    <a href="https://g0lft.org/privacy.html" style="color:#4fb3ea; text-decoration:underline;">Learn more</a>.
   </div>
-  <button id="accept-cookies" style="background:#1ecbe1; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
+  <button id="accept-cookies" style="background:#4fb3ea; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
 </div>
 
 <script>
@@ -621,24 +618,6 @@ so there may be a short delay before yours shows up.</p>
    <a href="https://www.youtube.com/@G0LFT-AmateurRadio">YouTube</a>
   </div>
 </div>
-<!-- Desktop-only navbar logo -->
-<a href="https://g0lft.org" class="navbar-desktop-logo-link">
-  <img src="../../images/G0LFT_square_cropped.png" alt="Main Hub" class="navbar-desktop-logo">
-</a>
-
-<script>
-  // Move the logo into the desktop navbar on page load
-  document.addEventListener("DOMContentLoaded", function() {
-    const navbar = document.querySelector('.navbar');
-    const logo = document.querySelector('.navbar-desktop-logo-link');
-    if (navbar && logo) {
-      navbar.insertBefore(logo, navbar.firstChild);
-	  //navbar.insertBefore(logo, navbar.lastChild);
-    }
-  });
-</script>
-
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

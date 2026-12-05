@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Ian Henry, G0LFT">
+<meta name="dcterms.date" content="2026-12-05">
+<meta name="description" content="A 3D-printed, two-colour ON AIR sign with a XIAO ESP32-S3 inside, driven by the FLEX-8400 over MQTT.">
+
+<title>An ON AIR sign that listens to the shack</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/favicon.ico" rel="icon">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-1de9f340d2c1d21aac900cfcff1ec996.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "G0LFT",
+  "url": "https://g0lft.org"
+}
+</script>
+
+<!-- intentionally empty — GA is handled by _cookie_consent.html -->
+
+<link rel="icon" type="image/svg+xml" href="../../images/mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../images/favicon-16x16.png">
+<link rel="manifest" href="../../images/site.webmanifest">
+<meta name="theme-color" content="#1f74bd">
+
+
+
+<link rel="stylesheet" href="../../_theme/_base.css">
+<link rel="stylesheet" href="../../_theme/_colors.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo light-content">
+    <img src="../../images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo dark-content">
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../writing.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../apps.html"> 
+<span class="menu-text">Tools</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../talks.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../learn.html"> 
+<span class="menu-text">Learn</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#an-on-air-sign-that-listens-to-the-shack" id="toc-an-on-air-sign-that-listens-to-the-shack" class="nav-link active" data-scroll-target="#an-on-air-sign-that-listens-to-the-shack">An ON AIR sign that listens to the shack</a>
+  <ul class="collapse">
+  <li><a href="#the-enclosure" id="toc-the-enclosure" class="nav-link" data-scroll-target="#the-enclosure">The enclosure</a>
+  <ul class="collapse">
+  <li><a href="#the-front-plate" id="toc-the-front-plate" class="nav-link" data-scroll-target="#the-front-plate">The front plate</a></li>
+  </ul></li>
+  <li><a href="#the-electronics" id="toc-the-electronics" class="nav-link" data-scroll-target="#the-electronics">The electronics</a></li>
+  <li><a href="#how-it-knows-youre-on-air" id="toc-how-it-knows-youre-on-air" class="nav-link" data-scroll-target="#how-it-knows-youre-on-air">How it knows you’re on air</a></li>
+  <li><a href="#what-i-learned-on-the-way" id="toc-what-i-learned-on-the-way" class="nav-link" data-scroll-target="#what-i-learned-on-the-way">What I learned on the way</a></li>
+  <li><a href="#running-it-all-the-time" id="toc-running-it-all-the-time" class="nav-link" data-scroll-target="#running-it-all-the-time">Running it all the time</a></li>
+  <li><a href="#files" id="toc-files" class="nav-link" data-scroll-target="#files">Files</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">An ON AIR sign that listens to the shack</h1></header>
+
+<header id="title-block-header">
+
+<p class="author">Ian Henry, G0LFT</p>
+
+<p class="date">2026-12-05</p>
+</header>
+
+
+<div class="post-meta">
+<p>Guide · 5 December 2026</p>
+</div>
+<section id="an-on-air-sign-that-listens-to-the-shack" class="level1">
+<h1>An ON AIR sign that listens to the shack</h1>
+<div class="standfirst">
+<p>A 3D-printed, two-colour ON AIR sign with a XIAO ESP32-S3 inside, driven by the FLEX-8400 over MQTT.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/sign-white.png" class="img-fluid figure-img"></p>
+<figcaption>The bar sign lit white, its usual state. This is a drawing made from the sign’s own artwork, not a photograph: photos will replace it.</figcaption>
+</figure>
+</div>
+<p>Whenever I key up, the family needs to know not to wander in and start a conversation. A switch on the wall gets forgotten, so this sign doesn’t have one. It listens to the same MQTT feed the rest of my shack uses and changes colour by itself:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Colour</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>White</strong></td>
+<td>All is well: the callsign is simply lit</td>
+</tr>
+<tr class="even">
+<td><strong>Green</strong></td>
+<td>SmartSDR is connected to the FLEX-8400</td>
+</tr>
+<tr class="odd">
+<td><strong>Red</strong></td>
+<td>On air (TUNE included)</td>
+</tr>
+<tr class="even">
+<td><strong>Slow blue pulse</strong></td>
+<td>Not connected: the sign can’t hear the shack</td>
+</tr>
+</tbody>
+</table>
+<p>I went through a phase of giving it more colours (amber for TUNE, purple while FT8 was running, cyan for the DMR hotspot, green blinks for PSK Reporter spots) and took them all out again. A sign is most useful when you can read it from the doorway without a key.</p>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/sign-green.png" class="img-fluid figure-img"></p>
+<figcaption>Green: SmartSDR is connected.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/sign-red.png" class="img-fluid figure-img"></p>
+<figcaption>Red: on air.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/sign-blue.png" class="img-fluid figure-img"></p>
+<figcaption>Blue, pulsing slowly: the sign cannot hear the shack.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>The same drawing in the other three colours.</p>
+<section id="the-enclosure" class="level2">
+<h2 class="anchored" data-anchor-id="the-enclosure">The enclosure</h2>
+<p>There are three versions from the same OpenSCAD model. I built the bar.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Size (W × H × D)</th>
+<th>LEDs (60/m strip)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bar: logo left, divider, big ON AIR right</td>
+<td>240 × 64 × 46 mm</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>Stack: full logo over ON AIR</td>
+<td>180 × 96 × 48 mm</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>Tile: square, for beside a door</td>
+<td>110 × 110 × 46 mm</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Each one is three printed parts and four screws. There’s no glue and no tape.</p>
+<ul>
+<li><strong>The body</strong> prints front face down on a textured plate, so the bezel comes out with a nice finish, and it needs no supports. The inside corners have a 14 mm radius, which leaves solid corners for the screws, so there are no posts inside to get in the way.</li>
+<li><strong>The front plate</strong> drops into the body from the back and rests on a 2 mm lip behind the bezel.</li>
+<li><strong>The lid</strong> is the chassis. The LED strip sits between two rails, the XIAO presses into a pocket, the Wi-Fi antenna sticks flat beside it, and the USB cable weaves round two pegs, so a tug pulls on the pegs and not the board. Eight ribs on the lid reach forward and press the plate’s edge 0.2 mm into the bezel when you screw the lid down, which clamps it with no rattle. The ribs land on a part of the plate hidden behind the bezel, so they cast no shadows.</li>
+<li><strong>Four M2.5 machine screws</strong> cut their own thread in the PLA. Stop at snug.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/lid-inside.png" class="img-fluid figure-img"></p>
+<figcaption>The lid from the inside, as the model draws it: the two rails for the LED strip, the pocket for the XIAO, the two cable pegs and the ribs that press the plate forward.</figcaption>
+</figure>
+</div>
+<section id="the-front-plate" class="level3">
+<h3 class="anchored" data-anchor-id="the-front-plate">The front plate</h3>
+<p>The plate is the interesting part. It’s a two-colour print, black and white, printed face down so the front is the smooth first layer:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Depth from the front</th>
+<th>What’s there</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 – 0.6 mm</td>
+<td>White artwork, flush with the black around it</td>
+</tr>
+<tr class="even">
+<td>0.6 – 1.0 mm</td>
+<td>Black all round, with an open pocket behind each white shape</td>
+</tr>
+<tr class="odd">
+<td>1.0 – 1.8 mm</td>
+<td>A thin white rim round the edge only, hidden behind the bezel, for the lid ribs</td>
+</tr>
+</tbody>
+</table>
+<p>The light only has to get through 0.6 mm of white, while the black stays a full millimetre deep so it doesn’t glow. The LED strip sits about 38 mm behind the plate, which is far enough for the light to spread evenly without a diffuser. More on how I got there below.</p>
+<p>The model also exports each plate as a single 3MF with both colours locked in place, so the slicer can’t shift one colour against the other.</p>
+</section>
+</section>
+<section id="the-electronics" class="level2">
+<h2 class="anchored" data-anchor-id="the-electronics">The electronics</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/wiring.svg" class="img-fluid figure-img"></p>
+<figcaption>Wiring: XIAO 5V and GND to the strip, D0 through 330 Ω to DIN, 470 µF across 5V and GND</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Seeed XIAO ESP32-S3 Plus, with its antenna</td>
+<td>The plain XIAO ESP32-S3 works too</td>
+</tr>
+<tr class="even">
+<td>WS2812B strip, 60 LEDs/m</td>
+<td>12 LEDs (200 mm) for the bar</td>
+</tr>
+<tr class="odd">
+<td>330 Ω resistor</td>
+<td>In the data line</td>
+</tr>
+<tr class="even">
+<td>470 µF, 16 V electrolytic</td>
+<td>Across 5 V and GND</td>
+</tr>
+<tr class="odd">
+<td>USB-C cable and a 5 V charger</td>
+<td>It draws under an amp</td>
+</tr>
+</tbody>
+</table>
+<p>The strip runs from the XIAO’s 5 V pin, and the data comes from D0 (GPIO1) through the resistor. That’s 3.3 V data into a 5 V strip, which is outside the WS2812B’s spec on paper, but with a short lead it has been perfectly happy.</p>
+<p>The firmware is an Arduino sketch: PubSubClient for MQTT and Adafruit NeoPixel for the strip. Wi-Fi and broker passwords live in a separate <code>secrets.h</code> that git ignores. After the first USB flash, updates go over Wi-Fi.</p>
+</section>
+<section id="how-it-knows-youre-on-air" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-knows-youre-on-air">How it knows you’re on air</h2>
+<p>My shack already has an MQTT broker on a Raspberry Pi, with a bridge talking to the FLEX-8400’s TCP API. The bridge publishes:</p>
+<ul>
+<li><code>g0lft/rig/flex8400/tx</code>: <code>1</code> or <code>0</code>, sent the moment it changes and repeated every 2 s;</li>
+<li><code>g0lft/rig/flex8400/status</code>: <code>online</code> or <code>offline</code>, also set as the bridge’s MQTT last will, so it changes to <code>offline</code> if the bridge dies;</li>
+<li><code>g0lft/rig/flex8400/state</code>: JSON that includes the transmit slice.</li>
+</ul>
+<p>The sign has its own login, which can only read those topics and write its own status.</p>
+<p>A few rules keep it honest:</p>
+<ul>
+<li><strong>It can’t stick on red.</strong> A <code>tx</code> of <code>1</code> only counts for 10 seconds, and the bridge repeats it every 2, so if the bridge crashes mid-over the sign drops out of red on its own.</li>
+<li><strong>If the bridge goes away,</strong> its last will sets the rig to offline, and the sign goes back to white.</li>
+<li><strong>If the sign can’t hear anything for 20 seconds,</strong> or can’t reach the broker, it pulses blue.</li>
+<li><strong>Green comes from the radio’s slices.</strong> On a FLEX the slices belong to whichever GUI client is connected, so they only exist while SmartSDR (or Maestro, or the iOS app) is running. If the bridge’s state shows a transmit slice, SmartSDR is up.</li>
+</ul>
+</section>
+<section id="what-i-learned-on-the-way" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-learned-on-the-way">What I learned on the way</h2>
+<p><strong>Matte white PLA is very opaque.</strong> My first plate had 1.8 mm of white between the LEDs and the front: 1 mm of artwork plus a 0.8 mm diffuser layer behind the whole plate. Even at full red it was too dim. The strip is far enough back that it doesn’t need a diffuser, so the backing went, and then the white letters were thinned to 0.6 mm, leaving a pocket behind each one. Basic or translucent white PLA would let through more again.</p>
+<p><strong>Removing the backing turned the blue letters green.</strong> The original logo had “LFT” in light blue with a thin layer of black behind it. Once the white backing had gone, the LEDs shone straight through that thin black and tinted the blue. A piece of cardboard proved the point. The fix was simpler than more black: print everything that lights up in white. The whole callsign now glows evenly, and the plate is two colours instead of three, which is quicker to print.</p>
+<p><strong>Tall thin ribs don’t survive a printer pause.</strong> The ribs were 1.6 mm thick and 38 mm tall, and two snapped off after a print error. They’re now 2.4 mm with a small brace at the base, stepping down to 1.6 mm only for the last 3 mm that touches the plate, so the contact still hides behind the bezel. On a lid that’s already printed, superglue or a 38 mm strip of craft foam where the rib was does the same job.</p>
+<p><strong>ESP32 Wi-Fi power saving adds lag.</strong> The sign was noticeably slower to go red than another MQTT device in the shack. By default the ESP32 dozes between the router’s beacons, and pings to it varied from 7 to 219 ms. <code>WiFi.setSleep(false)</code> brought that down to a steady 4–6 ms, and redrawing the LEDs as soon as the <code>tx</code> message arrives did the rest. It now changes the instant the radio does.</p>
+<p><strong>Don’t let USB logging block.</strong> On the ESP32-S3’s built-in USB, serial writes can wait when nothing on the PC is reading. Logging every MQTT message was adding delay. The sign now only logs changes, and never waits on the port.</p>
+<p><strong>Two nozzles, two positions.</strong> On a dual-nozzle printer, the slicer’s “auto” filament grouping can put black and white on different nozzles to save purging. Any error in the nozzle offset then shifts the white against the black. Putting both colours on the same nozzle fixes it.</p>
+<p><strong>Test patterns should keep Wi-Fi.</strong> I flashed a quick colour-cycle test with no Wi-Fi in it, and then needed the USB cable again to put the real firmware back. Any test build now keeps over-the-air updates running.</p>
+</section>
+<section id="running-it-all-the-time" class="level2">
+<h2 class="anchored" data-anchor-id="running-it-all-the-time">Running it all the time</h2>
+<p>It’s on permanently. Red runs at full brightness, but white, which it shows most of the time, runs at about 60%: easy on the eye, and it keeps the heat in the closed PLA box down. On white it draws roughly half an amp at 5 V, comfortably within any USB charger. After a power cut, a Wi-Fi drop or a broker restart, it recovers by itself.</p>
+</section>
+<section id="files" class="level2">
+<h2 class="anchored" data-anchor-id="files">Files</h2>
+<p>The enclosure model (OpenSCAD, with the STLs and the 3MF front plates), the firmware and a step-by-step electronics guide are not online yet. I will link them here when they are.</p>
+<p>73, Ian G0LFT</p>
+<style>
+  /* The Cusdis iframe defaults to 150px, and its resize message does not always
+     arrive, which leaves the form scrolling inside a small box. min-height sets
+     a comfortable floor while still letting Cusdis grow it if resize does fire,
+     since an inline height from the SDK beats this rule. */
+  #cusdis_thread iframe {
+    width: 100%;
+    min-height: 480px;
+    border: 0;
+  }
+  #comments-section {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(128, 128, 128, 0.3);
+  }
+  #comments-section > p {
+    margin-bottom: 1rem;
+  }
+</style>
+<section id="comments-section" hidden="">
+<h2 class="anchored">Comments</h2>
+<p>You don't need an account, just a name. Comments are read before they appear,
+so there may be a short delay before yours shows up.</p>
+<div id="cusdis_thread" data-host="https://cusdis.com" data-app-id="dea1e098-1427-480b-8085-9974093665c4"></div>
+</section>
+<script>
+(function () {
+  var el = document.getElementById('cusdis_thread');
+  if (!el) return;
+  // Stay invisible until a real Cusdis app id has been filled in, so the
+  // section never appears half-working on the live site.
+  var appId = el.getAttribute('data-app-id');
+  if (!appId || appId.indexOf('REPLACE_WITH') === 0) return;
+
+  // A stable id per page, so comments stay attached to the right page.
+  var path = window.location.pathname.replace(/index\.html$/, '');
+  if (path.length > 1) path = path.replace(/\/$/, '');
+  el.setAttribute('data-page-id', path);
+  el.setAttribute('data-page-url', window.location.origin + path);
+  el.setAttribute('data-page-title', document.title);
+
+  document.getElementById('comments-section').removeAttribute('hidden');
+
+  var s = document.createElement('script');
+  s.src = 'https://cusdis.com/js/cusdis.es.js';
+  s.defer = true;
+  document.body.appendChild(s);
+})();
+</script>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<!-- Cookie / Privacy Banner -->
+<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
+  <div style="flex:1; min-width:250px;">
+    We use Google Analytics to collect anonymous data on site usage. 
+    <a href="https://g0lft.org/privacy.html" style="color:#4fb3ea; text-decoration:underline;">Learn more</a>.
+  </div>
+  <button id="accept-cookies" style="background:#4fb3ea; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
+</div>
+
+<script>
+(function() {
+  const GA_MEASUREMENT_ID = "G-VLN605GS0J"; // Change per domain if needed
+
+  // Load GA4 *only* after consent
+  function loadGA() {
+    if (window.GA_LOADED) return;
+    window.GA_LOADED = true;
+
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    s.onload = () => {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
+    };
+    document.head.appendChild(s);
+  }
+
+  const banner = document.getElementById('cookie-banner');
+  const hasConsent = document.cookie.split('; ').find(row => row.startsWith('cookies_accepted='));
+
+  if (hasConsent && hasConsent.split('=')[1] === 'true') {
+    banner.style.display = 'none';
+    loadGA(); // already accepted previously
+  } else {
+    banner.style.display = 'flex';
+    document.getElementById('accept-cookies').addEventListener('click', () => {
+      document.cookie = "cookies_accepted=true; path=/; max-age=" + (60*60*24*365);
+      banner.style.display = 'none';
+      loadGA();
+    });
+  }
+})();
+</script>
+
+<div class="site-footer">
+ <div class="footer-content">
+   © 2026 Dr Ian Henry, G0LFT. All rights reserved.<br>
+   <a href="../../privacy.html">Privacy Policy</a> |
+   <a href="../../credits.html">Image Credits</a> |
+   <a href="../../about.html">About</a> |
+   <a href="../../station.html">Station</a> |
+   <a href="../../contact.html">Contact</a> |
+   <a href="https://www.qrz.com/db/G0LFT">QRZ</a> |
+   <a href="https://www.youtube.com/@G0LFT-AmateurRadio">YouTube</a>
+  </div>
+</div>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/g0lft\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

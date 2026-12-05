@@ -6,10 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Ian Henry, G0LFT">
 <meta name="dcterms.date" content="2025-12-19">
-<meta name="description" content="Exploring how software-defined radios help in learning radio theory.">
+<meta name="description" content="A wave is the shadow of something rotating. From that one picture: what I and Q are, why every modern radio uses them, and why each mode draws a shape of its own.">
 
-<title>Why SDRs Are Great Teaching Tools</title>
+<title>What your SDR sees: I and Q in pictures</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -49,7 +50,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-55dafd1c916ec4cb4cdcca3101f4691d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-1de9f340d2c1d21aac900cfcff1ec996.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -88,11 +89,12 @@ ul.task-list li input[type="checkbox"] {
 
 <!-- intentionally empty — GA is handled by _cookie_consent.html -->
 
+<link rel="icon" type="image/svg+xml" href="../../images/mark.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicon-16x16.png">
 <link rel="manifest" href="../../images/site.webmanifest">
-<meta name="theme-color" content="#1ecbe1">
+<meta name="theme-color" content="#1f74bd">
 
 
 
@@ -106,46 +108,36 @@ ul.task-list li input[type="checkbox"] {
   <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo light-content">
+    <img src="../../images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo dark-content">
+    </a>
+  </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
-<span class="menu-text">Home</span></a>
+    <a class="nav-link" href="../../writing.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../apps.html"> 
+<span class="menu-text">Tools</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../apps.html"> 
-<span class="menu-text">Apps</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="https://course.g0lft.org"> 
-<span class="menu-text">Training</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../blog.html"> 
-<span class="menu-text">Blog</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../thinking.html"> 
-<span class="menu-text">Thinking</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../guides.html"> 
-<span class="menu-text">Guides</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../notebook.html"> 
-<span class="menu-text">Notebook</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../talks.html"> 
-<span class="menu-text">Talks &amp; Publications</span></a>
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../learn.html"> 
+<span class="menu-text">Learn</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../about.html"> 
@@ -163,33 +155,142 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-your-sdr-sees-i-and-q-in-pictures" id="toc-what-your-sdr-sees-i-and-q-in-pictures" class="nav-link active" data-scroll-target="#what-your-sdr-sees-i-and-q-in-pictures">What your SDR sees: I and Q in pictures</a>
+  <ul class="collapse">
+  <li><a href="#a-wave-is-a-shadow" id="toc-a-wave-is-a-shadow" class="nav-link" data-scroll-target="#a-wave-is-a-shadow">A wave is a shadow</a></li>
+  <li><a href="#one-shadow-is-not-enough" id="toc-one-shadow-is-not-enough" class="nav-link" data-scroll-target="#one-shadow-is-not-enough">One shadow is not enough</a></li>
+  <li><a href="#a-second-shadow-settles-it" id="toc-a-second-shadow-settles-it" class="nav-link" data-scroll-target="#a-second-shadow-settles-it">A second shadow settles it</a></li>
+  <li><a href="#why-your-radio-does-this" id="toc-why-your-radio-does-this" class="nav-link" data-scroll-target="#why-your-radio-does-this">Why your radio does this</a></li>
+  <li><a href="#reading-an-iq-plot" id="toc-reading-an-iq-plot" class="nav-link" data-scroll-target="#reading-an-iq-plot">Reading an IQ plot</a></li>
+  <li><a href="#every-mode-has-a-shape" id="toc-every-mode-has-a-shape" class="nav-link" data-scroll-target="#every-mode-has-a-shape">Every mode has a shape</a></li>
+  <li><a href="#see-it-move" id="toc-see-it-move" class="nav-link" data-scroll-target="#see-it-move">See it move</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
-<main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Why SDRs Are Great Teaching Tools</h1></header>
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">What your SDR sees: I and Q in pictures</h1></header>
 
 <header id="title-block-header">
 
+<p class="author">Ian Henry, G0LFT</p>
 
 <p class="date">2025-12-19</p>
 </header>
 
 
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Software-defined radios (SDRs) are not just tools for communication—they are powerful platforms for teaching the underlying theory of radio systems.</p>
-<section id="benefits-for-learning" class="level3">
-<h3 class="anchored" data-anchor-id="benefits-for-learning">Benefits for Learning</h3>
+<div class="post-meta">
+<p>Thinking · 19 December 2025</p>
+</div>
+<section id="what-your-sdr-sees-i-and-q-in-pictures" class="level1">
+<h1>What your SDR sees: I and Q in pictures</h1>
+<div class="standfirst">
+<p>A wave is the shadow of something rotating. From that one picture: what I and Q are, why every modern radio uses them, and why each mode draws a shape of its own.</p>
+</div>
+<p><em>Rewritten in December 2026. This page started as a short note on why SDRs are good teaching tools. It now holds the argument of my talk, Making the invisible visible, which I gave at CDARC and at the RSGB Convention in 2026.</em></p>
+<p>Your radio thinks in I and Q and will not show you. Almost every modern receiver turns what arrives at the aerial into two streams of numbers, called I and Q, and everything you see and hear is worked out from them: the waterfall, the audio, the decoded text. This post builds them up from one picture, with very little mathematics.</p>
+<p>The figures on this page are drawings and simulations I made for the post. For real signals off the air, see <a href="../../thinking-posts/2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.html">broadcast FM</a> and <a href="../../thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.html">an FM repeater</a>, or open <a href="../../apps/signal-explorer/index.html">Signal Explorer</a> and move the controls yourself.</p>
+<section id="a-wave-is-a-shadow" class="level2">
+<h2 class="anchored" data-anchor-id="a-wave-is-a-shadow">A wave is a shadow</h2>
+<p>When you think of a radio wave you probably picture a sine wave going up and down. Try another picture. An arrow turns steadily, like the valve on a car wheel. Put a light above it and watch the shadow of its tip on the ground. The shadow slides out, comes back through the middle, goes out the other side and comes back again. Plot where the shadow is as time passes and you have drawn a sine wave.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/shadow.svg" class="img-fluid figure-img"></p>
+<figcaption>An arrow turning at a steady rate, and the shadow of its tip plotted against time.</figcaption>
+</figure>
+</div>
+<p>So the wave is what you get when you look at a rotation from one side. The arrow has a name, a phasor, but the picture matters more than the word.</p>
+</section>
+<section id="one-shadow-is-not-enough" class="level2">
+<h2 class="anchored" data-anchor-id="one-shadow-is-not-enough">One shadow is not enough</h2>
+<p>Here is the catch. Turn the arrow the other way and the shadow does exactly the same thing.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/ambiguity.svg" class="img-fluid figure-img"></p>
+<figcaption>Two arrows turning opposite ways throw the same shadow.</figcaption>
+</figure>
+</div>
+<p>From the shadow alone you cannot tell which way the arrow is turning. In radio that direction matters: it is the difference between upper and lower sideband. A single measurement of a wave has lost it.</p>
+<p>There is another way to say the same thing. An ordinary wave, the kind you see on an oscilloscope, behaves like two arrows turning opposite ways at once. Their up and down parts cancel, and you only ever see the sum along one line. It cannot tell you its direction because it contains both.</p>
+</section>
+<section id="a-second-shadow-settles-it" class="level2">
+<h2 class="anchored" data-anchor-id="a-second-shadow-settles-it">A second shadow settles it</h2>
+<p>The answer is to look from two directions, ninety degrees apart. Keep the first shadow and add a second one, on a wall at right angles to the floor.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/second-shadow.svg" class="img-fluid figure-img"></p>
+<figcaption>One arrow with two shadows. Turning anticlockwise and clockwise, the first shadow is the same and the second is upside down.</figcaption>
+</figure>
+</div>
+<p>Now the two directions look different. The first shadow is the same either way, and the second one flips. With both shadows you know everything about the arrow: how long it is, where it is pointing, which way it is turning and how fast.</p>
+<p>The first shadow is called <strong>I</strong>, for in-phase. The second is called <strong>Q</strong>, for quadrature, which only means ninety degrees. I is a cosine and Q is a sine: two shadows of one rotation. Together they are complete, and nothing has been lost.</p>
+</section>
+<section id="why-your-radio-does-this" class="level2">
+<h2 class="anchored" data-anchor-id="why-your-radio-does-this">Why your radio does this</h2>
+<p>A software-defined radio makes these two shadows on purpose. In the classic arrangement the incoming signal is split in two, and each half is mixed with a copy of the local oscillator, the two copies ninety degrees apart. Each half is then filtered and digitised, and out come two streams of samples, I and Q. A radio that digitises straight from the aerial does the same job in arithmetic after the converter. Either way the result is the same two streams, and the waterfall you already use is calculated from them.</p>
+<p>Tuning matters here. Tune to 7.100 MHz and the radio in effect subtracts 7.100 MHz from everything it hears, so a carrier exactly on your frequency stops turning and sits still. The centre of an IQ plot is the frequency you are tuned to, and how fast something turns around it is how far it is from that frequency. That is why a sideband signal on 14 MHz and one on 21 MHz look the same.</p>
+</section>
+<section id="reading-an-iq-plot" class="level2">
+<h2 class="anchored" data-anchor-id="reading-an-iq-plot">Reading an IQ plot</h2>
+<p>Plot I across and Q up, one dot for each sample, and you are looking straight down the axis of the rotation.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/reading.svg" class="img-fluid figure-img" width="420"></p>
+<figcaption>A point on the IQ plane. Its distance from the centre is amplitude, its angle is phase, and how fast it goes round is frequency.</figcaption>
+</figure>
+</div>
+<p>There are three things to read, in this order:</p>
 <ul>
-<li>Immediate feedback: you can see signals in real time.<br>
-</li>
-<li>Experimentation: easily test modulation, filters, and antennas.<br>
-</li>
-<li>Visualisation: spectrum displays make abstract concepts tangible.</li>
+<li><strong>Distance</strong> from the centre is amplitude.</li>
+<li><strong>Angle</strong> is phase.</li>
+<li><strong>How fast it goes round</strong> is frequency, measured from where you are tuned.</li>
+</ul>
+<p>Four pictures give you the vocabulary for everything else.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/vocabulary.svg" class="img-fluid figure-img"></p>
+<figcaption>No signal, a carrier tuned exactly, the same carrier tuned slightly off, and CW. Simulated.</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>No signal.</strong> Noise in the receiver is a cloud at the centre. The size of the cloud is your noise floor, and every signal has to compete with it.</li>
+<li><strong>A carrier, tuned exactly.</strong> One dot, sitting still. How far out it sits is how strong it is.</li>
+<li><strong>The same carrier, tuned slightly off.</strong> Even a fraction of a hertz makes the dot creep round in a circle. The slower it turns, the closer you are.</li>
+<li><strong>CW.</strong> The carrier is keyed on and off. Key down, the dot is out at the carrier’s distance. Key up, it drops back into the noise at the centre. This is on-off keying, the simplest digital modulation there is.</li>
 </ul>
 </section>
-<section id="conclusion" class="level3">
-<h3 class="anchored">Conclusion</h3>
-<p>Treating SDRs as learning spaces allows students to connect theory to practice quickly and safely.</p>
+<section id="every-mode-has-a-shape" class="level2">
+<h2 class="anchored" data-anchor-id="every-mode-has-a-shape">Every mode has a shape</h2>
+<p>That is the whole toolkit. A transmitter can change three things about its arrow: its length, its rate of turn and its angle. Each mode is a choice among those three, and each choice draws a shape.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/shapes.svg" class="img-fluid figure-img"></p>
+<figcaption>Six modes as IQ plots: FM, AM, SSB voice, BPSK, QPSK and 16-QAM. Simulated.</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>FM</strong> keeps the amplitude constant and changes the frequency, so the dot stays at one distance and runs round a <strong>ring</strong>. The two posts on <a href="../../thinking-posts/2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.html">broadcast FM</a> and <a href="../../thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.html">a repeater</a> show the ring in real captures.</li>
+<li><strong>AM</strong> changes the amplitude and leaves the phase alone, so the dot moves in and out along one <strong>line</strong>. It looks as if it is breathing.</li>
+<li><strong>SSB</strong> is the audio itself, moved up to radio frequency. A single tone is one dot going round, one way for upper sideband and the other way for lower. This is the one place where the direction of rotation is in plain sight. Speech is hundreds of components at once, each turning at its own rate, so a voice fills a <strong>cloud</strong> that swells on the vowels and collapses in the pauses.</li>
+<li><strong>Digital modes</strong> key one of the three. Keying the frequency, as RTTY does, gives two rates of turn. Keying the phase gives <strong>points</strong>: two for BPSK, four for QPSK, eight for 8PSK. Keying amplitude and phase together gives a <strong>grid</strong>: 16-QAM, 64-QAM and beyond.</li>
+</ul>
+<p>Noise decides how many points you can afford. Every received point is smeared by the noise cloud from the first of the four pictures. The closer the points are packed, the less noise it takes for one to be mistaken for its neighbour. Modes with few points get through in poor conditions, and modes with many points need a strong, clean signal.</p>
+</section>
+<section id="see-it-move" class="level2">
+<h2 class="anchored" data-anchor-id="see-it-move">See it move</h2>
+<p>Each of these is a panel in Signal Explorer, with sliders for noise, tuning error and fading: <a href="../../apps/signal-explorer/index.html#4a">no signal</a>, <a href="../../apps/signal-explorer/index.html#4b">a carrier</a>, <a href="../../apps/signal-explorer/index.html#6a">CW</a>, <a href="../../apps/signal-explorer/index.html#5a">broadcast FM</a>, <a href="../../apps/signal-explorer/index.html#5c">broadcast AM</a>, <a href="../../apps/signal-explorer/index.html#5e">an upper sideband tone</a>, <a href="../../apps/signal-explorer/index.html#5f">a lower sideband tone</a>, <a href="../../apps/signal-explorer/index.html#5i">sideband voice</a>, <a href="../../apps/signal-explorer/index.html#6b">RTTY</a>, <a href="../../apps/signal-explorer/index.html#6d">BPSK</a>, <a href="../../apps/signal-explorer/index.html#6e">QPSK</a> and <a href="../../apps/signal-explorer/index.html#6g">16-QAM</a>.</p>
+<p>To do it with your own receiver:</p>
+<ul>
+<li><a href="../../guides-posts/2026-05-10-visualising-iq-setup/2026-05-10-visualising-iq-setup.html">Setup for IQ visualisation and digital signal processing</a>, which gets the whole toolchain running</li>
+<li><a href="https://github.com/IanHenry/sdrconnect-iq-visualiser">sdrconnect-iq-visualiser</a>, an SDRconnect plug-in for IQ plots without the GNU Radio learning curve</li>
+<li><a href="https://github.com/IanHenry/sdrplay-gnuradio-examples">sdrplay-gnuradio-examples</a>, GNU Radio flow graphs for capturing IQ from an SDRplay</li>
+</ul>
+<p>The same ground is covered in print in <em>Seeing signals: I and Q from first principles</em>, in RadCom for September 2026. The article and the talks are listed on the <a href="../../talks.html">Talks</a> page.</p>
 <style>
   /* The Cusdis iframe defaults to 150px, and its resize message does not always
      arrive, which leaves the form scrolling inside a small box. min-height sets
@@ -210,7 +311,7 @@ ul.task-list li input[type="checkbox"] {
   }
 </style>
 <section id="comments-section" hidden="">
-<h2 class="anchored" data-anchor-id="conclusion">Comments</h2>
+<h2 class="anchored">Comments</h2>
 <p>You don't need an account, just a name. Comments are read before they appear,
 so there may be a short delay before yours shows up.</p>
 <div id="cusdis_thread" data-host="https://cusdis.com" data-app-id="dea1e098-1427-480b-8085-9974093665c4"></div>
@@ -246,12 +347,12 @@ so there may be a short delay before yours shows up.</p>
 
 </main> <!-- /main -->
 <!-- Cookie / Privacy Banner -->
-<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#222; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
+<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
   <div style="flex:1; min-width:250px;">
     We use Google Analytics to collect anonymous data on site usage. 
-    <a href="https://g0lft.org/privacy.html" style="color:#1ecbe1; text-decoration:underline;">Learn more</a>.
+    <a href="https://g0lft.org/privacy.html" style="color:#4fb3ea; text-decoration:underline;">Learn more</a>.
   </div>
-  <button id="accept-cookies" style="background:#1ecbe1; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
+  <button id="accept-cookies" style="background:#4fb3ea; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
 </div>
 
 <script>
@@ -305,24 +406,6 @@ so there may be a short delay before yours shows up.</p>
    <a href="https://www.youtube.com/@G0LFT-AmateurRadio">YouTube</a>
   </div>
 </div>
-<!-- Desktop-only navbar logo -->
-<a href="https://g0lft.org" class="navbar-desktop-logo-link">
-  <img src="../../images/G0LFT_square_cropped.png" alt="Main Hub" class="navbar-desktop-logo">
-</a>
-
-<script>
-  // Move the logo into the desktop navbar on page load
-  document.addEventListener("DOMContentLoaded", function() {
-    const navbar = document.querySelector('.navbar');
-    const logo = document.querySelector('.navbar-desktop-logo-link');
-    if (navbar && logo) {
-      navbar.insertBefore(logo, navbar.firstChild);
-	  //navbar.insertBefore(logo, navbar.lastChild);
-    }
-  });
-</script>
-
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

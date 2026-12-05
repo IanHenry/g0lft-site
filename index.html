@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Dr Ian Henry, G0LFT: writing, talks and tools that follow a radio signal from the antenna to the decoded message.">
 
 <title>G0LFT</title>
 <style>
@@ -37,6 +38,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./images/favicon.ico" rel="icon">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -47,7 +50,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-55dafd1c916ec4cb4cdcca3101f4691d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1de9f340d2c1d21aac900cfcff1ec996.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,6 +78,29 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-latest .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-project','listing-website','listing-filters','listing-format','listing-engines','listing-language','listing-draft-mode','listing-title','listing-date','listing-categories','listing-description','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-image','listing-aliases',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      
+      searchColumns: ["listing-project","listing-website","listing-filters","listing-format","listing-engines","listing-language","listing-draft-mode","listing-title","listing-date","listing-categories","listing-description","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image","listing-aliases"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-latest'] = new List('listing-latest', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,13 +112,43 @@ ul.task-list li input[type="checkbox"] {
 
 <!-- intentionally empty — GA is handled by _cookie_consent.html -->
 
+<link rel="icon" type="image/svg+xml" href="./images/mark.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
 <link rel="manifest" href="./images/site.webmanifest">
-<meta name="theme-color" content="#1ecbe1">
+<meta name="theme-color" content="#1f74bd">
 
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="_theme/_base.css">
 <link rel="stylesheet" href="_theme/_colors.css">
@@ -104,46 +160,36 @@ ul.task-list li input[type="checkbox"] {
   <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo light-content">
+    <img src="./images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo dark-content">
+    </a>
+  </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link active" href="./index.html" aria-current="page"> 
-<span class="menu-text">Home</span></a>
+    <a class="nav-link" href="./writing.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./apps.html"> 
+<span class="menu-text">Tools</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./projects.html"> 
 <span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./apps.html"> 
-<span class="menu-text">Apps</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="https://course.g0lft.org"> 
-<span class="menu-text">Training</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./blog.html"> 
-<span class="menu-text">Blog</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./thinking.html"> 
-<span class="menu-text">Thinking</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./guides.html"> 
-<span class="menu-text">Guides</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./notebook.html"> 
-<span class="menu-text">Notebook</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./talks.html"> 
-<span class="menu-text">Talks &amp; Publications</span></a>
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./learn.html"> 
+<span class="menu-text">Learn</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
@@ -171,38 +217,120 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><img src="images/main_logo.png" class="centered-image"></p>
-<section id="welcome" class="level2">
+<div class="hero">
+<p><span class="eyebrow">Dr Ian Henry, G0LFT</span></p>
+<section id="follow-the-signal" class="level1">
+<h1>Follow the signal</h1>
+<p><span class="lede">From the antenna to the decoded message, every stage has a story. I write about it in RadCom, talk about it at clubs and conventions, and build tools so you can see it for yourself.</span></p>
+</section>
+</div>
+<div class="chain-wrap">
+<div class="chain-ends" aria-hidden="true"><span></span></div>
+<div class="chain">
+<div class="stage">
+<p><span class="stage-n">Stage 1</span></p>
+<section id="antenna" class="level3">
+<h3 class="anchored" data-anchor-id="antenna">Antenna</h3>
+<p>The station, and a packet node that is on the air all day.</p>
+<p><a href="./station.html">Station</a> · <a href="./projects/gb7cam.html">GB7CAM</a></p>
+</section>
+</div>
+<div class="stage">
+<p><span class="stage-n">Stage 2</span></p>
+<section id="receiver" class="level3">
+<h3 class="anchored" data-anchor-id="receiver">Receiver</h3>
+<p>Getting a software-defined radio to hand over its raw samples.</p>
+<p><a href="./guides-posts/2026-05-10-visualising-iq-setup/2026-05-10-visualising-iq-setup.html">IQ setup guide</a> · <a href="./projects/raspberry-pi-sdr.html">Pi SDR</a></p>
+</section>
+</div>
+<div class="stage featured">
+<p><span class="stage-n">Stage 3</span></p>
+<section id="i-and-q" class="level3">
+<h3 class="anchored" data-anchor-id="i-and-q">I and Q</h3>
+<p><em>Seeing signals</em>, RadCom, September 2026. What an SDR actually sees.</p>
+<p><a href="./talks.html#seeing-signals-i-and-q-from-first-principles">The article</a> · <a href="./thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.html">In pictures</a> · <a href="./apps/signal-explorer/index.html">Signal Explorer</a></p>
+</section>
+</div>
+<div class="stage">
+<p><span class="stage-n">Stage 4</span></p>
+<section id="error-correction" class="level3">
+<h3 class="anchored" data-anchor-id="error-correction">Error correction</h3>
+<p><em>Understanding FT8</em>, RadCom, May 2026. How a message survives the noise.</p>
+<p><a href="./talks.html#understanding-ft8-through-dna-sequencing-parallels">The article</a></p>
+</section>
+</div>
+<div class="stage">
+<p><span class="stage-n">Stage 5</span></p>
+<section id="decode" class="level3">
+<h3 class="anchored" data-anchor-id="decode">Decode</h3>
+<p>Teaching a machine to name the signals on a waterfall.</p>
+<p><a href="./blog-posts/2026-10-14-the-signals-were-real-this-time/2026-10-14-the-signals-were-real-this-time.html">The signals were real this time</a></p>
+</section>
+</div>
+</div>
+</div>
+<section id="selected-work" class="level2 block work-list">
+<h2 class="anchored" data-anchor-id="selected-work">Selected work</h2>
+<ul>
+<li><a href="./talks.html#seeing-signals-i-and-q-from-first-principles">Seeing signals: I and Q from first principles</a> <span class="kind">RadCom, September 2026</span></li>
+<li><a href="./talks.html#understanding-ft8-through-dna-sequencing-parallels">Understanding FT8 through DNA-sequencing parallels</a> <span class="kind">RadCom, May 2026</span></li>
+<li><a href="./apps/signal-explorer/index.html">Signal Explorer</a> <span class="kind">Browser tool</span></li>
+<li><a href="https://bench.g0lft.org">Bench Test</a> <span class="kind">Interactive syllabus circuits</span></li>
+<li><a href="./projects/gb7cam.html">GB7CAM</a> <span class="kind">Packet node, Cambridge</span></li>
+<li><a href="./talks.html#past-talks">Two talks at the RSGB Convention</a> <span class="kind">October 2026</span></li>
+<li><a href="https://course.g0lft.org">The licence course</a> <span class="kind">Free training course</span></li>
+</ul>
+</section>
+<div class="block split">
+<section id="latest-writing" class="level2">
+<h2 class="anchored" data-anchor-id="latest-writing">Latest writing</h2>
+<div id="listing-latest" class="quarto-listing quarto-listing-container-custom">
+<ul class="post-rows compact list">
+<li data-index="0" data-categories="QnVpbGRzJTJDM0QlMjBQcmludGluZyUyQ0VTUDMyJTJDTVFUVCUyQ0ZsZXhSYWRpbw==" data-listing-date-sort="1796428800000" data-listing-file-modified-sort="1796486518093" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1548">
+<span class="post-when listing-date">5 Dec 2026</span> <span class="post-what"><a class="post-title listing-title" href="./guides-posts/2026-12-05-on-air-sign/2026-12-05-on-air-sign.html">An ON AIR sign that listens to the shack</a></span>
+</li>
+<li data-index="1" data-categories="TWFjaGluZSUyMExlYXJuaW5nJTJDU0RSJTJDRGlnaXRhbCUyME1vZGVzJTJDS2l3aVNEUiUyQ1JlZmxlY3Rpb25z" data-listing-date-sort="1791936000000" data-listing-file-modified-sort="1796486518083" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1721">
+<span class="post-when listing-date">14 Oct 2026</span> <span class="post-what"><a class="post-title listing-title" href="./blog-posts/2026-10-14-the-signals-were-real-this-time/2026-10-14-the-signals-were-real-this-time.html">The Signals Were Real This Time</a></span>
+</li>
+<li data-index="2" data-categories="UGFja2V0JTIwUmFkaW8lMkNOZXR3b3JraW5nJTJDQU1QUk5ldCUyQ0hBTU5FVCUyQ0FSRURO" data-listing-date-sort="1788652800000" data-listing-file-modified-sort="1796486518156" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4082">
+<span class="post-when listing-date">6 Sep 2026</span> <span class="post-what"><a class="post-title listing-title" href="./thinking-posts/2026-09-06-four-networks-one-prefix/2026-09-06-four-networks-one-prefix.html">Four networks, one prefix</a></span>
+</li>
+<li data-index="3" data-categories="SVElMkNNb2R1bGF0aW9uJTJDRGlnaXRhbCUyME1vZGVzJTJDUHVibGljYXRpb25z" data-listing-date-sort="1786838400000" data-listing-file-modified-sort="1796486518156" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1026">
+<span class="post-when listing-date">16 Aug 2026</span> <span class="post-what"><a class="post-title listing-title" href="./thinking-posts/2026-08-16-combining-ask-fsk-psk/2026-08-16-combining-ask-fsk-psk.html">Can you combine ASK, FSK and PSK?</a></span>
+</li>
+</ul>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+<p><a href="./writing.html" class="more-link">All writing</a></p>
+</section>
+<section id="talks-and-teaching" class="level2">
+<h2 class="anchored" data-anchor-id="talks-and-teaching">Talks and teaching</h2>
+<p>I’m happy to give talks, run tutorials and help with training, online or in person within reach of Cambridge.</p>
+<ul>
+<li>Two talks at the RSGB Convention, Milton Keynes, October 2026</li>
+<li>Next: Sutton and Cheam Radio Society, 18 February 2027</li>
+<li>A free licence course, with Bench Test alongside it</li>
+</ul>
+<p><a href="./talks.html" class="more-link">Talks, publications and how to invite me</a></p>
+</section>
+</div>
+<section id="welcome" class="level2 block">
 <h2 class="anchored" data-anchor-id="welcome">Welcome</h2>
 <p>I’m Dr Ian Henry, a licensed UK radio amateur living just south of Cambridge, and a member of <a href="https://www.cdarc.org.uk/">Cambridge and District Amateur Radio Club (CDARC)</a> and the <a href="https://rsgb.org/">Radio Society of Great Britain (RSGB)</a>.</p>
-<p>If you’ve found your way here from one of my <a href="./talks.html">RadCom articles or talks</a>, welcome. They’re all listed on the <a href="./talks.html">Talks &amp; Publications</a> page, including <em>Understanding FT8 through DNA-sequencing parallels</em> and the <a href="./blog-posts/2026-04-25-ft8_dna_radcom.html">blog post</a> that goes with it.</p>
-<p>If you’d like to get in touch, collaborate, or talk radio, you can find contact details in the footer.</p>
+<p>If you’ve found your way here from one of my <a href="./talks.html">RadCom articles or talks</a>, welcome. There’s more about me and how I got here on the <a href="./about.html">About</a> page, and contact details are in the footer.</p>
 </section>
-<section id="teaching-learning-and-amateur-radio" class="level2">
-<h2 class="anchored" data-anchor-id="teaching-learning-and-amateur-radio">Teaching, learning, and amateur radio</h2>
-<p>This site brings together reflective writing, theory, practical guides, and the things I’m building, all focused on teaching, SDR, and modern amateur radio practice.</p>
-<p>You’ll find:</p>
-<ul>
-<li><a href="./projects.html"><strong>Projects</strong></a>: packet radio infrastructure, machine learning for signal identification, and SDR builds</li>
-<li><a href="./blog.html"><strong>Blog</strong></a>: posts exploring ideas and experiences</li>
-<li><a href="./thinking.html"><strong>Thinking</strong></a>: theory-focused writing on learning and SDR</li>
-<li><a href="./guides.html"><strong>Guides</strong></a>: practical guides for applying those ideas</li>
-<li><a href="./notebook.html"><strong>Notebook</strong></a>: working notes, speculative and self-correcting</li>
-<li><a href="./talks.html"><strong>Talks &amp; Publications</strong></a>: articles and conference sessions</li>
-</ul>
-<p>There’s more about me and how I got here on the <a href="./about.html">About</a> page.</p>
 
 
-</section>
+
 
 </main> <!-- /main -->
 <!-- Cookie / Privacy Banner -->
-<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#222; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
+<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
   <div style="flex:1; min-width:250px;">
     We use Google Analytics to collect anonymous data on site usage. 
-    <a href="https://g0lft.org/privacy.html" style="color:#1ecbe1; text-decoration:underline;">Learn more</a>.
+    <a href="https://g0lft.org/privacy.html" style="color:#4fb3ea; text-decoration:underline;">Learn more</a>.
   </div>
-  <button id="accept-cookies" style="background:#1ecbe1; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
+  <button id="accept-cookies" style="background:#4fb3ea; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
 </div>
 
 <script>
@@ -256,24 +384,6 @@ ul.task-list li input[type="checkbox"] {
    <a href="https://www.youtube.com/@G0LFT-AmateurRadio">YouTube</a>
   </div>
 </div>
-<!-- Desktop-only navbar logo -->
-<a href="https://g0lft.org" class="navbar-desktop-logo-link">
-  <img src="./images/G0LFT_square_cropped.png" alt="Main Hub" class="navbar-desktop-logo">
-</a>
-
-<script>
-  // Move the logo into the desktop navbar on page load
-  document.addEventListener("DOMContentLoaded", function() {
-    const navbar = document.querySelector('.navbar');
-    const logo = document.querySelector('.navbar-desktop-logo-link');
-    if (navbar && logo) {
-      navbar.insertBefore(logo, navbar.firstChild);
-	  //navbar.insertBefore(logo, navbar.lastChild);
-    }
-  });
-</script>
-
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

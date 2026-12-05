@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-55dafd1c916ec4cb4cdcca3101f4691d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-1de9f340d2c1d21aac900cfcff1ec996.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -88,11 +88,12 @@ ul.task-list li input[type="checkbox"] {
 
 <!-- intentionally empty — GA is handled by _cookie_consent.html -->
 
+<link rel="icon" type="image/svg+xml" href="../../images/mark.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicon-16x16.png">
 <link rel="manifest" href="../../images/site.webmanifest">
-<meta name="theme-color" content="#1ecbe1">
+<meta name="theme-color" content="#1f74bd">
 
 
 
@@ -106,46 +107,36 @@ ul.task-list li input[type="checkbox"] {
   <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo light-content">
+    <img src="../../images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo dark-content">
+    </a>
+  </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
-<span class="menu-text">Home</span></a>
+    <a class="nav-link" href="../../writing.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../apps.html"> 
+<span class="menu-text">Tools</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../projects.html"> 
 <span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../apps.html"> 
-<span class="menu-text">Apps</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="https://course.g0lft.org"> 
-<span class="menu-text">Training</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../blog.html"> 
-<span class="menu-text">Blog</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../thinking.html"> 
-<span class="menu-text">Thinking</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../guides.html"> 
-<span class="menu-text">Guides</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../notebook.html"> 
-<span class="menu-text">Notebook</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../talks.html"> 
-<span class="menu-text">Talks &amp; Publications</span></a>
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../learn.html"> 
+<span class="menu-text">Learn</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../about.html"> 
@@ -163,39 +154,11 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#why-bother" id="toc-why-bother" class="nav-link active" data-scroll-target="#why-bother">Why bother</a></li>
-  <li><a href="#the-input-the-rsgb-repeater-list" id="toc-the-input-the-rsgb-repeater-list" class="nav-link" data-scroll-target="#the-input-the-rsgb-repeater-list">The input: the RSGB repeater list</a></li>
-  <li><a href="#what-the-generator-does" id="toc-what-the-generator-does" class="nav-link" data-scroll-target="#what-the-generator-does">What the generator does</a>
-  <ul class="collapse">
-  <li><a href="#filtering" id="toc-filtering" class="nav-link" data-scroll-target="#filtering">Filtering</a></li>
-  <li><a href="#working-out-the-offset" id="toc-working-out-the-offset" class="nav-link" data-scroll-target="#working-out-the-offset">Working out the offset</a></li>
-  <li><a href="#choosing-the-mode" id="toc-choosing-the-mode" class="nav-link" data-scroll-target="#choosing-the-mode">Choosing the mode</a></li>
-  <li><a href="#bandwidth-the-one-that-surprised-me" id="toc-bandwidth-the-one-that-surprised-me" class="nav-link" data-scroll-target="#bandwidth-the-one-that-surprised-me">Bandwidth: the one that surprised me</a></li>
-  <li><a href="#ctcss" id="toc-ctcss" class="nav-link" data-scroll-target="#ctcss">CTCSS</a></li>
-  <li><a href="#organising-into-banks" id="toc-organising-into-banks" class="nav-link" data-scroll-target="#organising-into-banks">Organising into banks</a></li>
-  <li><a href="#airband" id="toc-airband" class="nav-link" data-scroll-target="#airband">Airband</a></li>
-  </ul></li>
-  <li><a href="#the-csv-traps" id="toc-the-csv-traps" class="nav-link" data-scroll-target="#the-csv-traps">The CSV traps</a>
-  <ul class="collapse">
-  <li><a href="#every-column-counts-including-the-ones-you-dont-use" id="toc-every-column-counts-including-the-ones-you-dont-use" class="nav-link" data-scroll-target="#every-column-counts-including-the-ones-you-dont-use">Every column counts, including the ones you don’t use</a></li>
-  <li><a href="#export-a-known-good-file-first" id="toc-export-a-known-good-file-first" class="nav-link" data-scroll-target="#export-a-known-good-file-first">Export a known-good file first</a></li>
-  <li><a href="#pad-the-unused-channels" id="toc-pad-the-unused-channels" class="nav-link" data-scroll-target="#pad-the-unused-channels">Pad the unused channels</a></li>
-  <li><a href="#name-length-and-character-set" id="toc-name-length-and-character-set" class="nav-link" data-scroll-target="#name-length-and-character-set">Name length and character set</a></li>
-  </ul></li>
-  <li><a href="#importing" id="toc-importing" class="nav-link" data-scroll-target="#importing">Importing</a></li>
-  <li><a href="#before-you-write-to-the-radio" id="toc-before-you-write-to-the-radio" class="nav-link" data-scroll-target="#before-you-write-to-the-radio">Before you write to the radio</a></li>
-  <li><a href="#doing-it-yourself" id="toc-doing-it-yourself" class="nav-link" data-scroll-target="#doing-it-yourself">Doing it yourself</a></li>
-  <li><a href="#related" id="toc-related" class="nav-link" data-scroll-target="#related">Related</a></li>
-  </ul>
-</nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Building a UK repeater memory file for your Yaesu</h1></header>
+<main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Building a UK repeater memory file for your Yaesu</h1></header>
 
 <header id="title-block-header">
 
@@ -204,6 +167,14 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="post-meta">
+<p>Guide · 27 July 2026</p>
+</div>
+<section class="level1 unnumbered unlisted">
+<h1 class="unnumbered unlisted">Building a UK repeater memory file for your Yaesu</h1>
+<div class="standfirst">
+<p>How to turn the RSGB repeater list into an organised, ready-to-import memory file, and the CSV traps that will bite you if you don’t.</p>
+</div>
 <p><img src="../../images/memory-builder.png" class="img-fluid"></p>
 <section id="why-bother" class="level2">
 <h2 class="anchored" data-anchor-id="why-bother">Why bother</h2>
@@ -498,15 +469,16 @@ so there may be a short delay before yours shows up.</p>
 
 
 </section>
+</section>
 
 </main> <!-- /main -->
 <!-- Cookie / Privacy Banner -->
-<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#222; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
+<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
   <div style="flex:1; min-width:250px;">
     We use Google Analytics to collect anonymous data on site usage. 
-    <a href="https://g0lft.org/privacy.html" style="color:#1ecbe1; text-decoration:underline;">Learn more</a>.
+    <a href="https://g0lft.org/privacy.html" style="color:#4fb3ea; text-decoration:underline;">Learn more</a>.
   </div>
-  <button id="accept-cookies" style="background:#1ecbe1; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
+  <button id="accept-cookies" style="background:#4fb3ea; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
 </div>
 
 <script>
@@ -560,24 +532,6 @@ so there may be a short delay before yours shows up.</p>
    <a href="https://www.youtube.com/@G0LFT-AmateurRadio">YouTube</a>
   </div>
 </div>
-<!-- Desktop-only navbar logo -->
-<a href="https://g0lft.org" class="navbar-desktop-logo-link">
-  <img src="../../images/G0LFT_square_cropped.png" alt="Main Hub" class="navbar-desktop-logo">
-</a>
-
-<script>
-  // Move the logo into the desktop navbar on page load
-  document.addEventListener("DOMContentLoaded", function() {
-    const navbar = document.querySelector('.navbar');
-    const logo = document.querySelector('.navbar-desktop-logo-link');
-    if (navbar && logo) {
-      navbar.insertBefore(logo, navbar.firstChild);
-	  //navbar.insertBefore(logo, navbar.lastChild);
-    }
-  });
-</script>
-
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
