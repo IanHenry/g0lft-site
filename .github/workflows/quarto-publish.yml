@@ -21,6 +21,14 @@ jobs:
        
       - name: Add CNAME
         run: echo "g0lft.org" > _site/CNAME
+
+      # Stops the deploy if a page that is on the live site has disappeared
+      # from the build, or a link inside the site is broken. A page that is
+      # meant to go is listed in tools/retired_urls.txt.
+      - name: Check no published page has gone
+        run: |
+          git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+          python3 tools/check_site.py
       
       - name: Publish to gh-pages
         uses: quarto-dev/quarto-actions/publish@v2

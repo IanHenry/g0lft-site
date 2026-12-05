@@ -1,0 +1,4 @@
+# Pages that are on the live site and are meant to disappear.
+# One path per line, as it appears on the site without the leading slash,
+# for example:  notebook-posts/2026-01-01-example/2026-01-01-example.html
+# tools/check_site.py stops the deploy for any missing page not listed here.
