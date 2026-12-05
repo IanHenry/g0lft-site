@@ -12,6 +12,7 @@ listing:
   template: _templates/post-rows.ejs
   date-format: "D MMM YYYY"
   page-size: 60
+page-layout: full
 ---
 
 # Writing

@@ -7,6 +7,7 @@ listing:
   sort: "date desc"
   template: _templates/post-rows.ejs
   date-format: "D MMM YYYY"
+page-layout: full
 ---
 
 # Learn

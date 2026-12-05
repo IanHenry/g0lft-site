@@ -12,6 +12,7 @@ listing:
   max-items: 4
   template: _templates/post-rows-compact.ejs
   date-format: "D MMM YYYY"
+page-layout: full
 ---
 
 ::: {.hero}
@@ -48,7 +49,7 @@ Getting a software-defined radio to hand over its raw samples.
 [IQ setup guide](guides-posts/2026-05-10-visualising-iq-setup/2026-05-10-visualising-iq-setup.qmd) · [Pi SDR](projects/raspberry-pi-sdr.qmd)
 :::
 
-::: {.stage .featured}
+::: {.stage}
 [Stage 3]{.stage-n}
 
 ### I and Q

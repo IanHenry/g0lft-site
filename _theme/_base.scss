@@ -22,13 +22,15 @@
   --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, Menlo, monospace;
   --page: 1160px;
-  --measure: 60ch;        /* about 70 characters of Archivo to the line */
+  --measure: 64ch;        /* about 70 characters of Archivo to the line */
 }
 
 /* ---------- Base ---------- */
 body {
   font-family: var(--font);
-  font-size: 1.0625rem;
+  /* Type grows with the window, so a wide screen gets a wider column in pixels
+     and still about 70 characters to the line: 17px on a phone, 20px at most. */
+  font-size: clamp(1.0625rem, 0.9rem + 0.28vw, 1.25rem);
   line-height: 1.6;
   color: var(--ink);
   background: var(--paper);
@@ -66,6 +68,9 @@ main pre, main div.sourceCode { max-width: 78ch; }
 main .callout { max-width: 66ch; }
 main .callout p, main .callout li { max-width: none; }
 main li p { max-width: none; }
+/* a figure may use the whole column; only its caption is held to the line */
+main figure p, main .quarto-figure p, main .quarto-layout-panel p { max-width: none; }
+main figcaption { max-width: var(--measure); }
 strong { font-weight: 650; }
 
 a {
@@ -211,10 +216,6 @@ main .stage p:last-child { margin-bottom: 0; }
 main .stage .stage-n { display: block; font-size: 0.9rem; font-weight: 650; color: var(--blue-deep); }
 main .stage h3 { font-size: 1.3rem; font-weight: 700; margin: 0.1rem 0 0.45rem; font-variation-settings: "wdth" 88; }
 main .stage a { font-weight: 650; font-size: 0.95rem; }
-.stage.featured { background: var(--blue); border-color: var(--blue); }
-main .stage.featured p, main .stage.featured h3, main .stage.featured .stage-n, main .stage.featured a { color: #fff; }
-main .stage.featured a { text-decoration-color: rgba(255, 255, 255, 0.6); }
-main .stage.featured a:hover { text-decoration-color: #fff; }
 /* the arrow to the next stage */
 .stage:not(:last-child)::after {
   content: "";

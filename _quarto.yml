@@ -44,8 +44,13 @@ format:
     toc: false
     sitemap: true
     title-block-style: none
-    page-layout: full
-    css: 
+    # Text pages are a centred reading column with the contents list beside it.
+    # The home page and the listing pages ask for the full width themselves.
+    page-layout: article
+    grid:
+      body-width: 800px
+      margin-width: 300px
+    css:
       - _theme/_base.css
       - _theme/_colors.css
     include-in-header: 

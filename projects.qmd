@@ -9,6 +9,7 @@ listing:
   fields: [image, title, description, status, categories]
   field-display-names:
     status: "Status"
+page-layout: full
 ---
 
 # Projects
