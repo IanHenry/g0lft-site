@@ -150,6 +150,28 @@ packed, the less noise it takes for one to be mistaken for its neighbour. Modes
 with few points get through in poor conditions, and modes with many points need a
 strong, clean signal.
 
+## Many carriers at once
+
+Everything so far has been one carrier. The modes that move the most data use
+many carriers at once, side by side. DAB radio, Freeview television and Wi-Fi all
+work this way, and so does FreeDV on the amateur bands. The technique is called
+OFDM.
+
+Plot the raw I and Q of one of these and there is nothing to read. Hundreds or
+thousands of arrows, each turning at its own rate, are added together, and their
+sum wanders all over the plane. It looks much like noise.
+
+![Sixty-four QPSK carriers added together, and one of them picked back out. Simulated.](images/many-carriers.svg){width=560}
+
+The shape is still there, one level down. Separate the carriers again, which the
+receiver does with the same kind of FFT that draws your waterfall, and look at
+any one of them. You find a constellation you already know. Each carrier of a DAB
+signal carries four phases. A Freeview multiplex I captured from my roof aerial
+runs 6,817 carriers, and each one is a 64-QAM grid.
+
+No single carrier is doing anything clever. Every one of them runs the same small
+constellation, and the capacity comes from running thousands at once.
+
 ## See it move
 
 Each of these is a panel in Signal Explorer, with sliders for noise, tuning

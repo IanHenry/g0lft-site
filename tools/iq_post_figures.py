@@ -238,7 +238,34 @@ def fig_shapes():
     save(fig, "shapes.svg")
 
 
+# ---- 7. many carriers at once ----
+def fig_many_carriers():
+    """Sixty-four QPSK carriers added together, and one of them picked back out."""
+    rng = np.random.default_rng(23)
+    n_carriers, n_symbols = 64, 220
+    points = np.array([1 + 1j, 1 - 1j, -1 + 1j, -1 - 1j]) / np.sqrt(2)
+    sent = rng.choice(points, (n_symbols, n_carriers))
+    # each row is one symbol period: an inverse FFT adds the carriers together
+    air = np.fft.ifft(sent, axis=1) * np.sqrt(n_carriers)
+    air = air + (rng.normal(0, 0.06, air.shape) + 1j * rng.normal(0, 0.06, air.shape))
+    # the receiver's FFT separates them again; look at just one carrier
+    back = np.fft.fft(air, axis=1) / np.sqrt(n_carriers)
+    one = back[:, 17]
+
+    raw = air.ravel()[:2600]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.6))
+    plane(a, lim=2.6)
+    a.plot(raw.real, raw.imag, ".", color=DOT, ms=2.4, alpha=0.45, rasterized=True)
+    a.set_title("all 64 carriers together", fontsize=10.5, color=INK, pad=6)
+    plane(b, lim=1.35)
+    b.plot(one.real, one.imag, ".", color=DOT, ms=3.2, alpha=0.6, rasterized=True)
+    b.set_title("one carrier, picked back out", fontsize=10.5, color=INK, pad=6)
+    fig.subplots_adjust(wspace=0.12)
+    save(fig, "many-carriers.svg")
+
+
 if __name__ == "__main__":
+    fig_many_carriers()
     fig_shadow()
     fig_ambiguity()
     fig_second_shadow()
