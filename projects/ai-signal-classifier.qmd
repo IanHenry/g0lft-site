@@ -2,6 +2,7 @@
 title: "AI Signal Classifier"
 description: "A machine-learning system that identifies amateur-radio modes from IQ, trained on real off-air recordings from public receivers."
 image: /images/constellation.png
+status: "In progress"
 categories: [Machine Learning, SDR, Digital Modes, DSP]
 ---
 

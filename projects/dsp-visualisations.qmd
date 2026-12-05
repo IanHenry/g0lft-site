@@ -2,6 +2,7 @@
 title: "DSP Visualisations"
 description: "Tools and writing that make IQ data and digital signal processing visible and intuitive."
 image: /images/iq-analyser.png
+status: "Ongoing"
 categories: [DSP, IQ, SDR, Teaching]
 ---
 

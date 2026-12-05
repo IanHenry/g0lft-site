@@ -1,0 +1,20 @@
+<%
+// One row per post: when and what kind on the left, title and description on
+// the right. The kind is read from the folder the post lives in.
+const kindOf = (p) => {
+  const s = String(p || "").replace(/\\/g, "/");
+  if (s.includes("blog-posts/")) return "Blog";
+  if (s.includes("thinking-posts/")) return "Thinking";
+  if (s.includes("guides-posts/")) return "Guide";
+  if (s.includes("notebook-posts/")) return "Notebook";
+  return "";
+};
+%>
+<ul class="post-rows list">
+<% for (const item of items) { %>
+<li <%= metadataAttrs(item) %>>
+<span class="post-when"><span class="post-kind"><%= kindOf(item.path) %></span> &middot; <span class="listing-date"><%= item.date %></span></span>
+<span class="post-what"><a class="post-title listing-title" href="<%- item.path %>"><%= item.title %></a><% if (item.description) { %><span class="post-desc listing-description"><%= item.description %></span><% } %></span>
+</li>
+<% } %>
+</ul>

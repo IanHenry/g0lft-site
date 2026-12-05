@@ -1,0 +1,32 @@
+---
+title: "Writing"
+description: "Everything written on this site, newest first: blog posts, theory, practical guides and working notes."
+listing:
+  id: all-writing
+  contents:
+    - blog-posts
+    - thinking-posts
+    - guides-posts
+    - notebook-posts
+  sort: "date desc"
+  template: _templates/post-rows.ejs
+  date-format: "D MMM YYYY"
+  page-size: 60
+---
+
+# Writing
+
+[Everything written on this site, newest first. Each piece is one of four kinds, and each kind has a page of its own.]{.lede}
+
+::: {.type-links}
+[Blog](blog.qmd) [Thinking](thinking.qmd) [Guides](guides.qmd) [Notebook](notebook.qmd)
+:::
+
+**Blog** posts explore ideas and experiences. **Thinking** is theory-focused
+writing on learning and SDR. **Guides** are practical, for applying those ideas.
+The **Notebook** holds working notes, speculative and self-correcting.
+
+My RadCom articles and my talks are listed on the [Talks](talks.qmd) page.
+
+::: {#all-writing}
+:::

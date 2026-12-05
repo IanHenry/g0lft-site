@@ -1,6 +1,7 @@
 ---
 title: "MMDVM Digital Voice Hotspot"
 description: "A Raspberry Pi and MMDVM hat running WPSD, giving low-power access to the digital voice networks from home."
+status: "In daily use"
 categories: [Digital Voice, C4FM, MMDVM, Raspberry Pi, WPSD]
 ---
 

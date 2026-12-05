@@ -1,9 +1,8 @@
 ---
 title: About
 ---
-<img src="images/main_logo.png" class="centered-image">
 
-## About
+# About
 
 I’m Dr Ian Henry and I live in a village just south of Cambridge. I am a licensed UK radio amateur and a member of [Cambridge and District Amateur Radio Club (CDARC)](https://www.cdarc.org.uk/), a friendly club which has been serving the Cambridge area since 1919.  I’m also a member of the [Radio Society of Great Britain (RSGB)](https://rsgb.org/) and write for their magazine [RadCom](https://rsgb.org/main/publications-archives/radcom/); my articles and talks are listed on the [Talks & Publications](talks.qmd) page. I sit on the RSGB Technical Forum, and I contribute to the [UK Radio Meteor Beacon project](https://ukmeteorbeacon.org/), which runs the GB3MBA beacon on 50.408MHz for detecting meteor trails.
 
@@ -13,6 +12,6 @@ My interests centre on digital modes, SDR, and the theory that sits behind moder
 
 Alongside operating, I’m passionate about teaching, training, and helping others enjoy the hobby, particularly by demystifying the underlying concepts rather than focusing only on procedures or equipment. I’m happy to give talks or run tutorials for clubs and groups; the [Talks & Publications](talks.qmd) page has the details.
 
-That runs through everything here: writing that explains *why* things work rather than only how, and [projects](projects.qmd) that try to make the invisible parts of radio visible. The [home page](index.qmd) lists the sections of the site.
+That runs through everything here: writing that explains *why* things work rather than only how, and [projects](projects.qmd) that try to make the invisible parts of radio visible. Everything I have written here is on the [Writing](writing.qmd) page, and the equipment is on the [Station](station.qmd) page.
 
 If you’d like to get in touch, collaborate, or talk radio, you can find contact details in the footer.

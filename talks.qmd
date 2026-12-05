@@ -1,9 +1,8 @@
 ---
 title: "Talks & Publications"
 ---
-<img src="images/main_logo.png" class="centered-image">
 
-## Talks & Publications
+# Talks & Publications
 
 Writing and speaking on amateur radio, digital modes, and the theory behind
 them. I'm particularly interested in explaining *why* things work rather than

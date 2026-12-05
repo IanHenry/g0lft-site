@@ -6,11 +6,12 @@ listing:
   type: grid
   grid-columns: 2
   categories: true
-  fields: [image, title, description, categories]
+  fields: [image, title, description, status, categories]
+  field-display-names:
+    status: "Status"
 ---
-<img src="images/main_logo.png" class="centered-image">
 
-## Projects
+# Projects
 
 A home for the things I'm building around amateur radio: packet infrastructure,
 machine learning for signal identification, SDR experiments, and tools that make

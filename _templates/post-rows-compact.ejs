@@ -1,0 +1,11 @@
+<%
+// A short list of posts: date on the left, title on the right.
+%>
+<ul class="post-rows compact list">
+<% for (const item of items) { %>
+<li <%= metadataAttrs(item) %>>
+<span class="post-when listing-date"><%= item.date %></span>
+<span class="post-what"><a class="post-title listing-title" href="<%- item.path %>"><%= item.title %></a></span>
+</li>
+<% } %>
+</ul>

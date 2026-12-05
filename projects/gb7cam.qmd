@@ -2,6 +2,7 @@
 title: "GB7CAM Packet Node"
 description: "A licensed packet radio node and supporting web infrastructure for the Cambridge area."
 image: /images/GB7CAM_square_cropped.png
+status: "Live"
 categories: [Packet Radio, AX.25, LinBPQ, Infrastructure]
 ---
 

@@ -17,27 +17,26 @@ website:
   site-url: "https://g0lft.org"
   favicon: images/favicon.ico
   navbar:
+    title: false
+    logo: images/logo-g0lft.svg
+    logo-alt: "G0LFT home"
     left:
-      - text: Home
-        href: index.qmd
+      - text: Writing
+        href: writing.qmd
+      - text: Tools
+        href: apps.qmd
       - text: Projects
         href: projects.qmd
-      - text: Apps
-        href: apps.qmd
-      - text: Training
-        href: https://course.g0lft.org
-      - text: Blog
-        href: blog.qmd
-      - text: Thinking
-        href: thinking.qmd
-      - text: Guides
-        href: guides.qmd
-      - text: Notebook
-        href: notebook.qmd
-      - text: Talks & Publications
+      - text: Talks
         href: talks.qmd
+      - text: Learn
+        href: learn.qmd
       - text: About
         href: about.qmd
+
+# Adds the type, date and standfirst under the heading of each post.
+filters:
+  - _filters/post-header.lua
 
 format:
   html:
@@ -56,5 +55,4 @@ format:
     include-after-body: 
       - _includes/_cookie-consent.html
       - _includes/_footer.html
-      - _includes/_navbar-logo.html
 

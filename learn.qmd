@@ -1,0 +1,57 @@
+---
+title: "Learn"
+description: "Free material for anyone working towards an amateur radio licence, or wanting to understand what their radio is doing."
+listing:
+  id: guides
+  contents: guides-posts
+  sort: "date desc"
+  template: _templates/post-rows.ejs
+  date-format: "D MMM YYYY"
+---
+
+# Learn
+
+[Free material for anyone working towards a licence, or wanting to understand what their radio is really doing.]{.lede}
+
+::: {.tool-grid}
+::: {.tool}
+### The licence course
+
+A free amateur radio training course, with the Bench Test pages alongside it.
+
+[course.g0lft.org](https://course.g0lft.org)
+:::
+
+::: {.tool}
+### Bench Test
+
+Interactive pages for the technical part of the syllabus. Move a component
+value and the page solves the circuit again.
+
+[bench.g0lft.org](https://bench.g0lft.org)
+:::
+
+::: {.tool}
+### Signal Explorer
+
+A radio simulator you can watch and hear, with nothing to install and no radio
+needed.
+
+[Open Signal Explorer](apps/signal-explorer/index.qmd)
+:::
+:::
+
+## Guides
+
+Practical guides to setting up equipment and software.
+
+::: {#guides}
+:::
+
+[All guides](guides.qmd){.more-link}
+
+## Talks and tutorials for clubs
+
+I'm happy to give talks, run tutorials and help with training, online or in
+person within reach of Cambridge. The details are on the
+[Talks](talks.qmd#invite-me) page.

@@ -2,6 +2,7 @@
 title: "Raspberry Pi SDR"
 description: "A self-contained, off-the-shelf device that shows IQ data live on a touchscreen and lets you listen to what you're looking at."
 image: /images/pi-sdr-build.jpg
+status: "Built and working"
 categories: [SDR, Raspberry Pi, IQ, GNU Radio, DSP]
 ---
 

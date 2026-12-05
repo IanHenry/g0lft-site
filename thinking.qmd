@@ -7,9 +7,8 @@ listing:
   categories: true
   fields: [image, date, title, description, reading-time, categories]
 ---
-<img src="images/main_logo.png" class="centered-image">
 
-## Thinking
+# Thinking
 
 Here you will find material teaching theoretical concepts needed for amateur radio
 

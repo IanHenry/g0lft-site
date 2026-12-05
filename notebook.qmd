@@ -7,9 +7,8 @@ listing:
   categories: true
   fields: [image, date, title, description, reading-time, categories]
 ---
-<img src="images/main_logo.png" class="centered-image">
 
-## Notebook
+# Notebook
 
 Working notes rather than finished pieces. Speculative, half-formed, and often
 self-correcting. Corrections are welcome.

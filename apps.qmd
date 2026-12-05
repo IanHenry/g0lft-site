@@ -1,9 +1,9 @@
 ---
-title: "Apps"
+title: "Tools"
 description: "Interactive tools that run in your browser, with nothing to install."
 ---
 
-# Apps
+# Tools
 
 Browser tools that run entirely on your own machine. Nothing is uploaded,
 nothing is installed, and none of them need a radio attached.

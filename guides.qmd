@@ -7,9 +7,8 @@ listing:
   categories: true
   fields: [image, date, title, description, reading-time, categories]
 ---
-<img src="images/main_logo.png" class="centered-image">
 
-## Guides
+# Guides
 
 Here you will find practical guides to setup equipment and software for digital modes and packet radio etc...
 
