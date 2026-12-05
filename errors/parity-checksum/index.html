@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parity &amp; Checksum, what each check catches, and what it misses</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../">How Information Survives Noise: all the tools</a>
+  <span>Part 1 · Detecting errors</span>
+</nav>
+
+<header class="page-head">
+  <h1>Parity &amp; Checksum</h1>
+  <p class="standfirst">
+    Sending twenty copies of a message works, and nobody would choose to do it. The practical alternative is a check: one bit standing in for seven, or a short number calculated from a whole message. Each check below catches a great deal, and each has a weakness you can predict.
+  </p>
+  <p class="on-air">
+    <strong>On the air.</strong> The E in a 7E1 serial setting is the parity bit in panel 1. The CHECK in a RAYNET message is a count, like the sums in panel 3. DMR sends some of its data in a grid like panel 2, with a stronger check than parity on each row and column.
+  </p>
+</header>
+
+<main>
+
+<section class="panel" id="panel-single">
+  <h2>1. One bit standing in for seven</h2>
+  <p class="hint">
+    The parity bit is chosen so the number of 1s across all eight bits is even.
+    The receiver counts again. <strong>Click any bit to flip it.</strong>
+  </p>
+  <div class="figure-scroll"><div id="single-figure"></div></div>
+  <div class="verdict" id="single-verdict"></div>
+  <div class="button-row">
+    <button type="button" id="single-reset">Reset</button>
+    <button type="button" id="single-one">Flip one bit</button>
+    <button type="button" id="single-two">Flip two bits</button>
+  </div>
+  <p class="catches" id="single-catches"></p>
+</section>
+
+<section class="panel" id="panel-grid">
+  <h2>2. Two dimensions: finding the error</h2>
+  <p class="hint">
+    The same idea in both directions: a parity bit for every row and every
+    column. <strong>Click any cell to flip it.</strong> Watch what happens to a
+    single error, the failing row and the failing column intersect at it.
+  </p>
+  <div class="figure-scroll"><div id="grid-figure"></div></div>
+  <div class="verdict" id="grid-verdict"></div>
+  <div class="button-row">
+    <button type="button" id="grid-reset">Reset</button>
+    <button type="button" id="grid-one">One error</button>
+    <button type="button" id="grid-two">Two errors</button>
+    <button type="button" id="grid-rect">Four in a rectangle</button>
+    <button type="button" id="grid-correct" disabled>Correct it</button>
+  </div>
+  <p class="catches" id="grid-catches"></p>
+</section>
+
+<section class="panel" id="panel-checksum">
+  <h2>3. A whole message reduced to a number</h2>
+  <div class="control-row">
+    <label for="csmsg">Message</label>
+    <input type="text" id="csmsg" value="CQ DE G0LFT" spellcheck="false">
+  </div>
+  <p class="hint">
+    Three schemes over the same bytes. <strong>Swap two characters</strong> and
+    watch which ones notice, swapping two characters is one of the commonest slips, second only to a single wrong character, and the commonest kind of transcription
+    error there is.
+  </p>
+  <div class="figure-scroll"><div id="checksum-figure"></div></div>
+  <div class="button-row">
+    <button type="button" id="cs-reset">Reset</button>
+    <button type="button" id="cs-swap">Swap two characters</button>
+    <button type="button" id="cs-change">Change one character</button>
+  </div>
+  <p class="catches" id="cs-catches"></p>
+</section>
+
+<section class="panel" id="panel-digit">
+  <h2>4. Check digits</h2>
+  <p class="hint">
+    Check digits are checksums designed against <em>human</em> error
+    specifically: mistyping a digit, and transposing two. A different threat
+    model from burst noise, and so a different code.
+    <strong>Click between two digits to swap them.</strong>
+  </p>
+  <div class="control-row metric-row">
+    <span class="label-ish">Scheme</span>
+    <label class="radio"><input type="radio" name="scheme" value="isbn13" checked> ISBN-13 <span class="mod">mod 10</span></label>
+    <label class="radio"><input type="radio" name="scheme" value="luhn"> Luhn <span class="mod">mod 10</span></label>
+    <label class="radio"><input type="radio" name="scheme" value="isbn10"> ISBN-10 <span class="mod">mod 11</span></label>
+  </div>
+  <div class="figure-scroll"><div id="digit-figure"></div></div>
+  <div class="verdict" id="digit-verdict"></div>
+  <div class="button-row">
+    <button type="button" id="digit-reset">Reset</button>
+  </div>
+  <p class="catches" id="digit-catches"></p>
+</section>
+
+<section class="panel" id="panel-crc">
+  <h2>5. What a CRC buys</h2>
+  <p>
+    Weighting fixed the order problem, and the scheme is still ad hoc. Nobody
+    can say precisely what it catches, only that it catches rather a lot.
+  </p>
+  <p>
+    A cyclic redundancy check replaces that with a <strong>guarantee</strong>.
+    Pick a divisor, a short bit pattern called the generator, and every burst
+    of damage no longer than the check is detected. That is proved, not
+    estimated, and the bursts it does miss can be described exactly. Every
+    AX.25 packet frame and every FT8 message carries one.
+  </p>
+  <p class="onward"><a href="../crc-explorer/">Go to the CRC Explorer →</a></p>
+</section>
+
+<section class="panel" id="panel-export">
+  <h2>6. Export</h2>
+  <p class="hint">
+    Filenames record which bits were flipped, so a figure can be regenerated
+    from its name alone. PNG at 2× for print.
+  </p>
+  <div class="button-row" id="export-row">
+    <button type="button" data-export="single" data-fmt="svg">Parity, SVG</button>
+    <button type="button" data-export="single" data-fmt="png">Parity, PNG</button>
+    <button type="button" data-export="grid" data-fmt="svg">Grid, SVG</button>
+    <button type="button" data-export="grid" data-fmt="png">Grid, PNG</button>
+    <button type="button" data-export="checksum" data-fmt="svg">Checksum, SVG</button>
+    <button type="button" data-export="checksum" data-fmt="png">Checksum, PNG</button>
+    <button type="button" data-export="digit" data-fmt="svg">Check digit, SVG</button>
+    <button type="button" data-export="digit" data-fmt="png">Check digit, PNG</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="page-foot">
+  <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
+</footer>
+
+<script src="js/parity.js"></script>
+<script src="js/checksum.js"></script>
+<script src="js/checkdigit.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

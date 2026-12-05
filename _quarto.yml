@@ -10,6 +10,11 @@ project:
     - apps/signal-explorer/css
     - apps/signal-explorer/js
     - apps/signal-explorer/shared
+    # The tools that go with the RadCom series "How Information Survives
+    # Noise", served at g0lft.org/errors as the articles print it. Built in
+    # the Error_correction repository by tools/deploy.py and copied in whole:
+    # each is a standalone page with its own styling, not a Quarto page.
+    - errors
 
 website:
   draft-mode: gone

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamming Playground, correcting an error with nobody to ask</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../">How Information Survives Noise: all the tools</a>
+  <span>Part 2 · Correcting errors</span>
+</nav>
+
+<header class="page-head">
+  <h1>Hamming Playground</h1>
+  <p class="standfirst">
+    A grid of parity bits can point at a damaged bit, at the cost of 17 check bits for 64. Richard Hamming’s code does it with three check bits for four, by arranging the checks so that the pattern of failures identifies the bit. It can also be fooled, and the way it is fooled matters to every code that came after.
+  </p>
+  <p class="on-air">
+    <strong>On the air.</strong> DMR protects parts of every transmission with Hamming codes. The two-error case in panel 4 is the reason FT8 puts a separate check around its error correction.
+  </p>
+</header>
+
+<main>
+
+<section class="panel" id="panel-data">
+  <h2>1. Four bits in, seven bits out</h2>
+  <div class="control-row">
+    <label for="value">Data</label>
+    <input type="number" id="value" min="0" max="15" step="1" value="11">
+    <span class="hint inline">0–15, or click the toggles.</span>
+  </div>
+  <div class="control-row" id="data-toggles"></div>
+
+  <div class="control-row metric-row">
+    <span class="label-ish">Code</span>
+    <label class="radio"><input type="radio" name="mode" value="plain" checked> Hamming(7,4)</label>
+    <label class="radio"><input type="radio" name="mode" value="extended"> Extended (8,4), one error fixed, two spotted</label>
+  </div>
+  <p class="hint" id="mode-note"></p>
+
+  <div class="control-row metric-row">
+    <span class="label-ish">Layout</span>
+    <label class="radio"><input type="radio" name="ordering" value="venn" checked> Data first, then checks</label>
+    <label class="radio"><input type="radio" name="ordering" value="positional"> Checks woven in (Hamming’s original)</label>
+  </div>
+  <p class="hint">
+    Same code, same four data bits, same three checks, only the order of the
+    seven positions differs. The first layout keeps the data bits together and
+    readable straight off the wire, which is called a <strong>systematic</strong>
+    code; Hamming’s original scatters the check bits through the word instead,
+    at positions 1, 2 and 4. A reader who meets both elsewhere should not
+    conclude that one of the sources is wrong.
+  </p>
+  <div class="verdict ok" id="codeword-readout"></div>
+</section>
+
+<section class="panel" id="panel-venn">
+  <h2>2. The diagram</h2>
+  <p class="hint">
+    Each circle holds four bits and is arranged to have even parity.
+    <strong>Click any bit to flip it.</strong> A circle whose parity has broken
+    is drawn heavy and dashed, and labelled <em>odd</em>.
+  </p>
+  <div class="figure-scroll"><div id="venn-figure"></div></div>
+  <p class="catches">
+    Every bit sits in a <strong>distinct</strong> combination of circles. That is
+    the entire mechanism: seven non-empty regions, seven bits, no collisions, so
+    the set of failing circles names the failing bit uniquely.
+  </p>
+</section>
+
+<section class="panel" id="panel-matrix">
+  <h2>3. The same thing, as arithmetic</h2>
+  <p class="hint">
+    Each row of the table below is one of the three circles above, in the same
+    colour. The 1s in a row mark which bits fall inside that circle, and the
+    received bits beneath them are the ones XORed together to test it. The three
+    answers, read as one three-bit number, point straight at the broken bit, that number is called the <strong>syndrome</strong>. Written in the usual
+    notation the table is <code>H</code> and the calculation is
+    <code>H·rᵀ</code>, but it is only the diagram above, written down.
+  </p>
+  <div class="figure-scroll"><div id="matrix-figure"></div></div>
+</section>
+
+<section class="panel" id="panel-decode">
+  <h2>4. What the decoder does about it</h2>
+  <div class="verdict" id="decode-verdict"></div>
+  <div class="figure-scroll"><div id="compare-figure"></div></div>
+  <div class="button-row">
+    <button type="button" id="reset">No errors</button>
+    <button type="button" id="one-error">One error</button>
+    <button type="button" id="two-errors">Two errors</button>
+    <button type="button" id="correct" disabled>Apply the correction</button>
+  </div>
+  <p class="catches" id="decode-catches"></p>
+</section>
+
+<section class="panel" id="panel-distance">
+  <h2>5. Why three check bits are enough</h2>
+  <div class="control-row metric-row">
+    <span class="label-ish">View</span>
+    <label class="radio"><input type="radio" name="dview" value="bars" checked> How far to each legal word</label>
+    <label class="radio"><input type="radio" name="dview" value="cube"> The 16 codewords and their nearest neighbours</label>
+  </div>
+  <div class="figure-scroll"><div id="distance-figure"></div></div>
+  <p class="catches" id="distance-catches"></p>
+</section>
+
+<section class="panel" id="panel-export">
+  <h2>6. Export</h2>
+  <p class="hint">
+    Filenames record the data value and which bits were flipped, so a figure is
+    reproducible from its name alone. PNG at 2× for print.
+  </p>
+  <div class="button-row">
+    <button type="button" data-export="venn" data-fmt="svg">Venn, SVG</button>
+    <button type="button" data-export="venn" data-fmt="png">Venn, PNG</button>
+    <button type="button" data-export="matrix" data-fmt="svg">Matrix, SVG</button>
+    <button type="button" data-export="matrix" data-fmt="png">Matrix, PNG</button>
+    <button type="button" data-export="compare" data-fmt="svg">Decoder, SVG</button>
+    <button type="button" data-export="compare" data-fmt="png">Decoder, PNG</button>
+    <button type="button" data-export="distance" data-fmt="svg">Distance, SVG</button>
+    <button type="button" data-export="distance" data-fmt="png">Distance, PNG</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="page-foot">
+  <p>
+    The two-error case is how the code behaves, and every program that decodes
+    it does the same. The decoder has no way to tell one error from two, so it
+    corrects, is wrong, and reports nothing. The extended code in panel 1
+    recognises two errors and declines to guess. A check wrapped around the
+    outside, as in FT8, catches what a decoder gets wrong.
+  </p>
+  <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
+</footer>
+
+<script src="js/hamming.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/venn.js"></script>
+<script src="js/matrix.js"></script>
+<script src="js/distance.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

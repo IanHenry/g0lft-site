@@ -30,6 +30,19 @@ Each mode shows where its numbers came from: the sample rate, tuning and
 filtering of the flowgraph that made the matching capture, or, where a value is
 a published standard rather than a measured one, it says so.
 
+## [How Information Survives Noise](errors/index.html)
+
+Nine tools on how radio detects and corrects errors, from "say again?" to
+FT8. Make five noisy copies of a callsign and take the majority; swap two
+digits an ISBN can't see; fool an error-correcting code with two flipped
+bits; watch an FT8 decoder work through its 83 checks and give up when the
+signal is too weak; and turn FT8's -21 dB into energy per bit to see why
+FT4, FT8 and WSPR are closer than their figures suggest.
+
+They go with a three-part series on error detection and correction, and the
+list is arranged by figure number. The short address is
+[g0lft.org/errors](errors/index.html).
+
 ## [Bench Test](https://bench.g0lft.org)
 
 Interactive pages for the technical part of the amateur radio syllabus, at

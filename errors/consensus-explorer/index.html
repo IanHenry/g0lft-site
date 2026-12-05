@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consensus Explorer, reconstructing a message from noisy copies</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../">How Information Survives Noise: all the tools</a>
+  <span>Part 1 · Detecting errors</span>
+</nav>
+
+<header class="page-head">
+  <h1>Consensus Explorer</h1>
+  <p class="standfirst">
+    Send the same message several times through a noisy channel and every copy
+    arrives damaged. Line them up, compare them column by column, and the
+    majority reconstructs an original that no single copy preserved.
+  </p>
+  <p class="on-air">
+    <strong>On the air.</strong> This is what a repeat buys you. When a callsign or a report is given twice in poor conditions, the receiving operator is doing what this page does: comparing copies and trusting what they agree on. Try 25% damage with two copies, then three.
+  </p>
+</header>
+
+<main>
+
+<section class="panel" id="panel-input">
+  <h2>1. The message and the channel</h2>
+
+  <div class="control-row">
+    <label for="message">Message</label>
+    <input type="text" id="message" value="CQ CQ DE G0LFT G0LFT K" spellcheck="false">
+  </div>
+  <p class="hint" id="normalised-note"></p>
+
+  <div class="control-grid">
+    <div class="control">
+      <label for="count">Copies received <output id="count-out">5</output></label>
+      <input type="range" id="count" min="2" max="20" step="1" value="5">
+    </div>
+    <div class="control">
+      <label for="sub">Substitution <output id="sub-out">25%</output></label>
+      <input type="range" id="sub" min="0" max="70" step="1" value="25">
+    </div>
+    <div class="control">
+      <label for="del">Deletion <output id="del-out">0%</output></label>
+      <input type="range" id="del" min="0" max="30" step="1" value="0">
+    </div>
+    <div class="control">
+      <label for="ins">Insertion <output id="ins-out">0%</output></label>
+      <input type="range" id="ins" min="0" max="30" step="1" value="0">
+    </div>
+  </div>
+
+  <p class="hint">
+    Substitution alone keeps every copy the same length, so the columns line up
+    by counting. Deletion and insertion are the advanced case: the copies no
+    longer agree on where anything is, and they have to be aligned before they
+    can be compared.
+  </p>
+
+  <div class="control-row">
+    <label for="seed">Seed</label>
+    <input type="number" id="seed" value="2026" step="1">
+    <button type="button" id="randomise">Randomise</button>
+    <span class="hint inline">A seed and these settings always reproduce the same copies.</span>
+  </div>
+</section>
+
+<section class="panel" id="panel-copies">
+  <h2>
+    2. What arrived
+    <button type="button" class="toggle" id="toggle-copies" aria-expanded="true">hide</button>
+  </h2>
+  <p class="hint">
+    The message as sent, then the copies as received. Characters that disagree
+    with the reconstruction below are marked. With twenty copies this gets tall.
+  </p>
+  <div class="figure-scroll"><div id="copies-figure"></div></div>
+</section>
+
+<section class="panel" id="panel-logo">
+  <h2>3. Confidence, measured</h2>
+
+  <div class="control-row metric-row">
+    <span class="label-ish">Height shows</span>
+    <label class="radio">
+      <input type="radio" name="metric" value="posterior" checked>
+      what I now know about the original
+    </label>
+    <label class="radio">
+      <input type="radio" name="metric" value="observed">
+      how alike the copies are
+    </label>
+  </div>
+
+  <p class="hint" id="metric-note"></p>
+
+  <div class="figure-scroll"><div id="logo-figure"></div></div>
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <p class="readout" id="logo-readout"></p>
+</section>
+
+<section class="panel" id="panel-consensus">
+  <h2>4. The reconstruction</h2>
+  <div class="figure-scroll"><div id="consensus-figure"></div></div>
+  <p class="readout" id="score-readout"></p>
+</section>
+
+<section class="panel" id="panel-export">
+  <h2>5. Export</h2>
+  <p class="hint">
+    The seed and settings are written into the filename, so a figure can be
+    regenerated from its name alone. PNG is rendered at 2× for print.
+  </p>
+  <div class="button-row">
+    <button type="button" data-export="logo" data-fmt="svg">Logo, SVG</button>
+    <button type="button" data-export="logo" data-fmt="png">Logo, PNG (2×)</button>
+    <button type="button" data-export="composite" data-fmt="svg">Composite, SVG</button>
+    <button type="button" data-export="composite" data-fmt="png">Composite, PNG (2×)</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="page-foot">
+  <p>
+    Sequence logos come from molecular biology, where they show how strongly
+    conserved each position of a DNA or protein motif is. The visual carries
+    over intact; what it measures here is described above.
+  </p>
+  <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
+</footer>
+
+<script src="js/noise.js"></script>
+<script src="js/consensus.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

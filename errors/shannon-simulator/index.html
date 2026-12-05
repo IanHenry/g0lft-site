@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shannon Channel Simulator, the ceiling, and how close we got</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../">How Information Survives Noise: all the tools</a>
+  <span>Part 3 · The limit</span>
+</nav>
+
+<header class="page-head">
+  <h1>Shannon Channel Simulator</h1>
+  <p class="standfirst">
+    In 1948 Claude Shannon proved how much information a noisy channel can carry, and how little energy each bit of message needs. He did not say which codes get there. This page works out his limit and shows how close the codes in this series come to it.
+  </p>
+  <p class="on-air">
+    <strong>On the air.</strong> No mode can work with less than −1.59 dB of energy per bit against the noise, and panel 4 shows how far real codes are from that. To see what FT8’s −21 dB means on the same scale, use the <a href="../energy-per-bit/">Energy per Bit</a> page.
+  </p>
+</header>
+
+<main>
+
+<section class="panel" id="panel-entropy">
+  <h2>1. How much is being said</h2>
+  <p class="hint">
+    A fair coin carries one bit. A coin that lands heads 99 times in a hundred
+    carries about a twelfth of that, almost everything it “says” was already
+    known. Entropy measures what is left after you subtract what you could have
+    guessed.
+  </p>
+  <div class="control-row">
+    <label for="bias">P(heads) <output id="bias-out">0.50</output></label>
+    <input type="range" id="bias" min="1" max="999" step="1" value="500">
+  </div>
+  <div class="figure-scroll"><div id="entropy-figure"></div></div>
+  <div class="verdict ok" id="entropy-readout"></div>
+</section>
+
+<section class="panel" id="panel-capacity">
+  <h2>2. The ceiling</h2>
+  <p class="hint">
+    Capacity is the most information a channel can carry, per use, however
+    cleverly you encode it. Note the shape of the binary curve: it reaches zero
+    at <em>p</em> = 0.5 and climbs back to 1 at <em>p</em> = 1, a channel that
+    lies every single time is exactly as useful as one that never does, because
+    you need only invert everything it says. Plots that stop at 0.5 hide that.
+  </p>
+  <div class="control-row">
+    <label for="cross">Crossover <em>p</em> <output id="cross-out">0.10</output></label>
+    <input type="range" id="cross" min="0" max="1000" step="1" value="100">
+  </div>
+  <div class="figure-scroll"><div id="bsc-figure"></div></div>
+  <div class="verdict ok" id="bsc-readout"></div>
+
+  <div class="control-row">
+    <label for="snr">AWGN SNR <output id="snr-out">10 dB</output></label>
+    <input type="range" id="snr" min="-10" max="30" step="1" value="10">
+  </div>
+  <div class="figure-scroll"><div id="awgn-figure"></div></div>
+  <div class="verdict ok" id="awgn-readout"></div>
+
+  <p class="hint">
+    The same result asked the other way round. Spend more of the band on each
+    bit of message, by sending two, five or twenty bits for every one that
+    matters, and the energy each message bit needs keeps falling. It does not
+    fall for ever.
+  </p>
+  <div class="figure-scroll"><div id="floor-figure"></div></div>
+  <div class="verdict ok" id="floor-readout"></div>
+</section>
+
+<section class="panel" id="panel-coded">
+  <h2>3. What a code buys</h2>
+  <p class="hint">
+    Every curve here is <strong>computed</strong>, not quoted. The Hamming
+    figures come from enumerating all 128 error patterns through the same
+    decoder as the Hamming Playground; the Reed–Solomon figures from the
+    standard block-error expression.
+  </p>
+  <div class="figure-scroll"><div id="coded-figure"></div></div>
+  <div class="verdict" id="coded-readout"></div>
+  <p class="catches" id="coded-catches"></p>
+</section>
+
+<section class="panel" id="panel-chase">
+  <h2>4. The chase</h2>
+  <p class="hint">
+    Each code is placed by its rate, the share of the bits sent that are
+    message, and by the energy per bit it needs to reach the target error rate
+    below. The wall on the left is Shannon’s, drawn in 1948: the least that any
+    code of that rate can need. Everything else is somebody trying to get
+    closer to it. The green
+    points are <em>measured</em>, real decoders run over a simulated channel, rather than computed in closed form, so each is withheld at targets its
+    simulation cannot resolve.
+  </p>
+  <div class="control-row">
+    <label for="target">Target error rate <output id="target-out">1e-5</output></label>
+    <input type="range" id="target" min="3" max="8" step="1" value="5">
+  </div>
+  <div class="figure-scroll"><div id="chase-figure"></div></div>
+  <div class="verdict" id="chase-readout"></div>
+  <p class="catches" id="chase-compare"></p>
+  <p class="catches" id="chase-gaps"></p>
+</section>
+
+<section class="panel" id="panel-export">
+  <h2>5. Export</h2>
+  <p class="hint">PNG at 2× for print.</p>
+  <div class="button-row">
+    <button type="button" data-export="entropy" data-fmt="svg">Entropy, SVG</button>
+    <button type="button" data-export="entropy" data-fmt="png">Entropy, PNG</button>
+    <button type="button" data-export="bsc" data-fmt="svg">BSC, SVG</button>
+    <button type="button" data-export="bsc" data-fmt="png">BSC, PNG</button>
+    <button type="button" data-export="awgn" data-fmt="svg">AWGN, SVG</button>
+    <button type="button" data-export="awgn" data-fmt="png">AWGN, PNG</button>
+    <button type="button" data-export="floor" data-fmt="svg">Floor, SVG</button>
+    <button type="button" data-export="floor" data-fmt="png">Floor, PNG</button>
+    <button type="button" data-export="coded" data-fmt="svg">Coded, SVG</button>
+    <button type="button" data-export="coded" data-fmt="png">Coded, PNG</button>
+    <button type="button" data-export="chase" data-fmt="svg">Chase, SVG</button>
+    <button type="button" data-export="chase" data-fmt="png">Chase, PNG</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="page-foot">
+  <p>
+    The −1.59 dB floor is derived here from the capacity formula, not typed in:
+    for spectral efficiency <em>η</em> the minimum is (2<sup>η</sup> − 1)/η,
+    which tends to ln 2 as η tends to zero. If the formula above it were wrong,
+    the number would move. A code of rate <em>R</em> is compared with that
+    expression at η = 2<em>R</em>, which is the usual Shannon limit for a code
+    of that rate: 0 dB at rate one half.
+  </p>
+  <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
+</footer>
+
+<script src="js/channel.js"></script>
+<script src="js/ft8-measured.js"></script>
+<script src="js/voyager-measured.js"></script>
+<script src="js/turbo-measured.js"></script>
+<script src="js/coding.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/plot.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

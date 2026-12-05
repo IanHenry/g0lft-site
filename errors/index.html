@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Information Survives Noise, the tools</title>
+<style>
+  :root {
+    --ink: #1a1f24; --ink-soft: #5a6672; --rule: #ccd4da;
+    --paper: #ffffff; --accent: #1c5d7a; --wash: #e3edf2;
+    --mono: Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto; max-width: 46rem; padding: 2.5rem 1.25rem 4rem;
+    font: 16px/1.6 "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink); background: var(--paper);
+  }
+  h1 { font-size: 1.6rem; margin: 0 0 .4rem; }
+  .standfirst { color: var(--ink-soft); margin: 0 0 2rem; }
+  h2 {
+    font-size: 1.05rem; margin: 2.4rem 0 .3rem;
+    padding-bottom: .3rem; border-bottom: 1px solid var(--rule);
+  }
+  h2 span { font-weight: 400; color: var(--ink-soft); }
+  .fig {
+    display: grid; grid-template-columns: 4.5rem 1fr; gap: .1rem .9rem;
+    padding: .7rem 0; border-bottom: 1px solid #eef2f4;
+  }
+  .fig:last-child { border-bottom: 0; }
+  .num {
+    font: 700 .8rem/1.7 var(--mono); color: var(--accent);
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  .what { margin: 0; }
+  .what a { color: var(--accent); font-weight: 600; }
+  .set {
+    grid-column: 2; margin: .15rem 0 0; font: .8rem/1.5 var(--mono);
+    color: var(--ink-soft);
+  }
+  .note {
+    background: var(--wash); border-left: 3px solid var(--accent);
+    padding: .8rem 1rem; margin: 1.6rem 0; font-size: .93rem;
+  }
+  .note p { margin: 0; }
+  .note p + p { margin-top: .6rem; }
+  footer a { color: var(--accent); }
+  footer {
+    margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+    font-size: .85rem; color: var(--ink-soft);
+  }
+  .start { margin: 1.4rem 0 0; padding: 0; list-style: none; }
+  .start li { padding: .55rem 0; border-bottom: 1px solid #eef2f4; }
+  .start li:last-child { border-bottom: 0; }
+  .start a { color: var(--accent); font-weight: 600; }
+  .also { font-size: .93rem; color: var(--ink-soft); margin: .6rem 0 0; }
+  .also a { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>How Information Survives Noise</h1>
+<p class="standfirst">
+  Nine tools that go with a three-part series on how radio detects and corrects
+  errors, from "say again?" to FT8. Each one runs in the browser with nothing
+  to install. If you have come here from the printed article, the list is
+  arranged by figure number so you can go straight to the one you were looking
+  at.
+</p>
+
+<div class="note">
+  <p>
+    <strong>Each tool does the real arithmetic.</strong> Nothing is a recording
+    or an animation, so you can push any of them past the point where it fails,
+    which is usually the most instructive part. Every figure can be saved as
+    SVG or PNG.
+  </p>
+</div>
+
+<h2>Three places to start</h2>
+<ul class="start">
+  <li>
+    <a href="energy-per-bit/">What does &minus;21 dB mean?</a>
+    Turn FT8&rsquo;s threshold into energy per bit, and see why FT4, FT8 and
+    WSPR are closer than their figures suggest.
+  </li>
+  <li>
+    <a href="ft8-explorer/">Watch an FT8 decoder give up.</a>
+    Turn the signal down past &minus;21 dB and see how many of its 83 checks
+    are still failing when it stops.
+  </li>
+  <li>
+    <a href="hamming-playground/">Fool an error-correcting code.</a>
+    Flip two bits and watch the decoder repair a third that was never damaged.
+  </li>
+</ul>
+
+<h2>Part 1 <span>Detecting errors: say again?</span></h2>
+
+<div class="fig">
+  <div class="num">Fig 1</div>
+  <p class="what">
+    Five damaged copies of one message, and the majority taken.
+    <a href="consensus-explorer/">Consensus Explorer</a>
+  </p>
+  <p class="set">message CQ CQ DE G0LFT G0LFT K &middot; 5 copies &middot; 25% substitution &middot; seed 2026</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 2</div>
+  <p class="what">
+    How sure the receiver can be of each character, with three copies and with twenty.
+    <a href="consensus-explorer/">Consensus Explorer</a>
+  </p>
+  <p class="set">same message &middot; 3 then 20 copies &middot; 60% substitution &middot; seed 2026</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 3</div>
+  <p class="what">
+    A sum that misses a swap, and an ISBN check digit that misses one too.
+    <a href="parity-checksum/">Parity &amp; Checksum</a>
+  </p>
+  <p class="set">panel 3, Swap two characters &middot; panel 4, ISBN-13, swap the last two digits</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 4</div>
+  <p class="what">
+    One parity bit: one flip caught, two flips missed.
+    <a href="parity-checksum/">Parity &amp; Checksum</a>
+  </p>
+  <p class="set">panel 1 &middot; the Flip one bit and Flip two bits buttons</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 5</div>
+  <p class="what">
+    Row and column parity finding a single error, and missing four.
+    <a href="parity-checksum/">Parity &amp; Checksum</a>
+  </p>
+  <p class="set">panel 2 &middot; the One error and Four in a rectangle buttons</p>
+</div>
+<p class="also">
+  Also for part 1: the <a href="crc-explorer/">CRC Explorer</a>, which works
+  through the check carried by every packet frame and every FT8 message.
+</p>
+
+<h2>Part 2 <span>Correcting errors: when there is nobody to ask</span></h2>
+
+<div class="fig">
+  <div class="num">Fig 1</div>
+  <p class="what">
+    Hamming&rsquo;s code as three circles, and one error identified.
+    <a href="hamming-playground/">Hamming Playground</a>
+  </p>
+  <p class="set">data 11 &middot; panel 2 &middot; the One error button</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 2</div>
+  <p class="what">
+    Two errors, and the undamaged third bit the decoder flips.
+    <a href="hamming-playground/">Hamming Playground</a>
+  </p>
+  <p class="set">data 11 &middot; panel 4 &middot; the Two errors button</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 3</div>
+  <p class="what">
+    One more bit, and the same two errors are recognised.
+    <a href="hamming-playground/">Hamming Playground</a>
+  </p>
+  <p class="set">panel 1, Extended (8,4) &middot; panel 4, Two errors</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 4</div>
+  <p class="what">
+    A curve through six points that survives the loss of three.
+    <a href="reed-solomon/">Reed&ndash;Solomon Recovery</a>
+  </p>
+  <p class="set">panel 1 &middot; delete three points</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 5</div>
+  <p class="what">
+    Four spare symbols spent on two errors, or on four erasures.
+    <a href="reed-solomon/">Reed&ndash;Solomon Recovery</a>
+  </p>
+  <p class="set">panel 3 &middot; Fill with errors, then Fill with erasures</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 6</div>
+  <p class="what">
+    A burst that destroys one block, shared among four by interleaving.
+    <a href="reed-solomon/">Reed&ndash;Solomon Recovery</a>
+  </p>
+  <p class="set">panel 5 &middot; one after another, then round-robin</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 7</div>
+  <p class="what">
+    The two codes of a compact disc repairing a scratch.
+    <a href="reed-solomon/">Reed&ndash;Solomon Recovery</a>
+  </p>
+  <p class="set">panel 6 &middot; a burst of 15 frames, then 20</p>
+</div>
+
+<h2>Part 3 <span>The limit, and how long it took</span></h2>
+
+<div class="fig">
+  <div class="num">Fig 1</div>
+  <p class="what">
+    The least energy a bit of message can need, and the floor it never reaches.
+    <a href="shannon-simulator/">Shannon Channel Simulator</a>
+  </p>
+  <p class="set">panel 2 &middot; the third chart</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 2</div>
+  <p class="what">
+    What a receiver throws away by rounding, and what keeping it is worth.
+    <a href="soft-decision/">Soft Decision Visualiser</a>
+  </p>
+  <p class="set">panel 1 at 5 dB, seed 7 &middot; panel 3</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 3</div>
+  <p class="what">
+    Codes from 1950 to FT8 against Shannon&rsquo;s limit.
+    <a href="shannon-simulator/">Shannon Channel Simulator</a>
+  </p>
+  <p class="set">panel 4 &middot; target error rate 1e-5</p>
+</div>
+
+<div class="fig">
+  <div class="num">Fig 4</div>
+  <p class="what">
+    An FT8 transmission, a decode, and a decoder giving up.
+    <a href="ft8-explorer/">FT8 Message Explorer</a>
+  </p>
+  <p class="set">message CQ G0LFT IO92 &middot; panels 1 and 5 &middot; &minus;20.5 dB, then &minus;21 dB</p>
+</div>
+<p class="also">
+  Also for part 3: <a href="energy-per-bit/">Energy per Bit</a>, which does the
+  sum behind &ldquo;what &minus;21 dB really means&rdquo; and compares eight
+  WSJT-X modes.
+</p>
+
+<footer>
+  <p><a href="https://g0lft.org/">&larr; g0lft.org</a> &middot; <a href="https://g0lft.org/apps.html">all the tools on the site</a></p>
+  <p>
+    Ian Henry, G0LFT &middot; ian@g0lft.org &middot; plain JavaScript that runs
+    in your browser, with nothing to install and nothing sent anywhere.
+  </p>
+</footer>
+
+</body>
+</html>
