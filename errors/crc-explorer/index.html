@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRC Explorer, a guarantee, and exactly what it misses</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../">How Information Survives Noise: all the tools</a>
+  <span>Part 1 · Detecting errors</span>
+</nav>
+
+<header class="page-head">
+  <h1>CRC Explorer</h1>
+  <p class="standfirst">
+    A cyclic redundancy check (CRC) is the check most digital modes rely on. It is long division with the remainder sent as the check value, and it comes with a guarantee: every burst of errors no longer than the check itself is detected. This page shows the division, the hardware that does it, and the errors that get past.
+  </p>
+  <p class="on-air">
+    <strong>On the air.</strong> Every AX.25 packet frame ends with a 16-bit CRC, which is the X-25 preset in panel 1. FT8 carries a 14-bit CRC inside every message, and the FT8 Explorer shows that one at work.
+  </p>
+</header>
+
+<main>
+
+<section class="panel" id="panel-setup">
+  <h2>1. The message and the generator</h2>
+
+  <div class="control-row">
+    <label for="message">Message</label>
+    <input type="text" id="message" value="G0LFT" spellcheck="false">
+    <span class="hint inline">A short message gives a clearer division.</span>
+  </div>
+
+  <div class="control-row">
+    <label for="preset">Preset</label>
+    <select id="preset"></select>
+  </div>
+  <p class="hint" id="preset-use"></p>
+
+  <p class="hint">
+    The <em>polynomial</em> below is the divisor everything else is measured
+    against, a short bit pattern, written in hex, and the next panel shows what
+    is actually done with it. <strong>A CRC is not defined by that pattern
+    alone.</strong> Nearly every “my CRC doesn’t match theirs” problem is a
+    mismatch in <em>init</em>, <em>reflection</em> or <em>xorout</em> rather
+    than in the polynomial, and no amount of staring at the polynomial reveals
+    it.
+  </p>
+
+  <div class="param-grid">
+    <div class="param">
+      <label for="p-width">Width</label>
+      <input type="number" id="p-width" min="3" max="32" step="1">
+    </div>
+    <div class="param">
+      <label for="p-poly">Polynomial</label>
+      <input type="text" id="p-poly" spellcheck="false">
+    </div>
+    <div class="param">
+      <label for="p-init">Init</label>
+      <input type="text" id="p-init" spellcheck="false">
+    </div>
+    <div class="param">
+      <label for="p-xorout">XorOut</label>
+      <input type="text" id="p-xorout" spellcheck="false">
+    </div>
+    <div class="param check">
+      <label class="radio"><input type="checkbox" id="p-refin"> Reflect in</label>
+    </div>
+    <div class="param check">
+      <label class="radio"><input type="checkbox" id="p-refout"> Reflect out</label>
+    </div>
+  </div>
+
+  <div class="verdict ok" id="value-readout"></div>
+  <p class="catches" id="vector-note"></p>
+</section>
+
+<section class="panel" id="panel-division">
+  <h2>2. Long division, the why</h2>
+  <p class="hint">
+    <strong>Treat the whole message as one enormous number and divide it by the
+    generator. The remainder is the check value.</strong> That really is all a
+    CRC is, long division, exactly as taught at school, with one change: the
+    arithmetic is XOR, so there are no carries to worry about and subtracting is
+    the same as adding. That single change is why the hardware in the next panel
+    is a handful of gates rather than a divider. (Formally, the message is a
+    <em>polynomial over GF(2)</em>, which is the mathematician’s name for
+    carry-free binary.)
+  </p>
+  <p class="hint">
+    This is the raw division: it equals the check value when <em>init</em> is
+    zero, neither reflection is set and <em>xorout</em> is zero. The other
+    parameters act around this core: <em>init</em> before it, reflection on the
+    way in and out, and <em>xorout</em> at the end.
+  </p>
+  <div class="button-row">
+    <button type="button" id="step-back">◀ Step</button>
+    <button type="button" id="step-play">▶ Play</button>
+    <button type="button" id="step-fwd">Step ▶</button>
+    <button type="button" id="step-end">Skip to end</button>
+    <button type="button" id="step-reset">Reset</button>
+    <span class="hint inline" id="step-count"></span>
+  </div>
+  <div class="figure-scroll"><div id="division-figure"></div></div>
+</section>
+
+<section class="panel" id="panel-register">
+  <h2>3. Shift register, the how</h2>
+  <p class="hint">
+    The same computation as hardware: a register with XOR taps at the
+    generator’s set bits, message bits clocked in one at a time. It advances on
+    the same click as the division above, and the bit deciding whether to XOR
+    is the division’s leading bit at that same step.
+  </p>
+  <div class="figure-scroll"><div id="register-figure"></div></div>
+  <p class="catches">
+    There are two ways to build this register and only one of them keeps step
+    with the division. The augmented form, feed the message, then flush the
+    register with zeros, lags by exactly the generator’s width. This is the
+    non-augmented form, which is in exact step.
+  </p>
+</section>
+
+<section class="panel" id="panel-lab">
+  <h2>4. Corruption laboratory</h2>
+  <p class="hint">
+    <strong>Click any bit to flip it.</strong> The check value is recomputed
+    against the original on every change.
+  </p>
+  <div class="figure-scroll"><div id="lab-figure"></div></div>
+  <div class="verdict" id="lab-verdict"></div>
+
+  <div class="control-row">
+    <label for="burst-len">Burst length <output id="burst-out">4</output></label>
+    <input type="range" id="burst-len" min="1" max="40" step="1" value="4">
+  </div>
+  <div class="control-row">
+    <label for="burst-pos">Position <output id="pos-out">0</output></label>
+    <input type="range" id="burst-pos" min="0" max="1" step="1" value="0">
+  </div>
+
+  <div class="button-row">
+    <button type="button" id="lab-reset">Reset</button>
+    <button type="button" id="lab-burst">Inject burst</button>
+    <button type="button" id="lab-craft">Craft an undetectable error</button>
+  </div>
+  <p class="catches" id="lab-catches"></p>
+</section>
+
+<section class="panel" id="panel-fec">
+  <h2>
+    5. A second job: checking a correction
+    <button type="button" class="toggle" id="toggle-fec" aria-expanded="false">show</button>
+  </h2>
+  <div id="fec-body" hidden>
+    <p>
+      Everything above uses a CRC the way part one of the series does: to detect
+      that something is wrong, so that the message can be sent again. It has a
+      second job.
+    </p>
+    <p>
+      A code that corrects errors can be pushed past what it can handle, and
+      then it may settle on a message that passes every check the code knows
+      how to make and is not the one that was sent. The
+      <a href="../hamming-playground/">Hamming Playground</a> shows this
+      happening with two errors.
+    </p>
+    <p>
+      The usual defence is a CRC calculated from the message before the
+      correcting code is applied, and checked after the decoder has finished.
+      FT8 does this with a 14-bit CRC. Its decoder usually knows when it has
+      failed and reports nothing. On the rare occasions when it settles on a
+      wrong message, the CRC disagrees and the message is thrown away. A
+      14-bit check passes one wrong message in 16,384 by chance, which is one reason
+      an impossible callsign occasionally appears on an FT8 screen. The
+      <a href="../ft8-explorer/">FT8 Explorer</a> shows the decoder and the
+      check together.
+    </p>
+  </div>
+</section>
+
+<section class="panel" id="panel-export">
+  <h2>6. Export</h2>
+  <p class="hint">
+    Filenames record the preset and the corruption applied. PNG at 2× for print.
+  </p>
+  <div class="button-row">
+    <button type="button" data-export="division" data-fmt="svg">Division, SVG</button>
+    <button type="button" data-export="division" data-fmt="png">Division, PNG</button>
+    <button type="button" data-export="register" data-fmt="svg">Register, SVG</button>
+    <button type="button" data-export="register" data-fmt="png">Register, PNG</button>
+    <button type="button" data-export="lab" data-fmt="svg">Laboratory, SVG</button>
+    <button type="button" data-export="lab" data-fmt="png">Laboratory, PNG</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="page-foot">
+  <p>
+    Two generators of the same length are not equally good, and how good one is
+    depends on how long the messages are as well as on the generator itself, a choice that is excellent for short frames can be mediocre for long ones.
+    (What varies is the smallest number of bit flips that can slip past
+    undetected: its <em>Hamming distance</em>.) Koopman’s published performance
+    tables are the reference; this tool does not attempt to compute it.
+  </p>
+  <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
+</footer>
+
+<script src="js/crc.js"></script>
+<script src="js/steps.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

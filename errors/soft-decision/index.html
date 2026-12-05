@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft Decision Visualiser, what you throw away when you round</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="../">How Information Survives Noise: all the tools</a>
+  <span>Part 3 · The limit</span>
+</nav>
+
+<header class="page-head">
+  <h1>Soft Decision Visualiser</h1>
+  <p class="standfirst">
+    A receiver measures a voltage and then, usually, rounds it to a 0 or a 1 and throws the rest away. A sample that was nearly a coin toss is reported with the same confidence as one that was unmistakable. Keeping how sure the receiver was costs nothing to transmit and is worth more than a decibel.
+  </p>
+  <p class="on-air">
+    <strong>On the air.</strong> Every WSJT-X decoder starts from confidences like the bars on this page.
+    The Fast, Normal and Deep settings on its Decode menu then differ in how
+    hard they work on them, which is why two decoders for the same mode can
+    differ in sensitivity.
+  </p>
+</header>
+
+<main>
+
+<section class="panel" id="panel-threshold">
+  <h2>1. Rounding to a bit</h2>
+  <p class="hint">
+    Seven samples arriving off the channel. The hard decision is the row of 0s
+    and 1s: flat, uniform, and equally sure of every one, a bit that barely
+    scraped over the threshold is reported with exactly the same conviction as
+    one that sailed past it. The bars beneath keep what that throws away. A long
+    bar means the receiver is nearly certain, a short one that it was close,
+    and which side of the line the bar falls on says whether it is a 0 or a 1. Same samples, confidence kept. Each bar is
+    a <strong>log-likelihood ratio</strong>, or LLR, the standard name for
+    “which value, and how sure”, written as one signed number.
+  </p>
+  <div class="control-row">
+    <label for="ebn0">Eb/N₀ <output id="ebn0-out">5 dB</output></label>
+    <input type="range" id="ebn0" min="0" max="120" step="1" value="50">
+  </div>
+  <div class="control-row">
+    <label for="seed">Seed</label>
+    <input type="number" id="seed" value="7" step="1">
+    <button type="button" id="reroll">New frame</button>
+  </div>
+  <div class="figure-scroll"><div id="threshold-figure"></div></div>
+  <div class="verdict" id="threshold-verdict"></div>
+</section>
+
+<section class="panel" id="panel-logo">
+  <h2>2. The same picture as part one</h2>
+  <p class="hint">
+    The Consensus Explorer in part one drew per-position confidence as stacked
+    letters, tall where the reconstruction was certain and short where it
+    wasn’t. Here is this frame drawn the same way, height is information in
+    bits, and the stack is split between the two candidates.
+  </p>
+  <div class="figure-scroll"><div id="logo-figure"></div></div>
+  <p class="catches">
+    <strong>This is the same quantity as in part one, calculated the same way.</strong>
+    Both pictures measure how much you have narrowed down what was really sent.
+    In part one the choice was between 38 characters and the evidence was a
+    column of copies to compare; here the choice is between two values and the
+    evidence is one voltage plus a model of the noise. Fewer things to choose
+    between, and evidence of a different kind, but the same sum, and the same
+    bar. The scribe comparing manuscripts and the decoder weighing a soft bit
+    are doing one job. <em>The difference that remains</em> is where the
+    confidence comes from: consensus earns it by looking repeatedly, a soft bit
+    infers it from a single look plus an assumption about the channel.
+    <em>Written out, both are log₂(N) − H(posterior over what was really
+    sent), part one with N = 38, this page with N = 2.</em>
+  </p>
+</section>
+
+<section class="panel" id="panel-compare">
+  <h2>3. What it is worth</h2>
+  <p class="hint">
+    The same code on the same channel, decoded two ways: once from the rounded
+    bits, worked out exactly, and once from the samples themselves, simulated. The gap between the curves is the value
+    of not rounding too early.
+  </p>
+  <div class="figure-scroll"><div id="compare-figure"></div></div>
+  <div class="verdict" id="gain-verdict"></div>
+  <p class="catches" id="gain-conditions"></p>
+</section>
+
+<section class="panel" id="panel-export">
+  <h2>4. Export</h2>
+  <p class="hint">Filenames record the seed and SNR. PNG at 2× for print.</p>
+  <div class="button-row">
+    <button type="button" data-export="threshold" data-fmt="svg">Threshold, SVG</button>
+    <button type="button" data-export="threshold" data-fmt="png">Threshold, PNG</button>
+    <button type="button" data-export="logo" data-fmt="svg">Logo, SVG</button>
+    <button type="button" data-export="logo" data-fmt="png">Logo, PNG</button>
+    <button type="button" data-export="compare" data-fmt="svg">Comparison, SVG</button>
+    <button type="button" data-export="compare" data-fmt="png">Comparison, PNG</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="page-foot">
+  <p>
+    The hard-decision curve is exact, obtained by enumerating all 128 error
+    patterns; the soft curve is simulated. The soft-decision gain quoted here is
+    measured for this code on this channel, not taken from the literature. The
+    commonly repeated figure is a rule of thumb that depends on the code and the
+    error rate, and does not
+    hold for a block code this short.
+  </p>
+  <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
+</footer>
+
+<script src="js/channel.js"></script>
+<script src="js/soft.js"></script>
+<script src="js/soft-measured.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/plot.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
