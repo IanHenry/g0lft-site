@@ -50,7 +50,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-1de9f340d2c1d21aac900cfcff1ec996.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bc79070bc68108e3c471953fffc74516.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -152,7 +152,7 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
@@ -168,13 +168,14 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#why-your-radio-does-this" id="toc-why-your-radio-does-this" class="nav-link" data-scroll-target="#why-your-radio-does-this">Why your radio does this</a></li>
   <li><a href="#reading-an-iq-plot" id="toc-reading-an-iq-plot" class="nav-link" data-scroll-target="#reading-an-iq-plot">Reading an IQ plot</a></li>
   <li><a href="#every-mode-has-a-shape" id="toc-every-mode-has-a-shape" class="nav-link" data-scroll-target="#every-mode-has-a-shape">Every mode has a shape</a></li>
+  <li><a href="#many-carriers-at-once" id="toc-many-carriers-at-once" class="nav-link" data-scroll-target="#many-carriers-at-once">Many carriers at once</a></li>
   <li><a href="#see-it-move" id="toc-see-it-move" class="nav-link" data-scroll-target="#see-it-move">See it move</a></li>
   </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">What your SDR sees: I and Q in pictures</h1></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">What your SDR sees: I and Q in pictures</h1></header>
 
 <header id="title-block-header">
 
@@ -280,6 +281,19 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Digital modes</strong> key one of the three. Keying the frequency, as RTTY does, gives two rates of turn. Keying the phase gives <strong>points</strong>: two for BPSK, four for QPSK, eight for 8PSK. Keying amplitude and phase together gives a <strong>grid</strong>: 16-QAM, 64-QAM and beyond.</li>
 </ul>
 <p>Noise decides how many points you can afford. Every received point is smeared by the noise cloud from the first of the four pictures. The closer the points are packed, the less noise it takes for one to be mistaken for its neighbour. Modes with few points get through in poor conditions, and modes with many points need a strong, clean signal.</p>
+</section>
+<section id="many-carriers-at-once" class="level2">
+<h2 class="anchored" data-anchor-id="many-carriers-at-once">Many carriers at once</h2>
+<p>Everything so far has been one carrier. The modes that move the most data use many carriers at once, side by side. DAB radio, Freeview television and Wi-Fi all work this way, and so does FreeDV on the amateur bands. The technique is called OFDM.</p>
+<p>Plot the raw I and Q of one of these and there is nothing to read. Hundreds or thousands of arrows, each turning at its own rate, are added together, and their sum wanders all over the plane. It looks much like noise.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/many-carriers.svg" class="img-fluid figure-img" width="560"></p>
+<figcaption>Sixty-four QPSK carriers added together, and one of them picked back out. Simulated.</figcaption>
+</figure>
+</div>
+<p>The shape is still there, one level down. Separate the carriers again, which the receiver does with the same kind of FFT that draws your waterfall, and look at any one of them. You find a constellation you already know. Each carrier of a DAB signal carries four phases. A Freeview multiplex I captured from my roof aerial runs 6,817 carriers, and each one is a 64-QAM grid.</p>
+<p>No single carrier is doing anything clever. Every one of them runs the same small constellation, and the capacity comes from running thousands at once.</p>
 </section>
 <section id="see-it-move" class="level2">
 <h2 class="anchored" data-anchor-id="see-it-move">See it move</h2>
