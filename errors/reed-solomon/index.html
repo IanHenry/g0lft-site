@@ -16,10 +16,10 @@
 <header class="page-head">
   <h1>Reed–Solomon Recovery</h1>
   <p class="standfirst">
-    Two points determine a line. Send five points from the same line and any three can be lost. Reed–Solomon codes are built on that idea, and the rest of this page is the machinery for doing the same thing when you don’t know which points are wrong.
+    Two points determine a line, and three numbers set a curve. Send six points from the same curve and any three can be lost. Reed–Solomon codes are built on that idea, and the rest of this page is the machinery for doing the same thing when you don’t know which points are wrong.
   </p>
   <p class="on-air">
-    <strong>On the air.</strong> JT65 is a Reed–Solomon mode: 63 symbols of six bits, each sent as a single tone. Digital television to the DVB-S standard and the Voyager spacecraft both use Reed–Solomon outside a second code, as the compact disc in panel 6 does.
+    <strong>On the air.</strong> JT65 is a Reed–Solomon mode: 63 symbols of six bits, each sent as a single tone. Digital television to the DVB-S standard puts Reed–Solomon outside a second code, as the compact disc in panel 6 does. Voyager 2 did the same from Uranus onwards, after a simpler outer code at Jupiter and Saturn.
   </p>
 </header>
 
@@ -30,9 +30,9 @@
   <p class="hint">
     Three numbers define a curve. Sample it at six places and send the samples.
     <strong>Click any point to delete it.</strong> While three survive, the
-    curve is unchanged and the message is intact, the redundancy isn’t a
-    checksum bolted on the end, it’s the same curve sampled more often than
-    necessary.
+    curve is unchanged and the message is intact. The extra points are simply
+    the same curve sampled more often than it needs to be, with nothing
+    bolted on the end.
   </p>
   <div class="figure-scroll"><div id="real-figure"></div></div>
   <div class="verdict" id="curve-verdict"></div>
@@ -46,29 +46,38 @@
 <section class="panel" id="panel-field">
   <h2>2. The same thing, without the picture</h2>
   <p class="hint">
-    That smooth curve was a useful lie. Real Reed–Solomon doesn’t use ordinary
-    numbers: it uses a system with a fixed set of values, sixteen in this example, where arithmetic
-    wraps round and every answer stays exact. Here is the identical polynomial
-    carrying the identical message, plotted honestly, a scatter of dots on a
-    16×16 grid. No curve. No smoothness. Nothing to eyeball. A number system
-    like this is called a <strong>finite field</strong>; this one is
-    <strong>GF(16)</strong>.
+    <strong>Delete points in panel 1 and watch this panel too.</strong> The
+    three numbers of the message come back below the grid while three points
+    survive, with no curve to see. Real Reed–Solomon doesn’t use
+    ordinary numbers. It uses a number system with only 16 values, 0 to 15,
+    where every sum and product is another of the 16, so nothing is ever
+    rounded and nothing grows too big to send. Here is a message of the same
+    kind, three numbers, carried the same way, and plotted as it really is, a
+    scatter of dots on a 16 by 16 grid with no smooth curve through them.
   </p>
   <div class="figure-scroll"><div id="field-figure"></div></div>
+  <div class="verdict" id="field-recovered"></div>
   <p class="catches">
-    <strong>Delete points here and interpolation still recovers the message,
-    exactly as before.</strong> The arithmetic works without the picture. The curve was only ever a way of
+    The arithmetic works without the picture. The curve was only ever a way of
     seeing it.
   </p>
-
-  <div class="control-row metric-row">
-    <span class="label-ish">Inspector</span>
-    <label for="fa">a</label>
-    <input type="number" id="fa" min="0" max="15" value="7">
-    <label for="fb">b</label>
-    <input type="number" id="fb" min="0" max="15" value="11">
-  </div>
-  <div class="verdict ok" id="field-arith"></div>
+  <details class="curious">
+    <summary id="gf-more">for the curious</summary>
+    <p class="hint">
+      A number system like this is called a <strong>finite field</strong>; this
+      one is <strong>GF(16)</strong>. Adding two of its values follows a bitwise
+      rule. Write both in binary and keep a 1 wherever exactly one of them has a
+      1. Try two values here.
+    </p>
+    <div class="control-row metric-row">
+      <span class="label-ish">Try</span>
+      <label for="fa">a</label>
+      <input type="number" id="fa" min="0" max="15" value="7">
+      <label for="fb">b</label>
+      <input type="number" id="fb" min="0" max="15" value="11">
+    </div>
+    <div class="verdict ok" id="field-arith"></div>
+  </details>
 </section>
 
 <section class="panel" id="panel-blocks">
@@ -79,14 +88,27 @@
   </div>
   <p class="hint" id="preset-use"></p>
   <p class="hint">
-    <strong>Click a symbol to erase it</strong>, you know which one is gone,
-    you just don’t know what it was. <strong>Shift-click to corrupt it</strong>, it is wrong, and nothing tells you which one. That difference is the
-    second big idea here: working out <em>where</em> the damage is costs exactly
-    as much as working out <em>what</em> the value should have been, so damage
-    you cannot locate costs twice as much to repair. Damage whose location you
-    already know is called an <strong>erasure</strong>, and the word is worth
-    keeping, it is the currency the rest of this page is spent in.
+    The code is named by two numbers. RS(15,11) sends blocks of 15 symbols, 11
+    of them message and 4 of them spare, and here each symbol is four bits, a
+    value from 0 to 15.
   </p>
+  <p class="hint">
+    <strong>Click a symbol to erase it.</strong> You know which one is gone,
+    though not what it held. <strong>To corrupt a symbol instead</strong>,
+    choose “corrupts it” below, or hold Shift as you click. A corrupted symbol
+    is wrong, and nothing tells you which one it is. That difference is the
+    second big idea here. Working out <em>where</em> the damage is costs
+    exactly as much as working out <em>what</em> the value should have been,
+    so damage you cannot locate costs twice as much to repair. Damage whose
+    location you already know is called an <strong>erasure</strong>. The word
+    is worth keeping, because it is the currency the rest of this page is
+    spent in.
+  </p>
+  <div class="control-row metric-row">
+    <span class="label-ish">A click</span>
+    <label class="radio"><input type="radio" name="tapmode" value="erase" checked> erases it</label>
+    <label class="radio"><input type="radio" name="tapmode" value="corrupt"> corrupts it</label>
+  </div>
   <div class="figure-scroll"><div id="blocks-figure"></div></div>
   <div class="figure-scroll"><div id="budget-figure"></div></div>
   <div class="button-row">
@@ -97,10 +119,25 @@
     <button type="button" id="blocks-over">One too many</button>
   </div>
   <p class="catches" id="blocks-catches"></p>
+  <details class="curious">
+    <summary id="powers-more">for the curious</summary>
+    <p class="hint">
+      While this note is open, each symbol in the block above has a second
+      line under it, the same value written as a power of a number called α
+      (alpha). Every value except 0 is some power of α, so multiplying two
+      values comes down to adding their powers, which is how the decoder does
+      its multiplication. Zero has no power and gets a dash. Close this note
+      and the line goes away.
+    </p>
+  </details>
 </section>
 
 <section class="panel" id="panel-decoder">
   <h2>4. The decoder</h2>
+  <p class="hint">
+    <strong>Damage the block in panel 3, then press Sweep</strong> and watch the
+    decoder test every position in turn and find the ones that are wrong.
+  </p>
   <div class="verdict" id="decode-verdict"></div>
   <p class="hint" id="syndrome-readout"></p>
   <div class="figure-scroll"><div id="chien-figure"></div></div>
@@ -110,27 +147,32 @@
     <button type="button" id="chien-end">Skip to end</button>
     <span class="hint inline" id="chien-count"></span>
   </div>
-  <p class="catches">
-    Two steps run before the sweep above. The first boils the whole received
-    block down to a handful of numbers that come out zero when nothing is wrong, these are the <strong>syndromes</strong>, and they are the readout just
-    below the verdict. The second works out, from those numbers alone, a
-    formula whose roots sit exactly where the errors are: that is the
-    <strong>Berlekamp–Massey</strong> algorithm, which is iterative and has no
-    natural picture, so only what goes in and what comes out are shown. The
-    sweep above then hunts for those roots by trying every position in turn, a
-    <strong>Chien search</strong>, and it is the part worth watching.
-  </p>
+  <details class="curious">
+    <summary id="decoder-more">for the curious</summary>
+    <p class="hint">
+      Two steps run before the sweep above. The first boils the whole received
+      block down to a handful of numbers that come out zero when nothing is
+      wrong; these are the <strong>syndromes</strong>, shown under the verdict.
+      The second works out, from those numbers alone, a formula whose roots sit
+      exactly where the errors are, the <strong>error locator</strong>, using
+      the <strong>Berlekamp–Massey</strong> algorithm, which has no natural
+      picture. The sweep then hunts for those roots by trying every position in
+      turn, a <strong>Chien search</strong>.
+    </p>
+    <p class="hint" id="locator-readout"></p>
+  </details>
 </section>
 
 <section class="panel" id="panel-interleave">
   <h2>5. Spreading the damage, interleaving</h2>
   <p class="hint">
-    A block can absorb only so many broken symbols, <em>t</em> of them, so a
-    burst longer than that destroys it outright. Send four blocks’ symbols
-    round-robin instead of one block at a time, and the same burst gets sliced
+    <strong>Choose an order and drag the burst along.</strong> A block can absorb
+    only so many broken symbols, <em>t</em> of them, so a burst longer than that
+    destroys it outright. Send four blocks’ symbols in rotation instead of one
+    block at a time, and the same burst gets sliced
     across all four, so no block sees more than its share. Shuffling the
     transmission order like this is called <strong>interleaving</strong>, and it
-    is the cheapest trick on this page: nothing is added, only reordered.
+    is the cheapest trick on this page. Nothing is added, only reordered.
   </p>
 
   <div class="control-row metric-row">
@@ -155,49 +197,91 @@
 <section class="panel" id="panel-circ">
   <h2>6. Two codes, cross-interleaved, the CD</h2>
   <p class="hint">
-    A compact disc runs two Reed–Solomon codes with delay lines between them.
-    The arrangement matters less than what passes from the first to the second:
-    <strong>In the arrangement modelled here, C1 repairs a single byte, and when it can’t, it refuses and flags
-    every byte it passes on.</strong> C2 receives those flags as erasures, damage whose location is already known, and an erasure costs one parity
-    symbol where an unflagged error costs two. The flags double C2’s reach, and
-    they were free: C1 knew anyway. An honest admission of defeat turns out to
-    be worth more than a guess, which is this series’ argument in one component.
+    <strong>Drag the slider to destroy a run of frames, and see how much comes
+    back.</strong> A compact disc runs two Reed–Solomon codes with delay lines
+    between them. The first decoder works on <strong>frames</strong> of 32
+    bytes read from the disc. It repairs a single bad byte, and when it can’t,
+    it gives up and marks every byte it passes on as suspect. The second
+    decoder works on <strong>words</strong> of 28 bytes, each gathered from 28
+    different frames, one byte from every fourth frame. A marked byte is an
+    erasure, damage whose position is known, and costs the second decoder one
+    spare where an unmarked error costs two, so the marks double what it can
+    repair. An honest admission of defeat is worth more than a guess, which is
+    this series’ argument in one component.
   </p>
   <div class="control-row">
     <label for="circ-burst">Burst <output id="circ-burst-out">12</output> frames</label>
     <input type="range" id="circ-burst" min="0" max="30" step="1" value="12">
   </div>
   <div class="figure-scroll"><div id="circ-figure"></div></div>
+  <div class="figure-scroll"><div id="circ-word-figure"></div></div>
   <div class="verdict" id="circ-verdict"></div>
   <p class="catches" id="circ-catches"></p>
 </section>
 
+<section class="panel" id="panel-trellis">
+  <h2>7. A small convolutional code, the kind Voyager uses inside, decoded step by step</h2>
+  <p class="hint">
+    Voyager wraps Reed–Solomon round a second kind of code, a convolutional
+    code. This is a small textbook code of that kind. For every message bit it
+    sends two: the first is whether the bit and the two before it hold an odd
+    number of 1s, the second the same for the bit and the one two places back.
+    So each bit sent depends on the last few message bits, and one message bit
+    is spread over several bits sent.
+  </p>
+  <p class="hint">
+    The decoder does not guess bit by bit. The encoder can only be in four
+    states (the last two message bits), and at each step it keeps, for every
+    state, the one way of arriving there that disagrees least with what was
+    received, and drops the other. At the end the path it kept is read off as
+    the message. As it opens, one received bit is already flipped, the first
+    bit of the third pair, the same as pressing <strong>One bit flipped</strong>;
+    <strong>No damage</strong> shows the clean case. <strong>Click any received
+    bit to move the flipped bit there</strong>, and watch one wrong bit cost one
+    disagreement and change nothing in the result.
+  </p>
+  <div class="control-row">
+    <button type="button" id="trellis-clean">No damage</button>
+    <button type="button" id="trellis-one">One bit flipped</button>
+  </div>
+  <div class="figure-scroll"><div id="trellis-figure"></div></div>
+  <div class="verdict" id="trellis-verdict"></div>
+</section>
+
 <section class="panel" id="panel-mds">
-  <h2>7. Why it is still in use</h2>
+  <h2>8. Why it is still in use</h2>
   <p>
-    <strong>Add one parity symbol, get exactly one more symbol of
-    protection.</strong> Nothing is wasted, and no code carrying the same
-    message in the same space can do any better, that is a proved ceiling, not
-    an observation. Written out, it says minimum distance
-    <strong>d = n − k + 1</strong>; the ceiling is the <strong>Singleton
-    bound</strong>, and the codes that reach it are called <strong>MDS</strong>,
-    maximum distance separable.
+    <strong>Add one spare symbol, and the code repairs one more erasure, or
+    half an error.</strong> Nothing is wasted, and no code carrying the same
+    message in the same space can do any better. That has been proved for
+    every possible code.
   </p>
   <p>
-    The second reason is about bursts. In RS(255,223), the code used on compact discs and by Voyager, a symbol is a whole byte, so a hit
-    that destroys all eight of its bits is still <strong>one symbol
-    error</strong>, costing exactly what a single flipped bit in that byte
-    would have cost. Damage that arrives in clumps is charged by the clump
-    rather than by the bit. That is why Reed–Solomon suits bursts, why it sits on the outside when
-    codes are stacked together, and why it is in every CD player. JT65 uses it
-    the same way: each of its 63 six-bit symbols is one tone, so interference
-    that wipes out a tone costs one symbol.
+    The second reason is about bursts. In RS(255,223), Voyager’s code, a symbol
+    is a whole byte, so a hit that destroys all eight of its bits is still
+    <strong>one symbol error</strong>, costing exactly what a single flipped bit
+    in that byte would have cost. A compact disc’s two codes use byte symbols
+    too. Damage that arrives in clumps is charged by the clump rather than by
+    the bit. That is why Reed–Solomon suits bursts, why it sits on the outside
+    when codes are stacked together, and why it is in every CD player. JT65
+    uses it the same way. Each of its 63 six-bit symbols is one tone, so
+    interference that wipes out a tone costs one symbol.
   </p>
   <p class="catches" id="mds-readout"></p>
+  <details class="curious">
+    <summary id="mds-more">for the curious</summary>
+    <p class="hint">
+      Written out, the first point says the minimum distance (the fewest places
+      in which two codewords differ) is <strong>d = n − k + 1</strong>. That
+      ceiling is the <strong>Singleton bound</strong>, and the codes that reach
+      it are called <strong>MDS</strong>, maximum distance separable.
+    </p>
+    <p class="hint" id="mds-formal"></p>
+  </details>
 </section>
 
 <section class="panel" id="panel-export">
-  <h2>8. Export</h2>
+  <h2>9. Export</h2>
   <p class="hint">
     Filenames record the code and the corruption applied. PNG at 2× for print.
   </p>
@@ -214,6 +298,8 @@
     <button type="button" data-export="interleave" data-fmt="png">Interleaving, PNG</button>
     <button type="button" data-export="circ" data-fmt="svg">CIRC, SVG</button>
     <button type="button" data-export="circ" data-fmt="png">CIRC, PNG</button>
+    <button type="button" data-export="trellis" data-fmt="svg">Trellis, SVG</button>
+    <button type="button" data-export="trellis" data-fmt="png">Trellis, PNG</button>
   </div>
 </section>
 
@@ -221,14 +307,13 @@
 
 <footer class="page-foot">
   <p>
-    Two different constructions share the name Reed–Solomon, and both are
-    equally efficient. Panels 1 and 2 use the one from the original 1960 paper,
-    which works by sampling a polynomial, the <em>evaluation</em> form. Panels
-    3 and 4 use the one built from a generator polynomial, which is what
-    practical systems use, the <em>cyclic</em> form. At full length they
-    hold the same codewords and differ in which codeword a message is given. A
-    reader who meets both elsewhere should not conclude that one of the sources
-    is wrong.
+    Two constructions share the name Reed–Solomon. Panels 1 and 2 use the
+    sampling idea of the 1960 paper, which sampled a polynomial at every value
+    of the number system, zero included. Sampled at all 15 non-zero values
+    (panel 2 uses six of them), it gives exactly the codewords of the form built from a generator
+    polynomial, the <em>cyclic</em> form, which is what practical systems use
+    and what panels 3 and 4 use. The two differ only in which codeword a given
+    message is given.
   </p>
   <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
 </footer>
@@ -241,6 +326,7 @@
 <script src="js/interleave.js"></script>
 <script src="js/circ.js"></script>
 <script src="js/blocks.js"></script>
+<script src="js/trellis.js"></script>
 <script src="js/export.js"></script>
 <script src="js/main.js"></script>
 </body>

@@ -30,7 +30,7 @@ body {
   background: var(--paper);
 }
 
-.page-head, main.page-foot { max-width: 60rem; margin: 0 auto; }
+.page-head, main, .page-foot { max-width: 60rem; margin: 0 auto; }
 
 .page-head { padding: 2.5rem 0 1.5rem; border-bottom: 1px solid var(--rule); }
 
@@ -86,7 +86,7 @@ h2 {
   margin-bottom: 0.5rem;
 }
 
-.control-row > label.label-ish {
+.control-row > label, .label-ish {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -170,6 +170,8 @@ button:active { background: #e4eaee; }
 
 .metric-row { gap: 1.25rem; }
 
+#panel-digit .metric-row { margin-top: 0.8rem; }
+
 .radio {
   display: inline-flex;
   align-items: center;
@@ -184,6 +186,16 @@ button:active { background: #e4eaee; }
 
 .radio input { accent-color: var(--accent); }
 
+/* A radio label sitting directly in a control row reads as a choice, not as
+ * the row's capitalised field label. */
+.control-row > label.radio {
+  font-size: 0.88rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  min-width: 0;
+}
+
 /* The modulus is the whole story in panel 4: 11 is prime and 10 is not, so
  * it is worth carrying on the label rather than hiding it in the caption. */
 .radio .mod {
@@ -197,11 +209,24 @@ button:active { background: #e4eaee; }
 
 .radio input:checked ~ .mod { color: var(--accent); border-color: var(--accent); }
 
+/* Each scheme carries a plain phrase under its name, so "mod 10" and "mod 11"
+ * are explained where they are first seen. */
+#panel-digit .metric-row { align-items: flex-start; }
+#panel-digit .radio { align-items: flex-start; max-width: 17rem; }
+#panel-digit .radio input { margin-top: 0.25rem; }
+.radio .scheme-name { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.4rem; }
+.radio .plain { flex-basis: 100%; font-size: 0.78rem; line-height: 1.35; color: var(--ink-soft); }
+.radio input:checked ~ .scheme-name .mod { color: var(--accent); border-color: var(--accent); }
+
 /* ---- figures ----------------------------------------------------------- */
 
 .figure-scroll { overflow-x: auto; padding: 0.25rem 0; }
 
 .figure-scroll svg { display: block; }
+
+/* Panel 3's figure is drawn at 1.4 times its own size on screen. main.js sets
+ * --fig-w to the SVG's width in its own units. */
+#checksum-figure svg { width: calc(var(--fig-w, 582) * 1.4px); height: auto; }
 
 #panel-copies.collapsed .figure-scroll { display: none; }
 
@@ -301,7 +326,7 @@ button[disabled]:hover {
 
 @media (max-width: 34rem) {
   body { padding: 0 0.85rem 3rem; }
-  .control-row > label.label-ish { min-width: 100%; }
+  .control-row > label, .label-ish { min-width: 100%; }
   .metric-row { gap: 0.4rem; }
 }
 

@@ -138,9 +138,14 @@
     return String(Math.round(t * 1000) / 1000);
   }
 
+  /* Error rates in words: "1 in 1000", not 10 to the minus three. A reader
+   * who has never met a negative power still reads this axis. */
+  var IN_WORDS = { 0: '1 in 1', 1: '1 in 10', 2: '1 in 100', 3: '1 in 1000',
+    4: '1 in 10,000', 5: '1 in 100,000', 6: '1 in a million',
+    7: '1 in 10 million', 8: '1 in 100 million', 9: '1 in a billion' };
   function expTick(t) {
-    var e = Math.round(Math.log10(t));
-    return '10' + sup(e);
+    var e = -Math.round(Math.log10(t));
+    return IN_WORDS[e] || ('10' + sup(-e));
   }
 
   var SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',

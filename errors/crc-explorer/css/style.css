@@ -190,6 +190,16 @@ button:active { background: #e4eaee; }
 
 .figure-scroll svg { display: block; }
 
+/* The division shrinks to fit the panel, so the 16-bit and 32-bit presets
+ * stay on the page, but never below 70% of its own size: a long message
+ * scrolls sideways instead. main.js sets --fig-w to the drawing's width. */
+#division-figure svg {
+  width: 100%;
+  max-width: calc(var(--fig-w, 700) * 1px);
+  min-width: calc(var(--fig-w, 700) * 0.7px);
+  height: auto;
+}
+
 #panel-copies.collapsed .figure-scroll { display: none; }
 
 .tooltip {
@@ -319,7 +329,7 @@ select {
 select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 
 /* Monospace only for the hex/binary check value, not for verdict prose. */
-#value-readout span { font-family: var(--mono); font-size: 0.82rem; }
+#value-readout code { font-family: var(--mono); font-size: 0.82rem; }
 
 .verdict code, .catches code {
   font-family: var(--mono);
@@ -327,6 +337,33 @@ select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 }
 
 #panel-fec p { max-width: 46rem; margin: 0 0 0.7rem; font-size: 0.92rem; }
+
+/* ---- newcomer layer ---------------------------------------------------- */
+
+/* One plain sentence of what to do, ahead of every control. */
+.lead { margin: 0 0 1rem; max-width: 46rem; font-size: 0.95rem; }
+
+.hint code { font-family: var(--mono); font-size: 0.82rem; color: var(--ink); }
+
+/* The reason a CRC catches bursts, set apart so it is not lost among hints. */
+.why {
+  margin: 0.9rem 0 0.4rem; max-width: 46rem; padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--rule); background: var(--panel);
+}
+.why p { margin: 0; font-size: 0.88rem; }
+.why strong { font-weight: 650; }
+
+/* "For the curious": the detail an experienced reader wants and a newcomer
+ * can skip, closed until asked for. */
+h3.curious {
+  margin: 1rem 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
 
 /* ---- footer ------------------------------------------------------------ */
 

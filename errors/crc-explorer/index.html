@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CRC Explorer, a guarantee, and exactly what it misses</title>
+<title>CRC Explorer: a guarantee, and exactly what it misses</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
 <header class="page-head">
   <h1>CRC Explorer</h1>
   <p class="standfirst">
-    A cyclic redundancy check (CRC) is the check most digital modes rely on. It is long division with the remainder sent as the check value, and it comes with a guarantee: every burst of errors no longer than the check itself is detected. This page shows the division, the hardware that does it, and the errors that get past.
+    A cyclic redundancy check (CRC) is the check your station relies on most. It is long division with the remainder sent as the check value, and it comes with a guarantee. Every burst of errors no longer than the check itself is detected. This page shows the division, the hardware that does it, and the errors that get past.
   </p>
   <p class="on-air">
     <strong>On the air.</strong> Every AX.25 packet frame ends with a 16-bit CRC, which is the X-25 preset in panel 1. FT8 carries a 14-bit CRC inside every message, and the FT8 Explorer shows that one at work.
@@ -27,6 +27,13 @@
 
 <section class="panel" id="panel-setup">
   <h2>1. The message and the generator</h2>
+
+  <p class="lead">
+    Type a short message, then look at panel 2. The message is divided by a
+    fixed number called the generator, and the remainder of that division is
+    the check value shown at the foot of this panel. Change one letter and
+    watch the check value change.
+  </p>
 
   <div class="control-row">
     <label for="message">Message</label>
@@ -40,63 +47,103 @@
   </div>
   <p class="hint" id="preset-use"></p>
 
-  <p class="hint">
-    The <em>polynomial</em> below is the divisor everything else is measured
-    against, a short bit pattern, written in hex, and the next panel shows what
-    is actually done with it. <strong>A CRC is not defined by that pattern
-    alone.</strong> Nearly every “my CRC doesn’t match theirs” problem is a
-    mismatch in <em>init</em>, <em>reflection</em> or <em>xorout</em> rather
-    than in the polynomial, and no amount of staring at the polynomial reveals
-    it.
-  </p>
-
   <div class="param-grid">
     <div class="param">
-      <label for="p-width">Width</label>
+      <label for="p-width">Width, the number of bits in the check</label>
       <input type="number" id="p-width" min="3" max="32" step="1">
     </div>
     <div class="param">
-      <label for="p-poly">Polynomial</label>
+      <label for="p-poly">Generator, written in hex</label>
       <input type="text" id="p-poly" spellcheck="false">
     </div>
-    <div class="param">
-      <label for="p-init">Init</label>
-      <input type="text" id="p-init" spellcheck="false">
-    </div>
-    <div class="param">
-      <label for="p-xorout">XorOut</label>
-      <input type="text" id="p-xorout" spellcheck="false">
-    </div>
-    <div class="param check">
-      <label class="radio"><input type="checkbox" id="p-refin"> Reflect in</label>
-    </div>
-    <div class="param check">
-      <label class="radio"><input type="checkbox" id="p-refout"> Reflect out</label>
-    </div>
   </div>
+  <p class="hint" id="poly-explain"></p>
 
   <div class="verdict ok" id="value-readout"></div>
-  <p class="catches" id="vector-note"></p>
+
+  <h3 class="curious">
+    For the curious: the other settings
+    <button type="button" class="toggle" data-toggle="curious-params" aria-expanded="false">show</button>
+  </h3>
+  <div id="curious-params" hidden>
+    <p class="hint">
+      Real CRCs add four more settings around the division. <em>Init</em> is
+      a value the register starts from in place of zero. <em>Reflect in</em>
+      and <em>Reflect out</em> reverse the order of the bits on the way in and
+      on the way out. <em>XorOut</em> is a value combined with the remainder at
+      the end. Nearly every “my CRC doesn’t match theirs” problem comes from
+      one of these four, and nothing in the generator tells you which. The
+      presets fill them in for you.
+    </p>
+    <div class="param-grid">
+      <div class="param">
+        <label for="p-init">Init</label>
+        <input type="text" id="p-init" spellcheck="false">
+      </div>
+      <div class="param">
+        <label for="p-xorout">XorOut</label>
+        <input type="text" id="p-xorout" spellcheck="false">
+      </div>
+      <div class="param check">
+        <label class="radio"><input type="checkbox" id="p-refin"> Reflect in</label>
+      </div>
+      <div class="param check">
+        <label class="radio"><input type="checkbox" id="p-refout"> Reflect out</label>
+      </div>
+    </div>
+    <p class="catches" id="vector-note"></p>
+  </div>
 </section>
 
 <section class="panel" id="panel-division">
-  <h2>2. Long division, the why</h2>
+  <h2>2. Long division: why it works</h2>
   <p class="hint">
-    <strong>Treat the whole message as one enormous number and divide it by the
-    generator. The remainder is the check value.</strong> That really is all a
-    CRC is, long division, exactly as taught at school, with one change: the
-    arithmetic is XOR, so there are no carries to worry about and subtracting is
-    the same as adding. That single change is why the hardware in the next panel
-    is a handful of gates rather than a divider. (Formally, the message is a
-    <em>polynomial over GF(2)</em>, which is the mathematician’s name for
-    carry-free binary.)
+    <strong>Treat the whole message as one long binary number, add as many
+    zeros to the end as the check has bits, and divide by the generator. The
+    remainder is the check value.</strong> It is long division as taught at
+    school with one change. Each column is added on its own with no carries,
+    so 1 plus 1 is 0, and taking away is the same as adding. That change is
+    why the hardware in panel 3 needs only a handful of simple gates.
   </p>
   <p class="hint">
-    This is the raw division: it equals the check value when <em>init</em> is
-    zero, neither reflection is set and <em>xorout</em> is zero. The other
-    parameters act around this core: <em>init</em> before it, reflection on the
-    way in and out, and <em>xorout</em> at the end.
+    The whole division is drawn below, with the remainder boxed. Press
+    <em>Reset</em> and then <em>Step</em> to watch it build one bit at a time,
+    with the column being worked on shaded. Each red row is the generator,
+    taken away wherever the leading bit of what is left is a 1. What is left
+    is written under it, with the next bits brought down, as in long division
+    at school.
   </p>
+  <p class="hint" id="bits-note"></p>
+  <p class="hint" id="raw-note"></p>
+  <div class="why">
+    <p>
+      <strong>Why it catches every short burst.</strong> A burst of damage
+      changes the message by a short pattern of bits, moved along to wherever
+      the burst struck. The remainder stays the same only if the generator
+      divides that change exactly. A burst no longer than the check makes a
+      pattern shorter than the generator, so the generator cannot go into it.
+      Moving the pattern along is the binary version of putting zeros on the
+      end, and because the generator ends in 1 that cannot help it divide
+      either. So the remainder changes for every burst no longer than the
+      check. The article makes the same argument with ordinary numbers. 1001
+      cannot go into 457, and because 1001 has no factor 2 or 5 it cannot go
+      into 457000 either. A generator ending in 1 is the binary version of a
+      number with no factor 2 or 5.
+    </p>
+  </div>
+  <h3 class="curious">
+    For the curious: the mathematician’s name
+    <button type="button" class="toggle" data-toggle="curious-gf2" aria-expanded="false">show</button>
+  </h3>
+  <div id="curious-gf2" hidden>
+    <p class="hint">
+      Mathematicians treat the message as a <em>polynomial over GF(2)</em>,
+      which is their name for binary arithmetic with no carries. Each bit is
+      the coefficient of a power of x, and the generator is a polynomial of
+      degree equal to the width. The burst argument above is then the
+      statement that the generator has no factor x.
+    </p>
+  </div>
   <div class="button-row">
     <button type="button" id="step-back">◀ Step</button>
     <button type="button" id="step-play">▶ Play</button>
@@ -109,20 +156,29 @@
 </section>
 
 <section class="panel" id="panel-register">
-  <h2>3. Shift register, the how</h2>
+  <h2>3. Shift register: how it is built</h2>
   <p class="hint">
-    The same computation as hardware: a register with XOR taps at the
-    generator’s set bits, message bits clocked in one at a time. It advances on
-    the same click as the division above, and the bit deciding whether to XOR
-    is the division’s leading bit at that same step.
+    This is the same computation done in hardware. A register holds the bits
+    that are left, with an XOR tap wherever the generator has a 1, and the
+    message is clocked in one bit at a time. XOR, short for exclusive or, is
+    the adding with no carries from panel 2, so 1 and 1 give 0. The register
+    advances on the same click as the division above, and the bit deciding
+    whether to XOR is the division’s leading bit at that same step.
   </p>
   <div class="figure-scroll"><div id="register-figure"></div></div>
-  <p class="catches">
-    There are two ways to build this register and only one of them keeps step
-    with the division. The augmented form, feed the message, then flush the
-    register with zeros, lags by exactly the generator’s width. This is the
-    non-augmented form, which is in exact step.
-  </p>
+  <h3 class="curious">
+    For the curious: two ways to build it
+    <button type="button" class="toggle" data-toggle="curious-register" aria-expanded="false">show</button>
+  </h3>
+  <div id="curious-register" hidden>
+    <p class="catches">
+      There are two ways to build this register, and only one of them keeps
+      step with the division. The augmented form feeds in the message and then
+      flushes the register with zeros. It runs behind the division by exactly
+      the generator’s width. The register drawn here is the non-augmented
+      form, which keeps exact step.
+    </p>
+  </div>
 </section>
 
 <section class="panel" id="panel-lab">
@@ -154,13 +210,13 @@
 <section class="panel" id="panel-fec">
   <h2>
     5. A second job: checking a correction
-    <button type="button" class="toggle" id="toggle-fec" aria-expanded="false">show</button>
+    <button type="button" class="toggle" id="toggle-fec" aria-expanded="true">hide</button>
   </h2>
-  <div id="fec-body" hidden>
+  <div id="fec-body">
     <p>
-      Everything above uses a CRC the way part one of the series does: to detect
-      that something is wrong, so that the message can be sent again. It has a
-      second job.
+      Everything above uses a CRC the way part one of the series does, to
+      detect that something is wrong so that the message can be sent again. It
+      has a second job.
     </p>
     <p>
       A code that corrects errors can be pushed past what it can handle, and
@@ -202,11 +258,13 @@
 
 <footer class="page-foot">
   <p>
-    Two generators of the same length are not equally good, and how good one is
-    depends on how long the messages are as well as on the generator itself, a choice that is excellent for short frames can be mediocre for long ones.
-    (What varies is the smallest number of bit flips that can slip past
-    undetected: its <em>Hamming distance</em>.) Koopman’s published performance
-    tables are the reference; this tool does not attempt to compute it.
+    Two generators of the same length are not equally good. How good one is
+    depends on how long the messages are as well as on the generator itself,
+    so a generator that is excellent for short frames can be mediocre for long
+    ones. What varies is the smallest number of bit flips that can slip past
+    undetected, called its <em>Hamming distance</em>. Koopman’s published
+    performance tables are the reference, and this tool does not attempt to
+    compute it.
   </p>
   <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
 </footer>

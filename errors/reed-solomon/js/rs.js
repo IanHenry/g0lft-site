@@ -3,18 +3,21 @@
  * Two constructions, both called Reed-Solomon and both MDS, and NOT the same
  * code:
  *
- *   evaluation form, the original 1960 construction. Message symbols are the
- *                      coefficients of a polynomial; the codeword is that
- *                      polynomial sampled at n distinct points. This is the one
- *                      the tool teaches with, because the idea is visible in it:
- *                      two points determine a line, send five, lose any three.
+ *   evaluation form, the sampling idea of the 1960 paper. Message symbols are
+ *                      the coefficients of a polynomial; the codeword is that
+ *                      polynomial sampled at n distinct points. Reed and Solomon
+ *                      sampled at every field element, zero included (length
+ *                      2^m); sampled at the 15 non-zero elements, as here, it
+ *                      gives exactly the codewords of the cyclic form. This is
+ *                      the one the tool teaches with, because the idea is visible
+ *                      in it: three numbers set a curve, send six, lose any three.
  *
  *   generator form, the cyclic/BCH-style construction used in practice.
  *                      Systematic: the data appears unchanged with parity
  *                      appended.
  *
- * The UI says which is on screen rather than implying they are interchangeable.
- * A reader who meets both elsewhere should not conclude one source is wrong.
+ * The UI says which is on screen. The two give the same codewords and differ
+ * in which codeword a message is given.
  *
  * Decoding note: errors are LOCATED with syndromes, Berlekamp-Massey and a
  * Chien search, then CORRECTED by solving the syndrome equations directly for
@@ -292,15 +295,15 @@
    * Each with a plain-language line on what it survives.
    */
   var PRESETS = [
-    { id: 'rs15_11', name: 'RS(15,11) over GF(16)', m: 4, n: 15, k: 11,
-      use: 'Small enough to inspect exhaustively. Corrects 2 symbol errors, ' +
+    { id: 'rs15_11', name: 'RS(15,11)', m: 4, n: 15, k: 11,
+      use: 'Small enough to inspect. Corrects 2 symbol errors, ' +
            'or 4 erasures, per block.' },
-    { id: 'rs15_9', name: 'RS(15,9) over GF(16)', m: 4, n: 15, k: 9,
+    { id: 'rs15_9', name: 'RS(15,9)', m: 4, n: 15, k: 9,
       use: 'More parity, more headroom: 3 errors or 6 erasures.' },
-    { id: 'rs255_223', name: 'RS(255,223) over GF(256)', m: 8, n: 255, k: 223,
+    { id: 'rs255_223', name: 'RS(255,223)', m: 8, n: 255, k: 223,
       use: 'The NASA/Voyager standard. Corrects 16 symbol errors per block, ' +
            'and a symbol is 8 bits, so a burst wrecking a whole byte costs one.' },
-    { id: 'rs255_239', name: 'RS(255,239) over GF(256)', m: 8, n: 255, k: 239,
+    { id: 'rs255_239', name: 'RS(255,239)', m: 8, n: 255, k: 239,
       use: 'Common in telecoms. 8 symbol errors per block.' }
   ];
 

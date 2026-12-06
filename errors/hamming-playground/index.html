@@ -19,7 +19,7 @@
     A grid of parity bits can point at a damaged bit, at the cost of 17 check bits for 64. Richard Hamming’s code does it with three check bits for four, by arranging the checks so that the pattern of failures identifies the bit. It can also be fooled, and the way it is fooled matters to every code that came after.
   </p>
   <p class="on-air">
-    <strong>On the air.</strong> DMR protects parts of every transmission with Hamming codes. The two-error case in panel 4 is the reason FT8 puts a separate check around its error correction.
+    <strong>On the air.</strong> DMR protects parts of every transmission with Hamming codes. The two-error case in panel 4 shows why FT8 puts a separate check around its error correction.
   </p>
 </header>
 
@@ -47,12 +47,12 @@
     <label class="radio"><input type="radio" name="ordering" value="positional"> Checks woven in (Hamming’s original)</label>
   </div>
   <p class="hint">
-    Same code, same four data bits, same three checks, only the order of the
-    seven positions differs. The first layout keeps the data bits together and
-    readable straight off the wire, which is called a <strong>systematic</strong>
-    code; Hamming’s original scatters the check bits through the word instead,
-    at positions 1, 2 and 4. A reader who meets both elsewhere should not
-    conclude that one of the sources is wrong.
+    Same code, same four data bits, same three checks; only the order of the
+    seven positions differs. The first layout keeps the four data bits together
+    at the front. Hamming’s original puts the check bits at positions 1, 2 and
+    4, so that the circles that fail add up to the position of the bad bit.
+    Choose it and every bit is numbered with its position, 1 to 7. Both
+    layouts send the data bits unchanged alongside the checks.
   </p>
   <div class="verdict ok" id="codeword-readout"></div>
 </section>
@@ -60,15 +60,19 @@
 <section class="panel" id="panel-venn">
   <h2>2. The diagram</h2>
   <p class="hint">
-    Each circle holds four bits and is arranged to have even parity.
-    <strong>Click any bit to flip it.</strong> A circle whose parity has broken
-    is drawn heavy and dashed, and labelled <em>odd</em>.
+    Each circle holds four bits and is arranged to hold an even number of 1s.
+    <strong>Click any bit to flip it.</strong> A circle whose count has gone odd
+    is drawn heavy and dashed, and labelled <em>odd</em>. The circles are
+    numbered 1, 2 and 4. Add up the numbers of the circles that go odd and you
+    get the bad bit’s position in Hamming’s own layout (d2 is in circles 1 and
+    4, so it is at position 5; switch to Hamming’s layout in panel 1 to see the
+    positions). The bit the decoder names is framed in a black square.
   </p>
   <div class="figure-scroll"><div id="venn-figure"></div></div>
   <p class="catches">
     Every bit sits in a <strong>distinct</strong> combination of circles. That is
-    the entire mechanism: seven non-empty regions, seven bits, no collisions, so
-    the set of failing circles names the failing bit uniquely.
+    the entire mechanism. There are seven non-empty regions and seven bits, with
+    no collisions, so the set of failing circles names the failing bit uniquely.
   </p>
 </section>
 
@@ -77,12 +81,26 @@
   <p class="hint">
     Each row of the table below is one of the three circles above, in the same
     colour. The 1s in a row mark which bits fall inside that circle, and the
-    received bits beneath them are the ones XORed together to test it. The three
-    answers, read as one three-bit number, point straight at the broken bit, that number is called the <strong>syndrome</strong>. Written in the usual
-    notation the table is <code>H</code> and the calculation is
-    <code>H·rᵀ</code>, but it is only the diagram above, written down.
+    received bits beneath them are the ones added up (odd or even) to test it.
+    The three answers, written circle 4, circle 2, circle 1 from left to right,
+    form one three-bit number that points at the bit the decoder will blame
+    (the broken one, if only one bit is wrong). That number is called the
+    <strong>syndrome</strong>.
   </p>
   <div class="figure-scroll"><div id="matrix-figure"></div></div>
+  <details class="curious">
+    <summary id="matrix-more">for the curious</summary>
+    <p class="hint">
+      Written in the usual notation the table above is <code>H</code> and the
+      test is <code>H·rᵀ</code>, but it is only the diagram, written down. The
+      generator <code>G</code> below makes the codeword. Each row is the
+      codeword for one data bit, and a message’s codeword is the sum (odd or
+      even, column by column) of the rows for its 1s. Its columns are in the
+      same order as <code>H</code>’s, and in the extended code each row has
+      the eighth bit as well, the parity of that row.
+    </p>
+    <div class="figure-scroll"><div id="gen-figure"></div></div>
+  </details>
 </section>
 
 <section class="panel" id="panel-decode">
@@ -95,7 +113,19 @@
     <button type="button" id="two-errors">Two errors</button>
     <button type="button" id="correct" disabled>Apply the correction</button>
   </div>
+  <p class="hint">
+    The decoder output row already shows what the decoder does. <strong>Apply
+    the correction</strong> puts its output into the circles in panel 2 and the
+    table in panel 3, so you can watch every check pass on it. The received
+    row keeps only the damage done on the way.
+  </p>
   <p class="catches" id="decode-catches"></p>
+  <h3>Two errors, with and without the eighth bit</h3>
+  <p class="hint">
+    The same two errors, d2 and p2, met first by the seven-bit decoder and then
+    with an eighth bit that counts the 1s in the whole codeword.
+  </p>
+  <div class="figure-scroll"><div id="merged-figure"></div></div>
 </section>
 
 <section class="panel" id="panel-distance">
@@ -105,6 +135,11 @@
     <label class="radio"><input type="radio" name="dview" value="bars" checked> How far to each legal word</label>
     <label class="radio"><input type="radio" name="dview" value="cube"> The 16 codewords and their nearest neighbours</label>
   </div>
+  <p class="hint">
+    Both views count how many bits differ between the received word and each
+    of the 16 codewords. That count is called the <strong>Hamming
+    distance</strong>, and a decoder looks for the codeword with the smallest.
+  </p>
   <div class="figure-scroll"><div id="distance-figure"></div></div>
   <p class="catches" id="distance-catches"></p>
 </section>
@@ -124,6 +159,8 @@
     <button type="button" data-export="compare" data-fmt="png">Decoder, PNG</button>
     <button type="button" data-export="distance" data-fmt="svg">Distance, SVG</button>
     <button type="button" data-export="distance" data-fmt="png">Distance, PNG</button>
+    <button type="button" data-export="merged" data-fmt="svg">Two errors, SVG</button>
+    <button type="button" data-export="merged" data-fmt="png">Two errors, PNG</button>
   </div>
 </section>
 
@@ -135,7 +172,7 @@
     it does the same. The decoder has no way to tell one error from two, so it
     corrects, is wrong, and reports nothing. The extended code in panel 1
     recognises two errors and declines to guess. A check wrapped around the
-    outside, as in FT8, catches what a decoder gets wrong.
+    outside, as in FT8, catches almost everything a decoder gets wrong.
   </p>
   <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
 </footer>

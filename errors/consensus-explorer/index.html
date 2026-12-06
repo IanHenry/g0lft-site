@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consensus Explorer, reconstructing a message from noisy copies</title>
+<title>Consensus Explorer: reconstructing a message from noisy copies</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -21,7 +21,7 @@
     majority reconstructs an original that no single copy preserved.
   </p>
   <p class="on-air">
-    <strong>On the air.</strong> This is what a repeat buys you. When a callsign or a report is given twice in poor conditions, the receiving operator is doing what this page does: comparing copies and trusting what they agree on. Try 25% damage with two copies, then three.
+    <strong>On the air.</strong> This is what a repeat buys you. When a callsign or a report is given twice in poor conditions, the receiving operator does what this page does, comparing the copies and trusting what they agree on. Try 25% damage with two copies, then three.
   </p>
 </header>
 
@@ -57,16 +57,19 @@
 
   <p class="hint">
     Substitution alone keeps every copy the same length, so the columns line up
-    by counting. Deletion and insertion are the advanced case: the copies no
+    by counting. Deletion and insertion are the advanced case. The copies no
     longer agree on where anything is, and they have to be aligned before they
     can be compared.
   </p>
 
   <div class="control-row">
-    <label for="seed">Seed</label>
-    <input type="number" id="seed" value="2026" step="1">
+    <label for="seed" title="A number that picks which characters the noise damages. The same number with the same settings always damages the same characters.">Noise pattern</label>
+    <input type="number" id="seed" value="2026" step="1"
+      title="A number that picks which characters the noise damages. The same number with the same settings always damages the same characters.">
     <button type="button" id="randomise">Randomise</button>
-    <span class="hint inline">A seed and these settings always reproduce the same copies.</span>
+    <span class="hint inline">This number, sometimes called a seed, picks which
+      characters get damaged. The same number with the same settings always
+      gives the same copies. Randomise picks a new one.</span>
   </div>
 </section>
 
@@ -76,8 +79,8 @@
     <button type="button" class="toggle" id="toggle-copies" aria-expanded="true">hide</button>
   </h2>
   <p class="hint">
-    The message as sent, then the copies as received. Characters that disagree
-    with the reconstruction below are marked. With twenty copies this gets tall.
+    The message as sent, then the copies as received. Characters that differ
+    from the message as sent are marked. With twenty copies this gets tall.
   </p>
   <div class="figure-scroll"><div id="copies-figure"></div></div>
 </section>
@@ -89,7 +92,7 @@
     <span class="label-ish">Height shows</span>
     <label class="radio">
       <input type="radio" name="metric" value="posterior" checked>
-      what I now know about the original
+      how sure the receiver is of what was sent
     </label>
     <label class="radio">
       <input type="radio" name="metric" value="observed">
@@ -99,14 +102,36 @@
 
   <p class="hint" id="metric-note"></p>
 
+  <div class="control-row">
+    <label class="radio">
+      <input type="checkbox" id="residual-letters">
+      draw every candidate letter at the foot of a column, however small
+    </label>
+  </div>
+
   <div class="figure-scroll"><div id="logo-figure"></div></div>
   <div id="tooltip" class="tooltip" hidden></div>
 
   <p class="readout" id="logo-readout"></p>
+
+  <h3 class="curious">
+    For the curious: how the height is measured
+    <button type="button" class="toggle" data-toggle="curious-metric" aria-expanded="false">show</button>
+  </h3>
+  <div id="curious-metric" hidden>
+    <p class="hint" id="metric-detail"></p>
+  </div>
 </section>
 
 <section class="panel" id="panel-consensus">
   <h2>4. The reconstruction</h2>
+  <p class="hint">
+    Each character is the one most copies agree on, drawn paler where the
+    receiver is less sure. Red marks a character that differs from what was
+    sent. A <strong>?</strong> means the copies disagree and there is no
+    majority, so the tool does not guess. A short dash, which appears only
+    with deletion or insertion, means most copies have nothing there.
+  </p>
   <div class="figure-scroll"><div id="consensus-figure"></div></div>
   <p class="readout" id="score-readout"></p>
 </section>
@@ -114,8 +139,9 @@
 <section class="panel" id="panel-export">
   <h2>5. Export</h2>
   <p class="hint">
-    The seed and settings are written into the filename, so a figure can be
-    regenerated from its name alone. PNG is rendered at 2× for print.
+    The noise pattern and the settings are written into the filename. Type the
+    same message, set those again, and you get the same figure. PNG is rendered
+    at 2× for print.
   </p>
   <div class="button-row">
     <button type="button" data-export="logo" data-fmt="svg">Logo, SVG</button>

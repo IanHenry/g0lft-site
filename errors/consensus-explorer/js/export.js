@@ -1,9 +1,11 @@
 /* Consensus Explorer, SVG and PNG download.
  *
  * Figure reproducibility depends on the filename: seed and settings are
- * encoded into it so a figure can be regenerated from its name alone months
- * later, which is the only realistic way to answer "how was this made?" when
- * the article comes back from the editor.
+ * encoded into it so that, with the same message typed in, a figure can be
+ * made again months later. The message itself is not in the name, so the
+ * name alone is not enough. Recording the settings is still the only
+ * realistic way to answer "how was this made?" when the article comes back
+ * from the editor.
  */
 (function (root) {
   'use strict';

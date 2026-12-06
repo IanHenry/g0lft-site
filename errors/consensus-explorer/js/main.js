@@ -15,6 +15,10 @@
     pIns: 0,
     seed: 2026,
     metric: 'posterior',
+    /* 'band': the candidates too short to read are one grey band at the foot
+     * of a column, which is what the article's Figure 2 prints. 'letters'
+     * draws every one of them as a tiny glyph. */
+    residual: 'band',
     copiesOpen: true
   };
 
@@ -96,7 +100,7 @@
 
     /* Logo */
     var lSvg = Logo.svgRoot(geo.width, 10);
-    var lH = Logo.drawLogo(lSvg, model, geo, 0, {});
+    var lH = Logo.drawLogo(lSvg, model, geo, 0, { residual: state.residual });
     lSvg.setAttribute('height', lH);
     lSvg.setAttribute('viewBox', '0 0 ' + geo.width + ' ' + lH);
     lSvg.querySelector('rect').setAttribute('height', lH);
@@ -105,30 +109,62 @@
 
     /* Consensus */
     var sSvg = Logo.svgRoot(geo.width, 10);
-    var sH = Logo.drawConsensus(sSvg, model, geo, 0);
+    var sH = Logo.drawConsensus(sSvg, model, geo, 0, current.originalRow);
     sSvg.setAttribute('height', sH);
     sSvg.setAttribute('viewBox', '0 0 ' + geo.width + ' ' + sH);
     sSvg.querySelector('rect').setAttribute('height', sH);
     mount($('consensus-figure'), sSvg);
 
     /* Readouts */
+    var band = state.residual === 'band'
+      ? ' The darker grey band at the foot of a column is all the other ' +
+        'characters together, sharing what doubt is left.'
+      : '';
+    /* Plain words first: what the height and the slices mean. The numbers
+     * behind them (bits, the estimated error rate, R_sequence) sit under
+     * "For the curious". */
     $('metric-note').textContent = state.metric === 'posterior'
-      ? 'Information about the original character, given the copies and a channel ' +
-        'estimated at ' + (100 * model.rate).toFixed(1) + '% error. Rises as copies ' +
-        'accumulate: more evidence, more certainty.'
-      : 'Schneider’s R_sequence, the sequence-logo standard: how peaked the ' +
-        'observed characters are, with a small-sample correction adapted to 38 characters. This measures ' +
-        'how alike the copies are, so it falls as copies accumulate and reveal the ' +
-        'true spread of the noise.';
+      ? 'Each column’s height is how sure the receiver can be of the character ' +
+        'sent there, from no idea at the bottom to certain at the top. Inside a ' +
+        'column each character takes a slice as tall as its share of the ' +
+        'evidence, so the more copies vote for a character, the bigger its ' +
+        'slice. More copies give more evidence and more certainty.' + band
+      : 'Each column’s height is how alike the copies are there. A column where ' +
+        'every copy agrees reaches the top. Inside a column each character takes ' +
+        'a slice in proportion to its votes, the number of copies showing it. ' +
+        'This height falls as copies accumulate, because more copies show the ' +
+        'true spread of the noise.' + band;
 
+    var share = model.maxBits > 0 ? 100 * model.meanBits / model.maxBits : 0;
     $('logo-readout').innerHTML =
-      'Mean information <strong>' + model.meanBits.toFixed(2) + ' bits</strong> ' +
-      'of a possible ' + model.maxBits.toFixed(2) + '.';
+      'On average a column reaches <strong>' + share.toFixed(0) + '% of full ' +
+      'height</strong>.';
 
+    var bitsLine = 'Height is measured in bits. A column that could be any of ' +
+      'the 38 characters is at 0 bits, and picking out one character of 38 ' +
+      'takes ' + model.maxBits.toFixed(2) + ' bits, the full height. On average ' +
+      'a column here reaches ' + model.meanBits.toFixed(2) + ' bits. ';
+    $('metric-detail').textContent = state.metric === 'posterior'
+      ? bitsLine + 'Each slice is the receiver’s estimate of the chance that ' +
+        'its character was the one sent, worked out from how many copies show ' +
+        'it. The receiver is not told the damage setting, so it estimates the ' +
+        'error rate from how often the copies disagree with each other. Here ' +
+        'that estimate is ' + (100 * model.rate).toFixed(1) + '% against ' +
+        Math.round(state.pSub * 100) + '% on the substitution slider. It is worked ' +
+        'out from these copies alone, so it rarely matches the slider exactly.'
+      : bitsLine + 'This view uses Schneider’s R_sequence, the standard measure ' +
+        'for sequence logos. It includes the Miller-Madow correction for small ' +
+        'samples, worked out from the number of different ' +
+        'characters seen in the column.';
+
+    var ties = model.columns.filter(function (c) { return c.tied; }).length;
     $('score-readout').innerHTML = current.original
       ? 'Recovered <strong>' + current.score.matched + ' of ' + current.score.total +
         '</strong> characters (' + current.score.pct.toFixed(1) + '%) from ' +
-        state.count + ' copies.'
+        state.count + ' copies.' +
+        (ties ? ' At ' + (ties === 1 ? 'one position' : ties + ' positions') +
+          ' the copies disagree with no majority, so the reconstruction shows ' +
+          'a ? there and does not guess.' : '')
       : 'Enter a message above.';
   }
 
@@ -186,7 +222,7 @@
   function exportFigure(which, fmt) {
     var model = current.model;
     var avail = Math.max(320, $('logo-figure').clientWidth || 900);
-    var built = Logo.render(which, current, model, avail);
+    var built = Logo.render(which, current, model, avail, { residual: state.residual });
     var prefix = which === 'logo' ? 'consensus-logo' : 'consensus-composite';
     if (fmt === 'svg') Exporter.downloadSVG(built.svg, state, prefix);
     else Exporter.downloadPNG(built.svg, state, prefix, 2);
@@ -235,6 +271,11 @@
       }
     );
 
+    $('residual-letters').addEventListener('change', function () {
+      state.residual = this.checked ? 'letters' : 'band';
+      render();
+    });
+
     $('toggle-copies').addEventListener('click', function () {
       state.copiesOpen = !state.copiesOpen;
       $('panel-copies').classList.toggle('collapsed', !state.copiesOpen);
@@ -251,7 +292,18 @@
       }
     );
 
-    /* A page with five sliders and a long scroll will otherwise have settings
+    /* "For the curious" sections: closed on load. */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-toggle]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var body = $(this.getAttribute('data-toggle'));
+        var open = body.hasAttribute('hidden');
+        if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', '');
+        this.textContent = open ? 'hide' : 'show';
+        this.setAttribute('aria-expanded', String(open));
+      });
+    });
+
+    /* A page with four sliders and a long scroll will otherwise have settings
      * silently rewritten by anyone scrolling past them with a wheel. */
     Array.prototype.forEach.call(
       document.querySelectorAll('input[type="range"], input[type="number"]'),

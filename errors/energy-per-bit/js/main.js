@@ -8,8 +8,10 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var svgs = {};
+  var CUSTOM_NOTE = 'Change any of the four numbers below.';
 
-  var state = { id: 'ft8', threshold: -21, bandwidth: 50, seconds: 12.64, bits: 77 };
+  /* FT8 opens at the QEX paper's -20.8 dB, the figure the article uses. */
+  var state = { id: 'ft8', threshold: -20.8, bandwidth: 50, seconds: 12.64, bits: 77 };
 
   function mount(id, svg) {
     var host = $(id);
@@ -22,11 +24,11 @@
    * them everywhere. */
   function dB(v, places) {
     var s = Math.abs(v).toFixed(places === undefined ? 1 : places);
-    return (v < 0 ? '−' : '+') + s + ' dB';
+    return (v < 0 && /[1-9]/.test(s) ? '−' : '+') + s + ' dB';
   }
   function plain(v, places) {
     var s = Math.abs(v).toFixed(places === undefined ? 1 : places);
-    return (v < 0 ? '−' : '') + s;
+    return (v < 0 && /[1-9]/.test(s) ? '−' : '') + s;
   }
 
   function arrowHead(svg, x, y, dir, colour) {
@@ -38,6 +40,19 @@
   /* =================================================================== */
   /* 1. The conversion, as two steps along one scale                      */
 
+  /* Rough widths of text in pixels, for keeping labels clear of each other
+   * and of the edges: bold 13 px text is about 7.3 px a character, bold
+   * 15 px about 8.4. Counted at 0.6 of the size, to err on the wide side. */
+  function textW(str, size) { return str.length * size * 0.6; }
+
+  /* A number for the worked sums, to `sig` significant figures (three
+   * unless asked, and at least three from 100 up), with a thousands comma:
+   * 410, 0.164, 8.2, 1,170, 25,000. */
+  function num(x, sig) {
+    var v = +x.toPrecision(Math.max(sig || 3, Math.abs(x) >= 100 ? 3 : 0));
+    return Math.abs(v) >= 1000 ? v.toLocaleString('en-GB') : String(v);
+  }
+
   function renderLadder() {
     var thr = state.threshold;
     var bw = M.bandwidthPartDb(state.bandwidth);
@@ -45,13 +60,20 @@
     var eb = M.ebn0(thr, state.seconds, state.bits);
     var floor = M.floorDb();
 
-    var w = 680, h = 330, left = 34, right = 22;
-    var lo = Math.min(-36, Math.floor((thr - 3) / 6) * 6);
-    var hi = Math.max(12, Math.ceil((eb + 3) / 6) * 6);
+    /* The scale runs at least from -36 to +12 dB and widens, in steps of six,
+     * to take in the threshold, the end of the first step and the answer with
+     * 3 dB to spare. A narrow signal makes the first step long, and at 0.1 Hz
+     * it once ran off the right of the chart. */
+    var w = 680, h = 340, left = 34, right = 22;
+    var ends = [thr, thr + bw, eb];
+    var lo = Math.min(-36, Math.floor((Math.min.apply(null, ends) - 3) / 6) * 6);
+    var hi = Math.max(12, Math.ceil((Math.max.apply(null, ends) + 3) / 6) * 6);
     var svg = Draw.svgRoot(w, h);
     function fx(v) { return left + (v - lo) / (hi - lo) * (w - left - right); }
+    var xMin = left, xMax = w - right;
 
-    var yTop = 78, yMid = 150, yBot = 236;
+    /* The title sits 30 px above the threshold's value, which it touched. */
+    var yTop = 88, yMid = 160, yBot = 246;
 
     /* the scale, shared by both rows */
     for (var t = Math.ceil(lo / 6) * 6; t <= hi; t += 6) {
@@ -64,7 +86,7 @@
     Draw.el('line', { x1: left, y1: yTop, x2: w - right, y2: yTop,
       stroke: C.rule, 'stroke-width': 1.5 }, svg);
     Draw.text(svg, 'as WSJT-X reports it: signal against the noise in 2500 Hz', {
-      x: left, y: yTop - 30, 'font-size': 13, 'font-weight': 600, fill: C.ink });
+      x: left, y: yTop - 44, 'font-size': 13, 'font-weight': 600, fill: C.ink });
     Draw.el('circle', { cx: fx(thr), cy: yTop, r: 8, fill: C.paper, stroke: C.ink,
       'stroke-width': 3 }, svg);
     Draw.text(svg, dB(thr), { x: fx(thr), y: yTop - 14, 'text-anchor': 'middle',
@@ -72,61 +94,109 @@
 
     /* the two steps */
     var x0 = fx(thr), x1 = fx(thr + bw), x2 = fx(eb);
+    var d1 = x1 >= x0 ? 1 : -1, d2 = x2 >= x1 ? 1 : -1;
     Draw.el('line', { x1: x0, y1: yTop + 8, x2: x0, y2: yMid, stroke: C.inkSoft,
       'stroke-width': 1.5, 'stroke-dasharray': '3 3' }, svg);
-    Draw.el('line', { x1: x0, y1: yMid, x2: x1 - 6, y2: yMid, stroke: C.accent,
+    Draw.el('line', { x1: x0, y1: yMid, x2: x1 - 6 * d1, y2: yMid, stroke: C.accent,
       'stroke-width': 5 }, svg);
-    arrowHead(svg, x1, yMid, 1, C.accent);
-    Draw.el('line', { x1: x1, y1: yMid, x2: x2 - 6, y2: yMid, stroke: C.good,
+    arrowHead(svg, x1, yMid, d1, C.accent);
+    Draw.el('line', { x1: x1, y1: yMid, x2: x2 - 6 * d2, y2: yMid, stroke: C.good,
       'stroke-width': 5 }, svg);
-    arrowHead(svg, x2, yMid, 1, C.good);
+    arrowHead(svg, x2, yMid, d2, C.good);
     Draw.el('line', { x1: x2, y1: yMid, x2: x2, y2: yBot - 8, stroke: C.inkSoft,
       'stroke-width': 1.5, 'stroke-dasharray': '3 3' }, svg);
 
-    Draw.text(svg, dB(bw) + ': 2500 Hz against the signal’s width', { x: x0 + 10, y: yMid - 12,
+    /* Labels for the steps. The first sits above its arrow, starting beside
+     * the threshold's dotted line, or ends just left of it near the right edge.
+     * The second sits under its arrow, on the side of the answer's dotted
+     * line away from the answer, so the line never runs through it. */
+    var bwText = dB(bw) + ': 2500 Hz against the signal’s width';
+    /* Beside the threshold's dotted line, on the arrow's side if there is
+     * room and on the other side if not. */
+    var bwW = textW(bwText, 13);
+    var sides = d1 > 0 ? [x0 + 10, x0 - 10 - bwW] : [x0 - 10 - bwW, x0 + 10];
+    var bwX = sides.filter(function (x) { return x >= xMin && x + bwW <= xMax; })[0];
+    if (bwX === undefined) bwX = Math.min(xMax - bwW, sides[0]);
+    Draw.text(svg, bwText, { x: Math.max(xMin, bwX), y: yMid - 12,
       'text-anchor': 'start', 'font-size': 13, 'font-weight': 700, fill: C.accent });
-    Draw.text(svg, dB(tm) + ': hertz × seconds per bit', { x: (x1 + x2) / 2, y: yMid + 24,
-      'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.good });
+    var tmText = dB(tm) + ': time on each bit', tmW = textW(tmText, 13);
+    var tmX = Math.abs(x2 - x1) - 20 > tmW ? (x1 + x2) / 2 - tmW / 2
+      : (d2 > 0 ? x2 - 10 - tmW : x2 + 10);
+    tmX = Math.max(xMin, Math.min(xMax - tmW, tmX));
+    Draw.text(svg, tmText, { x: tmX, y: yMid + 24,
+      'text-anchor': 'start', 'font-size': 13, 'font-weight': 700, fill: C.good });
 
     /* row two: energy per bit, with the part nothing can reach */
-    Draw.el('rect', { x: left, y: yBot - 28, width: fx(floor) - left, height: 56,
+    var xf = fx(floor);
+    Draw.el('rect', { x: left, y: yBot - 28, width: xf - left, height: 56,
       fill: C.errorWash }, svg);
-    Draw.el('line', { x1: fx(floor), y1: yBot - 34, x2: fx(floor), y2: yBot + 30,
+    Draw.el('line', { x1: xf, y1: yBot - 34, x2: xf, y2: yBot + 30,
       stroke: C.error, 'stroke-width': 3 }, svg);
-    Draw.text(svg, 'no code can work here', { x: (left + fx(floor)) / 2, y: yBot - 9,
-      'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: C.error });
-    Draw.text(svg, 'the floor, ' + dB(floor, 2), { x: (left + fx(floor)) / 2, y: yBot + 20,
-      'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: C.error });
     Draw.el('line', { x1: left, y1: yBot, x2: w - right, y2: yBot,
       stroke: C.rule, 'stroke-width': 1.5 }, svg);
+
+    /* An answer inside the red region takes its label above the region, and
+     * the region's own words move to whichever side of the answer has more
+     * room. They used to sit on top of each other. */
+    var inside = x2 < xf + 10;
+    var nx0 = left, nx1 = xf;
+    if (inside) {
+      if (x2 - 14 - left >= xf - (x2 + 14)) nx1 = x2 - 14; else nx0 = x2 + 14;
+    }
+    Draw.text(svg, 'no code can work here', { x: (nx0 + nx1) / 2, y: yBot - 9,
+      'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: C.error });
+    Draw.text(svg, 'the floor, ' + dB(floor, 2), { x: (nx0 + nx1) / 2, y: yBot + 20,
+      'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: C.error });
     Draw.text(svg, 'energy in each bit of message against the noise in 1 Hz (Eb/N₀)', {
       x: left, y: h - 12, 'font-size': 13, 'font-weight': 600, fill: C.ink });
     Draw.el('circle', { cx: x2, cy: yBot, r: 8, fill: eb > floor ? C.goodWash : C.errorWash,
       stroke: eb > floor ? C.good : C.error, 'stroke-width': 3 }, svg);
-    Draw.text(svg, dB(eb), { x: x2 + 14, y: yBot - 12, 'font-size': 15,
+    var ebText = dB(eb), ebW = textW(ebText, 15), ebAt;
+    /* Above the region the answer's dotted line comes down through x2, so
+     * the label goes beside it, not across it. */
+    if (inside) ebAt = x2 + 8 + ebW <= xMax ? { x: x2 + 8, y: yBot - 36, a: 'start' }
+      : { x: x2 - 8, y: yBot - 36, a: 'end' };
+    else if (x2 + 14 + ebW <= xMax) ebAt = { x: x2 + 14, y: yBot - 12, a: 'start' };
+    else ebAt = { x: x2 - 14, y: yBot - 12, a: 'end' };
+    Draw.text(svg, ebText, { x: ebAt.x, y: ebAt.y, 'text-anchor': ebAt.a, 'font-size': 15,
       'font-weight': 700, fill: eb > floor ? C.good : C.error });
 
     svgs.ladder = mount('ladder-figure', svg);
 
-    var name = state.id === 'custom' ? 'This signal' : M.find(state.id).name;
+    var mode = state.id === 'custom' ? null : M.find(state.id);
     var box = $('ladder-verdict');
+    var conv = M.conversionDb(state.seconds, state.bits);
+    /* Each bit's seconds to three figures, or four where that is exact
+     * (12.64 on one bit), and the product worked from the figure shown, so
+     * the sum on the page checks by hand: 50 × 0.164 = 8.2, 50 × 12.64 = 632. */
+    var perBit = state.seconds / state.bits;
+    var perBitShown = +perBit.toPrecision(4) === perBit ? +perBit.toPrecision(4) : +perBit.toPrecision(3);
+    var secs = M.secondsText(state.seconds), hz = num(state.bandwidth, 4);
+    /* The worked sum, in the numbers the reader typed or chose. */
+    var sum = 'In one sum, (2500 × ' + secs + ') ÷ ' + num(state.bits) + ' = ' +
+      num(M.REFERENCE_HZ * state.seconds / state.bits) + ', which is ' + plain(conv) + ' dB, and ' +
+      plain(thr) + (conv < 0 ? ' − ' : ' + ') + plain(Math.abs(conv)) + ' = ' + dB(eb) + '.';
+    var steps = 'The reference bandwidth of 2500 Hz is ' + num(M.REFERENCE_HZ / state.bandwidth) +
+      ' times the ' + hz + ' Hz the signal occupies, which accounts for ' + plain(bw) +
+      ' dB. Each bit has ' + secs + ' ÷ ' + num(state.bits) + ' = ' + num(perBitShown, 4) +
+      ' seconds of the signal to itself, and ' + hz + ' × ' + num(perBitShown, 4) + ' = ' +
+      num(state.bandwidth * perBitShown) + ', which accounts for the other ' + plain(tm) + ' dB. ';
     if (eb > floor) {
       box.className = 'verdict caught';
-      box.innerHTML = '<strong>' + name + ': ' + dB(thr) + ' on the WSJT-X scale is ' +
-        dB(eb) + ' of energy per bit</strong> <span>The reference bandwidth of 2500 Hz is ' +
-        (M.REFERENCE_HZ / state.bandwidth).toFixed(M.REFERENCE_HZ / state.bandwidth < 20 ? 1 : 0) +
-        ' times the ' + state.bandwidth + ' Hz the signal occupies, which accounts for ' +
-        plain(bw) + ' dB. Spending ' + state.seconds + ' seconds on ' + state.bits +
-        ' bits, in ' + state.bandwidth + ' Hz, gives each bit ' +
-        (state.bandwidth * state.seconds / state.bits).toFixed(1) +
-        ' hertz-seconds, which accounts for the other ' + plain(tm) + ' dB. The result is ' +
-        plain(eb - floor) + ' dB above Shannon’s floor.</span>';
+      box.innerHTML = '<strong>' + (mode ? mode.name + '’s ' : 'Your ') + dB(thr) +
+        ' on the WSJT-X scale is ' + dB(eb) + ' of energy per bit.</strong> <span>' + steps + sum +
+        ' That is ' + plain(eb - floor) + ' dB above Shannon’s floor.' +
+        (mode && mode.guideThreshold !== undefined
+          ? ' ' + dB(thr) + ' is the figure in the paper that describes the protocol. ' +
+            'The WSJT-X User Guide gives it as ' + dB(mode.guideThreshold, 0) + ', which would make it ' +
+            dB(M.ebn0(mode.guideThreshold, state.seconds, state.bits)) + ' per bit.'
+          : '') + '</span>';
     } else {
       box.className = 'verdict missed';
-      box.innerHTML = '<strong>' + dB(eb) + ' of energy per bit is below the floor</strong> ' +
-        '<span>For decoding nearly every time, no code can work below ' + dB(floor, 2) +
-        '. A threshold where half the transmissions decode is an easier test, so a ' +
-        'figure a little below the floor is not impossible, but every real mode in ' +
+      box.innerHTML = '<strong>' + dB(eb) + ' of energy per bit is below the floor.</strong> ' +
+        '<span>' + steps + sum + ' For decoding nearly every time, no code can work below ' +
+        dB(floor, 2) + '. A threshold where half the transmissions decode is an easier test, so a ' +
+        'figure a little below the floor is not impossible. Every real mode in ' +
         'the table is at least 5 dB above it.</span>';
     }
   }
@@ -222,7 +292,7 @@
     var thr = M.MODES.map(function (m) { return m.threshold; });
     var tSpread = Math.max.apply(null, thr) - Math.min.apply(null, thr);
     $('slope-verdict').innerHTML = '<strong>' + tSpread.toFixed(1) + ' dB apart as published, ' +
-      (eHi - eLo).toFixed(1) + ' dB apart as energy per bit</strong> <span>Every one of these ' +
+      (eHi - eLo).toFixed(1) + ' dB apart as energy per bit.</strong> <span>Every one of these ' +
       'modes needs between ' + plain(eLo) + ' and ' + plain(eHi) + ' dB for each bit of ' +
       'message, which puts them all between ' + plain(eLo - floor) + ' and ' +
       plain(eHi - floor) + ' dB above the floor. Most of what separates their published ' +
@@ -235,10 +305,10 @@
     var rows = M.MODES.map(function (m) {
       var eb = M.ebn0(m.threshold, m.seconds, m.bits);
       return '<tr' + (m.id === state.id ? ' class="picked"' : '') + '><td>' + m.name +
-        '</td><td>' + m.code + '</td><td>' + m.bits + '</td><td>' + m.seconds +
+        '</td><td>' + m.plain + '</td><td>' + m.bits + '</td><td>' + M.secondsText(m.seconds) +
         '</td><td>' + plain(m.threshold) + '</td><td>' + dB(eb) + '</td></tr>';
     }).join('');
-    $('mode-table').innerHTML = '<table class="modes"><thead><tr><th>Mode</th><th>Code</th>' +
+    $('mode-table').innerHTML = '<table class="modes"><thead><tr><th>Mode</th><th>Its code, in plain words</th>' +
       '<th>Message bits</th><th>Seconds</th><th>Threshold, dB</th><th>Energy per bit</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table>';
   }
@@ -303,7 +373,7 @@
     var wspr = M.find('wspr');
     var ratio = M.secondsPerBit(wspr) / s8;
     $('time-verdict').innerHTML = '<strong>WSPR spends ' + ratio.toFixed(1) +
-      ' times as long on each bit as FT8</strong> <span>That alone is worth ' +
+      ' times as long on each bit as FT8.</strong> <span>That alone is worth ' +
       (10 * Math.log10(ratio)).toFixed(1) + ' dB, and WSPR’s published threshold is ' +
       (ft8.threshold - wspr.threshold).toFixed(0) + ' dB lower. FT8 gives a bit ' +
       s8.toFixed(2) + ' seconds and WSPR gives it ' + M.secondsPerBit(wspr).toFixed(2) +
@@ -321,9 +391,9 @@
   function fill(mode) {
     $('threshold').value = mode.threshold;
     $('bandwidth').value = mode.bandwidth;
-    $('seconds').value = mode.seconds;
+    $('seconds').value = M.secondsText(mode.seconds);
     $('bits').value = mode.bits;
-    $('mode-note').textContent = mode.code + ', ' + mode.modulation;
+    $('mode-note').textContent = 'Its code: ' + mode.plain + ', on ' + mode.tones + ' tones.';
   }
 
   function bind() {
@@ -347,7 +417,7 @@
         state.threshold = m.threshold; state.bandwidth = m.bandwidth;
         state.seconds = m.seconds; state.bits = m.bits;
       } else {
-        $('mode-note').textContent = 'change any of the four numbers below';
+        $('mode-note').textContent = CUSTOM_NOTE;
       }
       renderAll();
     });
@@ -362,7 +432,7 @@
                   m.seconds !== state.seconds || m.bits !== state.bits)) {
           state.id = 'custom';
           sel.value = 'custom';
-          $('mode-note').textContent = 'your own figures';
+          $('mode-note').textContent = CUSTOM_NOTE;
         }
         renderAll();
       });

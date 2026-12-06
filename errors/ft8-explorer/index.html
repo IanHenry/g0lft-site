@@ -16,7 +16,7 @@
 <header class="page-head">
   <h1>FT8 Message Explorer</h1>
   <p class="standfirst">
-    One 12.64-second FT8 transmission uses nearly everything in this series: a check that detects, a code that corrects, tones numbered so that a mistake costs as little as possible, and a decoder that knows when to keep quiet. The check, the table of parity checks and the tone sequences on this page are taken from WSJT-X itself, and audio written by the same code decodes in <code>jt9</code>.
+    One 12.64-second FT8 transmission uses nearly everything in this series: a check that detects, a code that corrects, tones numbered so that a mistake costs as little as possible, and a decoder that knows when to keep quiet. The check, the table of parity checks and the tone sequences on this page are taken from WSJT-X itself, and audio written by the same code decodes in WSJT-X’s own decoder.
   </p>
   <p class="on-air">
     <strong>On the air.</strong> This is the first of the decoders behind every line on your WSJT-X screen. WSJT-X adds two refinements this page does not have, worth about 1.2 dB. Turn the signal down past −21 dB in panel 2 and watch the decoder give up without guessing.
@@ -45,13 +45,15 @@
 <section class="panel" id="panel-channel">
   <h2>2. The channel</h2>
   <p class="hint">
-    Eight tones, 6.25 Hz apart, in fifty hertz of spectrum. Turn the signal down
-    and watch the signal disappear from the waterfall, then look at what the
+    Eight tones, 6.25 Hz apart, in fifty hertz of spectrum. In the waterfall
+    below, time runs across and the tone runs up the side, one row for each of
+    the eight, so each symbol is one dark square in its column. Turn the signal
+    down and watch it disappear from the waterfall, then look at what the
     decoder still does with it.
   </p>
   <div class="control-row">
-    <label for="snr">Signal-to-noise <output id="snr-out">−15 dB</output></label>
-    <input type="range" id="snr" min="-260" max="50" step="5" value="-150">
+    <label for="snr">Signal-to-noise <output id="snr-out">−19.5 dB</output></label>
+    <input type="range" id="snr" min="-260" max="50" step="1" value="-195">
   </div>
   <div class="figure-scroll"><div id="waterfall-figure"></div></div>
   <div class="verdict" id="channel-verdict"></div>
@@ -61,12 +63,15 @@
   <h2>3. Finding it</h2>
   <p class="hint">
     Twenty-one of the seventy-nine symbols carry no data at all. They are a
-    known pattern, a Costas array, repeated at the start, the middle and the
-    end, and correlating against it is how a receiver finds a signal it was not
-    told the timing of.
+    fixed run of seven tones, each a different one, that every receiver knows
+    in advance. Its proper name is a Costas array, and it is repeated at the
+    start, the middle and the end. Sliding the known pattern along what
+    arrived and counting where it matches best is how a receiver finds a
+    signal it was not told the timing of. The slider delays the signal, as if the other station
+    started late. The receiver is not told, and has to find it.
   </p>
   <div class="control-row">
-    <label for="offset">Timing offset <output id="offset-out">0</output></label>
+    <label for="offset">Signal starts late by, in symbols <output id="offset-out">0</output></label>
     <input type="range" id="offset" min="0" max="8" step="1" value="0">
   </div>
   <div class="figure-scroll"><div id="sync-figure"></div></div>
@@ -74,12 +79,13 @@
 </section>
 
 <section class="panel" id="panel-soft">
-  <h2>4. Confidence, not rounding</h2>
+  <h2>4. How sure each bit is</h2>
   <p class="hint">
-    Each symbol carries three bits. Rather than pick the loudest tone and
-    commit, the receiver compares the best tone that would give a 0 against the
-    best that would give a 1, and keeps the difference. The same picture as
-    part one’s sequence logo, and part three’s soft decisions.
+    Each symbol carries three bits. For each bit, the receiver compares the
+    best tone that would give a 0 against the best that would give a 1, and
+    keeps the difference. Up leans to 0, down leans to 1, and a taller bar is
+    surer. It is the same picture as part one’s column heights, and as the
+    bars in the Soft Decision Visualiser.
   </p>
   <div class="figure-scroll"><div id="llr-figure"></div></div>
 </section>
@@ -88,47 +94,89 @@
   <h2>5. The decoder, and the gate</h2>
   <p class="hint">
     174 bits, 83 checks, and every bit takes part in exactly three of them.
-    Each check tells its bits what the others imply; every bit adds up what its
-    checks are saying and leans accordingly; repeat until every check is happy, or until patience runs out. It is gossip converging on the truth, and its
-    proper name is <strong>belief propagation</strong>. The matrix here is the
-    real one from WSJT-X, not a stand-in.
+    Each check tells its bits what the others imply. Every bit adds up what its
+    checks are saying and leans accordingly. That is one pass, and the decoder
+    repeats it until every check is happy, or gives up after 50 passes. It is
+    gossip converging on the truth, and its proper name is
+    <strong>belief propagation</strong>. The table of checks here is the real
+    one from WSJT-X.
   </p>
+  <div class="control-row">
+    <label for="snr-copy">Signal-to-noise <output id="snr-copy-out">−19.5 dB</output></label>
+    <input type="range" id="snr-copy" min="-260" max="50" step="1" value="-195">
+  </div>
+  <div class="control-row">
+    <button type="button" id="new-noise">New noise</button>
+    <span class="hint inline" id="seed-out">noise sample 14, the one the article prints</span>
+  </div>
   <div class="figure-scroll"><div id="iterations-figure"></div></div>
   <div class="verdict" id="decode-verdict"></div>
+  <div class="control-row tally-row">
+    <button type="button" id="try-100">Try 100 transmissions at this level</button>
+    <span class="readout" id="tally"></span>
+  </div>
+  <p class="hint">
+    One transmission is a single throw of the dice. A hundred, each with its
+    own noise, show how often this decoder gets through at this level. In
+    simulation about half decode near −19.6 dB, fewer than one in three at
+    −20 dB, and almost none at −22 dB.
+  </p>
   <p class="catches" id="decode-catches"></p>
 </section>
 
 <section class="panel" id="panel-honesty">
   <h2>6. What this is, and what it isn’t</h2>
   <p>
-    <strong>Real:</strong> the CRC-14 polynomial and its unusual zero-padding,
-    taken from <code>lib/crc14.cpp</code> and <code>encode174_91.f90</code>; the
-    LDPC(174,91) generator and parity matrices, downloaded from the WSJT-X
-    source and parsed rather than retyped; belief propagation over that matrix;
-    the Gray tone map; the Costas arrays; the GFSK waveform.
+    <strong>Taken from WSJT-X.</strong> The check (CRC) that guards the
+    message, the table of 83 parity checks, the numbering of the eight tones,
+    the sync patterns and the shape of each tone are all WSJT-X’s own.
   </p>
   <p>
-    <strong>Checked, not assumed:</strong> every stage reproduces
-    <code>ft8code</code>’s output exactly, and a waveform written by this
-    project decodes in <code>jt9 -8</code>, which validates the modulator,
-    symbol mapping, encoder and CRC together, since jt9 checks all of them.
-    Half of all transmissions decode at about −19.6 dB, which is the
+    <strong>Checked against WSJT-X.</strong> Every stage gives the same bits and
+    tones as WSJT-X, and audio written by this page decodes in WSJT-X’s own
+    decoder. Half of all transmissions decode at about −19.6 dB, which is the
     published figure for this kind of decoder on its own.
   </p>
   <p>
-    <strong>Not implemented:</strong> WSJT-X does two more things. It weighs
-    two or three tones together when working out its confidences, worth about
-    0.7 dB, and when belief propagation fails it tries a second, slower method
-    called <em>ordered-statistics decoding</em>, worth about 0.5 dB. Together
-    they take the published threshold to −20.8 dB. This page has neither, so it
-    is <strong>about 1.2 dB less sensitive than WSJT-X</strong>. It also allows
-    50 decoding passes where WSJT-X allows 30. Source encoding is absent too,
-    as section 1 says.
+    <strong>Left out.</strong> WSJT-X does two more things. It weighs two or
+    three tones together when working out how sure it is of each bit, worth
+    about 0.7 dB, and when this decoder gives up it tries a second, slower one,
+    worth about 0.5 dB. Together they take the published threshold to
+    −20.8 dB. This page has neither, so it is <strong>about 1.2 dB less
+    sensitive than WSJT-X</strong>. It also allows 50 decoding passes where
+    WSJT-X allows 30. Turning a message into 77 bits is left out too, as
+    panel 1 says.
   </p>
   <p class="catches">
     The figures come from Franke, Somerville and Taylor, ‘The FT4 and FT8
     communication protocols’, <em>QEX</em>, July/August 2020, table 5.
   </p>
+  <details class="sum">
+    <summary>for the curious: the details behind this page</summary>
+    <p>
+      The CRC-14 polynomial and its unusual zero-padding are taken from
+      <code>lib/crc14.cpp</code> and <code>encode174_91.f90</code> in the WSJT-X
+      source. The LDPC(174,91) generator and parity matrices were downloaded
+      from the same source and read in by a program, so none of it was
+      retyped. The decoder is
+      belief propagation over that matrix, the tones use a Gray code, the sync
+      patterns are Costas arrays, and the waveform is Gaussian-shaped frequency
+      shift keying (GFSK), as WSJT-X sends it.
+    </p>
+    <p>
+      Every stage reproduces the output of WSJT-X’s <code>ft8code</code>
+      exactly, and a waveform written by this project decodes in
+      <code>jt9 -8</code>, which checks the modulator, the symbol mapping, the
+      encoder and the CRC together. WSJT-X’s second decoder is
+      ordered-statistics decoding (OSD).
+    </p>
+    <p>
+      To write a waveform and check it against WSJT-X yourself, with Node.js
+      and WSJT-X installed and a copy of this project’s source:
+      <code>node tools/make-wav.js "CQ G0LFT IO92" out.wav -18</code> then
+      <code>jt9 -8 out.wav</code>.
+    </p>
+  </details>
 </section>
 
 <section class="panel" id="panel-export">
@@ -151,11 +199,6 @@
 </main>
 
 <footer class="page-foot">
-  <p>
-    Write a waveform and check it against WSJT-X yourself:
-    <code>node tools/make-wav.js "CQ G0LFT IO92" out.wav -18</code> then
-    <code>jt9 -8 out.wav</code>.
-  </p>
   <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
 </footer>
 

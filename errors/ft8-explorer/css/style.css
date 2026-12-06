@@ -395,3 +395,17 @@ select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 }
 .on-air strong { font-weight: 650; }
 .on-air a { color: var(--accent); font-weight: 600; }
+
+/* A slider's value keeps its own case: "−19.5 dB". */
+.control-row > label output { text-transform: none; letter-spacing: 0; color: var(--ink); }
+
+/* The hundred-transmission count beside its button. */
+.tally-row { margin-top: 0.9rem; }
+.tally-row .readout { margin: 0; }
+.tally-row .readout span { color: var(--ink-soft); }
+
+/* Detail for the curious, folded away by default. */
+details.sum { margin: 0.8rem 0 0; max-width: 46rem; font-size: 0.85rem; color: var(--ink-soft); }
+details.sum > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details.sum > summary:hover { text-decoration: underline; }
+details.sum p { margin: 0.5rem 0 0; }

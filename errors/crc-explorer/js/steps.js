@@ -133,10 +133,27 @@
     });
   }
 
+  /* The register as panel 3 draws it after `step` clicks. Before the first
+   * click it holds zero, because this is the raw division: the preset's init
+   * value is one of the settings wrapped around it, not part of it. Drawing
+   * init here made the register read 0xFFFF at step 0 under a caption saying
+   * it starts at zero, then jump to 0x0000 at step 1. */
+  function registerAt(model, step) {
+    var idx = Math.min(step, model.steps.length) - 1;
+    return idx >= 0 ? model.steps[idx].register : 0;
+  }
+
+  /* True when the division drawn in panel 2 is the check value itself. */
+  function isRaw(params) {
+    return !params.init && !params.xorout && !params.refin && !params.refout;
+  }
+
   EC.Steps = {
     dividend: dividend,
     generatorBits: generatorBits,
     build: build,
-    rawCRC: rawCRC
+    rawCRC: rawCRC,
+    registerAt: registerAt,
+    isRaw: isRaw
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -32,16 +32,18 @@
   <h2>1. Rounding to a bit</h2>
   <p class="hint">
     Seven samples arriving off the channel. The hard decision is the row of 0s
-    and 1s: flat, uniform, and equally sure of every one, a bit that barely
-    scraped over the threshold is reported with exactly the same conviction as
-    one that sailed past it. The bars beneath keep what that throws away. A long
+    and 1s. It is equally sure of every one, so a bit that barely scraped over
+    the dividing line is reported with exactly the same conviction as one that
+    sailed past it. The bars beneath keep what that throws away. A long
     bar means the receiver is nearly certain, a short one that it was close,
-    and which side of the line the bar falls on says whether it is a 0 or a 1. Same samples, confidence kept. Each bar is
+    and which side of the line the bar falls on says whether it is a 0 or a 1.
+    The bars come from the same samples as the bits, and they keep the
+    confidence that the bits throw away. Each bar is
     a <strong>log-likelihood ratio</strong>, or LLR, the standard name for
     “which value, and how sure”, written as one signed number.
   </p>
   <div class="control-row">
-    <label for="ebn0">Eb/N₀ <output id="ebn0-out">5 dB</output></label>
+    <label for="ebn0">Signal strength per bit <output id="ebn0-out">5.0 dB</output></label>
     <input type="range" id="ebn0" min="0" max="120" step="1" value="50">
   </div>
   <div class="control-row">
@@ -58,24 +60,34 @@
   <p class="hint">
     The Consensus Explorer in part one drew per-position confidence as stacked
     letters, tall where the reconstruction was certain and short where it
-    wasn’t. Here is this frame drawn the same way, height is information in
+    wasn’t. Here is this frame drawn the same way. Height is information in
     bits, and the stack is split between the two candidates.
   </p>
   <div class="figure-scroll"><div id="logo-figure"></div></div>
   <p class="catches">
-    <strong>This is the same quantity as in part one, calculated the same way.</strong>
+    <strong>This is the same kind of quantity as in part one.</strong>
     Both pictures measure how much you have narrowed down what was really sent.
     In part one the choice was between 38 characters and the evidence was a
-    column of copies to compare; here the choice is between two values and the
-    evidence is one voltage plus a model of the noise. Fewer things to choose
-    between, and evidence of a different kind, but the same sum, and the same
-    bar. The scribe comparing manuscripts and the decoder weighing a soft bit
-    are doing one job. <em>The difference that remains</em> is where the
-    confidence comes from: consensus earns it by looking repeatedly, a soft bit
-    infers it from a single look plus an assumption about the channel.
-    <em>Written out, both are log₂(N) − H(posterior over what was really
-    sent), part one with N = 38, this page with N = 2.</em>
+    column of copies to compare. Here the choice is between two values and the
+    evidence is one voltage plus a model of the noise. The copies compared in
+    part one and the decoder weighing a soft bit are doing the same kind of
+    job. <em>The difference</em> is where the confidence comes from. Part one
+    counts how often each character turns up in the column of copies.
+    A soft bit works it out from a single look and an assumption about the
+    channel.
   </p>
+  <details class="sum">
+    <summary>for the curious: how the two heights are worked out</summary>
+    <p>
+      Both heights are log₂(N) minus an entropy, with N = 38 in part one and
+      N = 2 here. Part one takes the entropy of the characters as they were
+      observed in the column, with the Miller–Madow correction for a column of
+      only a few copies. This page takes the entropy of the probability the
+      decoder gives each bit after one sample, from the log-likelihood ratio
+      and the noise model. So the two are calculated differently and measure
+      the same kind of thing.
+    </p>
+  </details>
 </section>
 
 <section class="panel" id="panel-compare">
@@ -107,12 +119,12 @@
 
 <footer class="page-foot">
   <p>
-    The hard-decision curve is exact, obtained by enumerating all 128 error
-    patterns; the soft curve is simulated. The soft-decision gain quoted here is
-    measured for this code on this channel, not taken from the literature. The
-    commonly repeated figure is a rule of thumb that depends on the code and the
-    error rate, and does not
-    hold for a block code this short.
+    The hard-decision curve is exact, obtained by working through all 128 ways
+    the noise can flip the seven bits. The soft curve was simulated for this
+    page, and so was the soft-decision gain quoted here, for this code on this
+    channel. The commonly repeated figure is a rule
+    of thumb that depends on the code and the error rate. It does not hold for
+    a block code this short.
   </p>
   <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
 </footer>

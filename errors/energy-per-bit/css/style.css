@@ -405,3 +405,11 @@ table.modes th, table.modes td {
 table.modes th { font-weight: 650; border-bottom: 1px solid var(--rule); }
 table.modes td:nth-child(n+3), table.modes th:nth-child(n+3) { text-align: right; padding-right: 1.2rem; }
 table.modes tr.picked td { font-weight: 650; color: var(--accent); }
+
+/* A note under one input, saying what it does to the answer. */
+.control-note { display: block; margin-top: 0.25rem; font-size: 0.76rem; line-height: 1.35; color: var(--ink-soft); }
+
+/* Detail for the curious, folded away by default. */
+details.sum { margin: 0.8rem 0 0; max-width: 46rem; font-size: 0.85rem; color: var(--ink-soft); }
+details.sum > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details.sum > summary:hover { text-decoration: underline; }

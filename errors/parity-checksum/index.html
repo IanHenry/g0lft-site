@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parity &amp; Checksum, what each check catches, and what it misses</title>
+<title>Parity &amp; Checksum: what each check catches and what it misses</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
 <header class="page-head">
   <h1>Parity &amp; Checksum</h1>
   <p class="standfirst">
-    Sending twenty copies of a message works, and nobody would choose to do it. The practical alternative is a check: one bit standing in for seven, or a short number calculated from a whole message. Each check below catches a great deal, and each has a weakness you can predict.
+    Sending twenty copies of a message works, and nobody would choose to do it. The practical alternative is to send a check, such as one extra bit for every seven, or a short number calculated from a whole message. Each check below catches a great deal, and each has a weakness you can predict.
   </p>
   <p class="on-air">
     <strong>On the air.</strong> The E in a 7E1 serial setting is the parity bit in panel 1. The CHECK in a RAYNET message is a count, like the sums in panel 3. DMR sends some of its data in a grid like panel 2, with a stronger check than parity on each row and column.
@@ -26,7 +26,7 @@
 <main>
 
 <section class="panel" id="panel-single">
-  <h2>1. One bit standing in for seven</h2>
+  <h2>1. One check bit for seven</h2>
   <p class="hint">
     The parity bit is chosen so the number of 1s across all eight bits is even.
     The receiver counts again. <strong>Click any bit to flip it.</strong>
@@ -44,9 +44,11 @@
 <section class="panel" id="panel-grid">
   <h2>2. Two dimensions: finding the error</h2>
   <p class="hint">
-    The same idea in both directions: a parity bit for every row and every
-    column. <strong>Click any cell to flip it.</strong> Watch what happens to a
-    single error, the failing row and the failing column intersect at it.
+    The same idea works in both directions. There is a parity bit for every
+    row and every column, and one more in the corner, which checks the check
+    bits.
+    <strong>Click any cell to flip it.</strong> Watch what happens to a single
+    error. The failing row and the failing column cross at it.
   </p>
   <div class="figure-scroll"><div id="grid-figure"></div></div>
   <div class="verdict" id="grid-verdict"></div>
@@ -67,9 +69,10 @@
     <input type="text" id="csmsg" value="CQ DE G0LFT" spellcheck="false">
   </div>
   <p class="hint">
-    Three schemes over the same bytes. <strong>Swap two characters</strong> and
-    watch which ones notice, swapping two characters is one of the commonest slips, second only to a single wrong character, and the commonest kind of transcription
-    error there is.
+    Two sums over the same characters, one plain and one weighted by position.
+    <strong>Swap two characters</strong> and watch which one notices. Swapping
+    two characters is one of the commonest slips, second only to a single
+    wrong character.
   </p>
   <div class="figure-scroll"><div id="checksum-figure"></div></div>
   <div class="button-row">
@@ -83,16 +86,18 @@
 <section class="panel" id="panel-digit">
   <h2>4. Check digits</h2>
   <p class="hint">
-    Check digits are checksums designed against <em>human</em> error
-    specifically: mistyping a digit, and transposing two. A different threat
-    model from burst noise, and so a different code.
-    <strong>Click between two digits to swap them.</strong>
+    Check digits are designed against the mistakes people make, typing one
+    digit wrongly or swapping two neighbours. That is a different kind of
+    damage from a burst of noise, so they use a different check.
+    <strong>Click an arrow ⇄ under the digits to swap the two either side of
+    it.</strong> Swaps are made one at a time. Each starts again from the
+    number as sent, and pressing the same arrow again swaps the pair back.
   </p>
   <div class="control-row metric-row">
     <span class="label-ish">Scheme</span>
-    <label class="radio"><input type="radio" name="scheme" value="isbn13" checked> ISBN-13 <span class="mod">mod 10</span></label>
-    <label class="radio"><input type="radio" name="scheme" value="luhn"> Luhn <span class="mod">mod 10</span></label>
-    <label class="radio"><input type="radio" name="scheme" value="isbn10"> ISBN-10 <span class="mod">mod 11</span></label>
+    <label class="radio"><input type="radio" name="scheme" value="isbn13" checked> <span class="scheme-name">ISBN-13 <span class="mod">mod 10</span><span class="plain">book numbers today, total must end in 0</span></span></label>
+    <label class="radio"><input type="radio" name="scheme" value="luhn"> <span class="scheme-name">Luhn <span class="mod">mod 10</span><span class="plain">bank card numbers, total must end in 0</span></span></label>
+    <label class="radio"><input type="radio" name="scheme" value="isbn10"> <span class="scheme-name">ISBN-10 <span class="mod">mod 11</span><span class="plain">older book numbers, total must divide by 11</span></span></label>
   </div>
   <div class="figure-scroll"><div id="digit-figure"></div></div>
   <div class="verdict" id="digit-verdict"></div>
@@ -105,14 +110,15 @@
 <section class="panel" id="panel-crc">
   <h2>5. What a CRC buys</h2>
   <p>
-    Weighting fixed the order problem, and the scheme is still ad hoc. Nobody
-    can say precisely what it catches, only that it catches rather a lot.
+    Weighting fixed the order problem, and check digits are built against the
+    slips people make. Neither gives any guarantee about a burst of noise, the
+    run of damaged bits that a static crash or a fade leaves behind.
   </p>
   <p>
-    A cyclic redundancy check replaces that with a <strong>guarantee</strong>.
+    A cyclic redundancy check does give a <strong>guarantee</strong>.
     Pick a divisor, a short bit pattern called the generator, and every burst
-    of damage no longer than the check is detected. That is proved, not
-    estimated, and the bursts it does miss can be described exactly. Every
+    of damage no longer than the check is detected. That is a proof, and the
+    bursts it does miss can be described exactly. Every
     AX.25 packet frame and every FT8 message carries one.
   </p>
   <p class="onward"><a href="../crc-explorer/">Go to the CRC Explorer →</a></p>
@@ -121,8 +127,8 @@
 <section class="panel" id="panel-export">
   <h2>6. Export</h2>
   <p class="hint">
-    Filenames record which bits were flipped, so a figure can be regenerated
-    from its name alone. PNG at 2× for print.
+    Filenames record which bits were flipped or which digits were swapped.
+    PNG at 2× for print.
   </p>
   <div class="button-row" id="export-row">
     <button type="button" data-export="single" data-fmt="svg">Parity, SVG</button>

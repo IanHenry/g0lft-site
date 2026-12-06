@@ -28,31 +28,46 @@
     });
   }
 
-  /* model: { word, labels, H, G, syndrome, ordering, highlightRow } */
+  /* The generator, on its own, for the "for the curious" section. Its columns
+   * are in the same order as H's, so G times H-transposed really is zero as
+   * displayed (until 6 December G was always drawn data-first, beside an H
+   * in Hamming's order). In the extended code each row carries the eighth
+   * bit too, so G is 4 by 8 beside H's 4 by 8. model: { G, labels, ordering } */
+  function renderG(model, width) {
+    var size = 26, left = 128, top = model.ordering === 'positional' ? 44 : 34;
+    var gRows = model.G.length, nCols = model.labels.length;
+    var w = Math.max(width || 400, left + nCols * size + 40);
+    var h = top + gRows * size + 30;
+    var svg = Draw.svgRoot(w, h);
+    Draw.label(svg, model.ordering === 'venn' ? 'G = [ I₄ | P ]' : 'G', left - 10,
+      top + gRows * size / 2, 'end', 11, C.inkSoft);
+    model.labels.forEach(function (lab, i) {
+      Draw.text(svg, lab, { x: left + i * size + (size - 2) / 2, y: top - 8,
+        'text-anchor': 'middle', 'font-size': 9, fill: C.inkSoft });
+    });
+    positions(svg, model, left, size, top - 20);
+    model.G.forEach(function (row, r) {
+      row.forEach(function (v, i) {
+        cell(svg, left + i * size, top + r * size, size - 2, v, {
+          fill: model.labels[i][0] === 'p' ? C.accentWash : C.paper
+        });
+      });
+    });
+    return svg;
+  }
+
+  /* model: { word, labels, H, syndrome, ordering, highlightRow } */
   function render(model, width) {
     var size = 26, left = 128;
     var nCols = model.word.length, nRows = model.H.length;
     /* Right margin clears the longest verdict line in extended mode. */
     var w = Math.max(width || 560, left + nCols * size + 330);
-    var top = 26;
-    var gRows = model.G.length;
-    var h = top + (gRows + 1) * size + 44 + (nRows * (size + 12)) + 66;
+    var top = model.ordering === 'positional' ? 38 : 26;
+    var h = top + 4 + (nRows * (size + 12)) + 66;
     var svg = Draw.svgRoot(w, h);
 
-    /* ---- G ---- */
-    Draw.label(svg, 'G  =  [ I₄ | P ]   generator', left - 10, top - 8, 'end', 10, C.inkSoft);
-    model.G.forEach(function (row, r) {
-      row.forEach(function (v, i) {
-        cell(svg, left + i * size, top + r * size, size - 2, v, {
-          fill: i < 4 ? C.paper : C.accentWash
-        });
-      });
-    });
-    Draw.label(svg, 'data', left + 2 * size, top + gRows * size + 13, 'middle', 9, C.inkSoft);
-    Draw.label(svg, 'parity', left + 5.5 * size, top + gRows * size + 13, 'middle', 9, C.accent);
-
     /* ---- H, one row per circle, in that circle's colour ---- */
-    var hTop = top + gRows * size + 40;
+    var hTop = top + 4;
     Draw.label(svg, 'H   parity-check', left - 10, hTop - 8, 'end', 10, C.inkSoft);
 
     /* Column headings: which bit each column is. */
@@ -62,6 +77,7 @@
         'font-size': 9, fill: C.inkSoft
       });
     });
+    positions(svg, model, left, size, hTop - 20);
 
     var rowH = size + 12;
     var cols = model.word.length;
@@ -74,9 +90,9 @@
       var colour = isOverall ? C.ink : Venn.CIRCLE[k];
       var lit = model.highlightRow === k;
 
-      Draw.text(svg, isOverall ? 'all' : 'ABC'[k], {
+      Draw.text(svg, isOverall ? 'all' : 'circle ' + Venn.NAMES[k], {
         x: left - 14, y: y + size * 0.68, 'text-anchor': 'end',
-        'font-size': isOverall ? 10 : 13, 'font-weight': 700, fill: colour
+        'font-size': isOverall ? 10 : 12, 'font-weight': 700, fill: colour
       });
 
       for (var i = 0; i < cols; i++) {
@@ -116,11 +132,18 @@
     Draw.text(svg, 'syndrome', {
       x: left - 10, y: sy + 4, 'text-anchor': 'end', 'font-size': 10, fill: C.inkSoft
     });
+    /* Printed circle 4, circle 2, circle 1 from left to right, the way a
+     * binary number is written, so "read as binary" is true as displayed. */
     for (var q = 0; q < 3; q++) {
-      Draw.text(svg, String(s[q]), {
+      var src = 2 - q;
+      Draw.text(svg, String(s[src]), {
         x: left + q * 18, y: sy + 4, 'text-anchor': 'middle',
         'font-family': MONO, 'font-size': 15, 'font-weight': 700,
-        fill: s[q] ? C.error : C.inkSoft
+        fill: s[src] ? C.error : C.inkSoft
+      });
+      Draw.text(svg, Venn.NAMES[src], {
+        x: left + q * 18, y: sy + 18, 'text-anchor': 'middle',
+        'font-size': 8, fill: C.inkSoft
       });
     }
 
@@ -137,7 +160,7 @@
         !inner && !s[3] ? 'both clean, no error detected'
         : !inner && s[3] ? 'only the overall check fails, the error is p0 itself'
         : inner && s[3] ? 'both fail, one error, at the bit named'
-        : 'syndrome names a bit, overall check passes, TWO errors', {
+        : 'syndrome names a bit, overall check passes, so two errors', {
         x: left + 150, y: sy + 4, 'font-size': 11,
         fill: (inner && !s[3]) ? C.error : C.inkSoft
       });
@@ -145,7 +168,7 @@
       var n = EC.Hamming.syndromeAsNumber(s);
       Draw.text(svg, n === 0
           ? '= 0, no error detected'
-          : 'read as binary = ' + n + ', the position of the corrupted bit', {
+          : 'read as a binary number (4, 2, 1) = ' + n + ', the position the decoder will flip', {
         x: left + 62, y: sy + 4, 'font-size': 11,
         fill: n ? C.error : C.inkSoft
       });
@@ -161,12 +184,25 @@
     return svg;
   }
 
-  function describeRegion(i) {
-    var key = EC.Hamming.VENN.regions[i];
-    if (key.length === 1) return 'circle ' + key + ' alone';
-    if (key.length === 3) return 'all three circles';
-    return 'circles ' + key[0] + ' and ' + key[1] + ' only';
+  /* In Hamming's layout, the position of each of the seven bits, 1 to 7,
+   * above its column, so "d2 is at position 5" can be checked by eye. */
+  function positions(svg, model, left, size, y) {
+    if (model.ordering !== 'positional') return;
+    Draw.text(svg, 'position', { x: left - 10, y: y, 'text-anchor': 'end',
+      'font-size': 9, fill: C.inkSoft });
+    for (var i = 0; i < Math.min(7, model.labels.length); i++) {
+      Draw.text(svg, String(i + 1), { x: left + i * size + (size - 2) / 2, y: y,
+        'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: C.ink });
+    }
   }
 
-  EC.Matrix = { render: render, describeRegion: describeRegion };
+  function describeRegion(i) {
+    var key = EC.Hamming.VENN.regions[i];
+    var name = function (c) { return Venn.NAMES['ABC'.indexOf(c)]; };
+    if (key.length === 1) return 'circle ' + name(key) + ' alone';
+    if (key.length === 3) return 'all three circles';
+    return 'circles ' + name(key[0]) + ' and ' + name(key[1]) + ' only';
+  }
+
+  EC.Matrix = { render: render, renderG: renderG, describeRegion: describeRegion };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

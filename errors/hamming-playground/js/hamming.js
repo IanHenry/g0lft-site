@@ -14,18 +14,22 @@
 
   /* ---- Venn (systematic) ordering ---------------------------------------
    *
-   * Codeword layout [d1 d2 d3 d4 p1 p2 p3], so G = [I4 | P].
+   * Codeword layout [d1 d2 d3 d4 p1 p2 p4], so G = [I4 | P].
    *
-   *   Circle A holds p1, d1, d2, d4      p1 = d1 ⊕ d2 ⊕ d4
-   *   Circle B holds p2, d1, d3, d4      p2 = d1 ⊕ d3 ⊕ d4
-   *   Circle C holds p3, d2, d3, d4      p3 = d2 ⊕ d3 ⊕ d4
+   *   Circle A (shown as circle 1) holds p1, d1, d2, d4      p1 = d1 ⊕ d2 ⊕ d4
+   *   Circle B (shown as circle 2) holds p2, d1, d3, d4      p2 = d1 ⊕ d3 ⊕ d4
+   *   Circle C (shown as circle 4) holds p4, d2, d3, d4      p4 = d2 ⊕ d3 ⊕ d4
+   *
+   * The circles are shown as 1, 2 and 4, Hamming's own values, so the failing
+   * circles add up to the bad bit's position in his ordering (d2: 1 + 4 = 5),
+   * and the third check bit is p4 in both layouts. Internally they stay A, B, C.
    *
    * Each bit sits in a DISTINCT combination of circles, and that is the whole
    * mechanism: the set of failing circles uniquely names the failing bit.
    * Seven non-empty regions, seven bits, no collisions.
    */
   var VENN = {
-    labels: ['d1', 'd2', 'd3', 'd4', 'p1', 'p2', 'p3'],
+    labels: ['d1', 'd2', 'd3', 'd4', 'p1', 'p2', 'p4'],
 
     /* Which circles each bit belongs to. Also the columns of H. */
     circles: [
@@ -35,7 +39,7 @@
       [1, 1, 1],   /* d4: all three    */
       [1, 0, 0],   /* p1: A only       */
       [0, 1, 0],   /* p2: B only       */
-      [0, 0, 1]    /* p3: C only       */
+      [0, 0, 1]    /* p4: C only       */
     ],
 
     /* Region key per bit index, for the diagram. */
@@ -91,7 +95,7 @@
       d1, d2, d3, d4,
       d1 ^ d2 ^ d4,      /* p1 */
       d1 ^ d3 ^ d4,      /* p2 */
-      d2 ^ d3 ^ d4       /* p3 */
+      d2 ^ d3 ^ d4       /* p4 */
     ];
   }
 
