@@ -16,10 +16,10 @@
 <header class="page-head">
   <h1>CRC Explorer</h1>
   <p class="standfirst">
-    A cyclic redundancy check (CRC) is the check your station relies on most. It is long division with the remainder sent as the check value, and it comes with a guarantee. Every burst of errors no longer than the check itself is detected. This page shows the division, the hardware that does it, and the errors that get past.
+    A cyclic redundancy check (CRC) is the check your station relies on most. It is long division with the remainder sent as the check value, and it is guaranteed to catch every burst of errors no longer than the check itself.
   </p>
   <p class="on-air">
-    <strong>On the air.</strong> Every AX.25 packet frame ends with a 16-bit CRC, which is the X-25 preset in panel 1. FT8 carries a 14-bit CRC inside every message, and the FT8 Explorer shows that one at work.
+    <strong>On the air.</strong> Every AX.25 packet frame ends with a 16-bit CRC, the X-25 preset in panel 1. FT8 carries a 14-bit CRC inside every message.
   </p>
 </header>
 
@@ -29,16 +29,13 @@
   <h2>1. The message and the generator</h2>
 
   <p class="lead">
-    Type a short message, then look at panel 2. The message is divided by a
-    fixed number called the generator, and the remainder of that division is
-    the check value shown at the foot of this panel. Change one letter and
-    watch the check value change.
+    Type a short message and watch the check value at the foot of this panel
+    change. It is the remainder when the message is divided by the generator.
   </p>
 
   <div class="control-row">
     <label for="message">Message</label>
     <input type="text" id="message" value="G0LFT" spellcheck="false">
-    <span class="hint inline">A short message gives a clearer division.</span>
   </div>
 
   <div class="control-row">
@@ -72,8 +69,7 @@
       and <em>Reflect out</em> reverse the order of the bits on the way in and
       on the way out. <em>XorOut</em> is a value combined with the remainder at
       the end. Nearly every “my CRC doesn’t match theirs” problem comes from
-      one of these four, and nothing in the generator tells you which. The
-      presets fill them in for you.
+      one of these four.
     </p>
     <div class="param-grid">
       <div class="param">
@@ -96,28 +92,23 @@
 </section>
 
 <section class="panel" id="panel-division">
-  <h2>2. Long division: why it works</h2>
+  <h2>2. Long division</h2>
   <p class="hint">
-    <strong>Treat the whole message as one long binary number, add as many
-    zeros to the end as the check has bits, and divide by the generator. The
-    remainder is the check value.</strong> It is long division as taught at
-    school with one change. Each column is added on its own with no carries,
-    so 1 plus 1 is 0, and taking away is the same as adding. That change is
-    why the hardware in panel 3 needs only a handful of simple gates.
+    <strong>Press Reset, then Step, to watch the division build one bit at a
+    time.</strong> The message is one long binary number with as many zeros
+    added to the end as the check has bits. Each red row is the generator,
+    taken away wherever the leading bit is a 1. Each column is worked on its
+    own with no carries, so 1 plus 1 is 0 and taking away is the same as
+    adding. The boxed remainder is the check value.
   </p>
-  <p class="hint">
-    The whole division is drawn below, with the remainder boxed. Press
-    <em>Reset</em> and then <em>Step</em> to watch it build one bit at a time,
-    with the column being worked on shaded. Each red row is the generator,
-    taken away wherever the leading bit of what is left is a 1. What is left
-    is written under it, with the next bits brought down, as in long division
-    at school.
-  </p>
-  <p class="hint" id="bits-note"></p>
   <p class="hint" id="raw-note"></p>
-  <div class="why">
+  <h3 class="curious">
+    For the curious: why it catches every short burst
+    <button type="button" class="toggle" data-toggle="curious-why" aria-expanded="false">show</button>
+  </h3>
+  <div id="curious-why" class="why" hidden>
     <p>
-      <strong>Why it catches every short burst.</strong> A burst of damage
+      A burst of damage
       changes the message by a short pattern of bits, moved along to wherever
       the burst struck. The remainder stays the same only if the generator
       divides that change exactly. A burst no longer than the check makes a
@@ -130,18 +121,10 @@
       into 457000 either. A generator ending in 1 is the binary version of a
       number with no factor 2 or 5.
     </p>
-  </div>
-  <h3 class="curious">
-    For the curious: the mathematician’s name
-    <button type="button" class="toggle" data-toggle="curious-gf2" aria-expanded="false">show</button>
-  </h3>
-  <div id="curious-gf2" hidden>
-    <p class="hint">
-      Mathematicians treat the message as a <em>polynomial over GF(2)</em>,
-      which is their name for binary arithmetic with no carries. Each bit is
-      the coefficient of a power of x, and the generator is a polynomial of
-      degree equal to the width. The burst argument above is then the
-      statement that the generator has no factor x.
+    <p>
+      Mathematicians call this arithmetic with no carries GF(2), and treat the
+      message as a polynomial whose coefficients are its bits. In those terms
+      the argument says the generator has no factor x.
     </p>
   </div>
   <div class="button-row">
@@ -158,12 +141,9 @@
 <section class="panel" id="panel-register">
   <h2>3. Shift register: how it is built</h2>
   <p class="hint">
-    This is the same computation done in hardware. A register holds the bits
-    that are left, with an XOR tap wherever the generator has a 1, and the
-    message is clocked in one bit at a time. XOR, short for exclusive or, is
-    the adding with no carries from panel 2, so 1 and 1 give 0. The register
-    advances on the same click as the division above, and the bit deciding
-    whether to XOR is the division’s leading bit at that same step.
+    The same division done in hardware, one message bit for each Step in panel
+    2. XOR, short for exclusive or, is the adding with no carries, and there is
+    an XOR tap wherever the generator has a 1.
   </p>
   <div class="figure-scroll"><div id="register-figure"></div></div>
   <h3 class="curious">
@@ -176,7 +156,8 @@
       step with the division. The augmented form feeds in the message and then
       flushes the register with zeros. It runs behind the division by exactly
       the generator’s width. The register drawn here is the non-augmented
-      form, which keeps exact step.
+      form, which keeps exact step, and the bit that decides whether to XOR is
+      the division’s leading bit at the same step.
     </p>
   </div>
 </section>
@@ -184,8 +165,8 @@
 <section class="panel" id="panel-lab">
   <h2>4. Corruption laboratory</h2>
   <p class="hint">
-    <strong>Click any bit to flip it.</strong> The check value is recomputed
-    against the original on every change.
+    <strong>Click any received bit to flip it</strong>, or set a burst and
+    press Inject burst. Look for damage the check misses.
   </p>
   <div class="figure-scroll"><div id="lab-figure"></div></div>
   <div class="verdict" id="lab-verdict"></div>
@@ -205,6 +186,22 @@
     <button type="button" id="lab-craft">Craft an undetectable error</button>
   </div>
   <p class="catches" id="lab-catches"></p>
+  <h3 class="curious">
+    For the curious: what a CRC cannot do
+    <button type="button" class="toggle" data-toggle="curious-lab" aria-expanded="false">show</button>
+  </h3>
+  <div id="curious-lab" hidden>
+    <p class="hint">
+      A CRC is no protection against deliberate changes. It is linear, so
+      anyone can change a message and repair the check value to match.
+    </p>
+    <p class="hint">
+      Two generators of the same width are not equally good. The smallest
+      number of bit flips that can slip past, called the <em>Hamming
+      distance</em>, depends on the generator and on the length of the
+      message. Koopman’s published tables are the reference.
+    </p>
+  </div>
 </section>
 
 <section class="panel" id="panel-fec">
@@ -214,27 +211,13 @@
   </h2>
   <div id="fec-body">
     <p>
-      Everything above uses a CRC the way part one of the series does, to
-      detect that something is wrong so that the message can be sent again. It
-      has a second job.
-    </p>
-    <p>
-      A code that corrects errors can be pushed past what it can handle, and
-      then it may settle on a message that passes every check the code knows
-      how to make and is not the one that was sent. The
-      <a href="../hamming-playground/">Hamming Playground</a> shows this
-      happening with two errors.
-    </p>
-    <p>
-      The usual defence is a CRC calculated from the message before the
-      correcting code is applied, and checked after the decoder has finished.
-      FT8 does this with a 14-bit CRC. Its decoder usually knows when it has
-      failed and reports nothing. On the rare occasions when it settles on a
-      wrong message, the CRC disagrees and the message is thrown away. A
-      14-bit check passes one wrong message in 16,384 by chance, which is one reason
-      an impossible callsign occasionally appears on an FT8 screen. The
-      <a href="../ft8-explorer/">FT8 Explorer</a> shows the decoder and the
-      check together.
+      A code that corrects errors can be pushed too far and settle on a wrong
+      message, as the <a href="../hamming-playground/">Hamming Playground</a>
+      shows. FT8 guards against this with a 14-bit CRC, checked after the
+      decoder has finished. That check passes one wrong message in 16,384 by
+      chance, which is one reason an impossible callsign occasionally appears
+      on an FT8 screen. The <a href="../ft8-explorer/">FT8 Explorer</a> shows
+      the decoder and the check together.
     </p>
   </div>
 </section>
@@ -242,7 +225,7 @@
 <section class="panel" id="panel-export">
   <h2>6. Export</h2>
   <p class="hint">
-    Filenames record the preset and the corruption applied. PNG at 2× for print.
+    Filenames record the preset and the corruption applied.
   </p>
   <div class="button-row">
     <button type="button" data-export="division" data-fmt="svg">Division, SVG</button>
@@ -257,15 +240,6 @@
 </main>
 
 <footer class="page-foot">
-  <p>
-    Two generators of the same length are not equally good. How good one is
-    depends on how long the messages are as well as on the generator itself,
-    so a generator that is excellent for short frames can be mediocre for long
-    ones. What varies is the smallest number of bit flips that can slip past
-    undetected, called its <em>Hamming distance</em>. Koopman’s published
-    performance tables are the reference, and this tool does not attempt to
-    compute it.
-  </p>
   <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
 </footer>
 

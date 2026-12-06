@@ -120,13 +120,12 @@
       box.className = 'verdict caught';
       box.innerHTML = '<strong>' + left + ' of ' + state.curveN + ' points remaining, ' +
         state.curveK + ' needed, recovered.</strong> <span>The curve through the ' +
-        'survivors is the curve that was sent. Losing points cost nothing.</span>';
+        'survivors is the curve that was sent.</span>';
     } else {
       box.className = 'verdict missed';
       box.innerHTML = '<strong>' + left + ' of ' + state.curveN + ' remaining, ' +
         state.curveK + ' needed, ambiguous.</strong> <span>Every dashed curve ' +
-        'above passes through every surviving point. Nothing distinguishes them, ' +
-        'so nothing can be recovered. ' + (left === state.curveK - 1 ? 'One point too few gives no answer at all.' : 'Too few points give no answer at all.') + '</span>';
+        'passes through every surviving point, so nothing can be recovered.</span>';
     }
     renderFieldRecovered();
   }
@@ -142,9 +141,7 @@
     if (back) {
       box.className = 'verdict caught';
       box.innerHTML = '<strong>Message recovered: ' + back.join(', ') + '.</strong> ' +
-        '<span>The message sent was ' + state.coeffs.join(', ') + '. The ' +
-        word(left) + ' points that arrived give it back' +
-        (back.join(',') === state.coeffs.join(',') ? ' exactly' : '') + '.</span>';
+        '<span>The message sent was ' + state.coeffs.join(', ') + '.</span>';
     } else {
       box.className = 'verdict missed';
       box.innerHTML = '<strong>The message cannot be recovered.</strong> ' +
@@ -169,8 +166,7 @@
       '; keeping a 1 wherever exactly one has a 1 gives ' + bin(sum) + ', which is ' +
       sum + '.</span><br>' +
       '<strong>' + a + ' + ' + b + ' = ' + sum + '</strong> ' +
-      '<span>in this number system, where adding and subtracting are the same ' +
-      'operation, which is why the hardware is cheap</span><br>' +
+      '<span>where adding and subtracting are the same operation</span><br>' +
       '<strong>' + a + ' × ' + b + ' = ' + prod + '</strong> ' +
       '<span>' + (pa === null || pb === null
         ? 'anything times zero is zero'
@@ -221,14 +217,11 @@
 
     var nsym = p.n - p.k;
     $('blocks-catches').innerHTML =
-      '<strong>Damage you can point at</strong> costs one spare symbol each, up ' +
-      'to ' + nsym + '. You know which symbol is gone, though not what it held, ' +
-      'and these are the <strong>erasures</strong>. <strong>Damage you cannot ' +
-      'point at</strong> costs two each, so at most ' + Math.floor(nsym / 2) +
-      ', because the decoder has to find the wrong symbol before it can put it ' +
-      'right. Saying "I don’t know" halves the price. That is why a CD’s first ' +
-      'decoder tells the second which bytes it could not repair, and so doubles ' +
-      'the second decoder’s reach for nothing.';
+      '<strong>Damage you can point at</strong>, an <strong>erasure</strong>, ' +
+      'costs one spare symbol, so up to ' + nsym + ' can be repaired. ' +
+      '<strong>Damage you cannot point at</strong> costs two, so at most ' +
+      Math.floor(nsym / 2) + ', because the decoder has to find each wrong ' +
+      'symbol before it can put it right.';
   }
 
   /* =================================================================== */
@@ -251,14 +244,10 @@
     var S = res.syndromes || [];
     var after = res.corrected ? RS.syndromes(F, res.corrected, p.n - p.k) : null;
     $('syndrome-readout').innerHTML =
-      'The block boiled down to a few numbers, ' +
-      '<code>' + S.join(' ') + '</code>' +
-      (RS.allZero(S) ? ', all zero, which is what “nothing is wrong” looks like.'
-        : ', not all zero, so something is wrong, and these numbers are all the ' +
-          'decoder has to work from.') +
+      'Syndromes <code>' + S.join(' ') + '</code>' +
+      (RS.allZero(S) ? ', all zero, so nothing is wrong.' : ', not all zero, so something is wrong.') +
       (after && !RS.allZero(S)
-        ? ' Recomputed on the repaired block they are <code>' + after.join(' ') + '</code>' +
-          (RS.allZero(after) ? ', all zero again.' : '.')
+        ? ' After repair <code>' + after.join(' ') + '</code>.'
         : '');
     $('locator-readout').innerHTML = res.locator && res.locator.length > 1
       ? 'The error locator for the block above is Λ(x) = <code>' + polyText(res.locator) +
@@ -272,8 +261,7 @@
     var box = $('decode-verdict');
     if (res.status === 'clean') {
       box.className = 'verdict ok';
-      box.innerHTML = '<strong>Nothing wrong.</strong> <span>Every one of those ' +
-        'numbers came out zero. The frame arrived intact.</span>';
+      box.innerHTML = '<strong>Nothing wrong.</strong> <span>The block arrived intact.</span>';
     } else if (res.status === 'corrected') {
       var exact = res.corrected.join(',') === sent().join(',');
       box.className = 'verdict ' + (exact ? 'caught' : 'missed');
@@ -281,20 +269,16 @@
         ? '<strong>Recovered exactly.</strong> <span>' + res.errors + ' error' +
           (res.errors === 1 ? '' : 's') + ' and ' + res.erasures + ' erasure' +
           (res.erasures === 1 ? '' : 's') + ', within a budget of ' + (p.n - p.k) +
-          '. Every symbol is back to what was sent. Those numbers, recomputed on ' +
-          'the repaired block, are all zero again, so it is a legal block.</span>'
+          '. The syndromes of the repaired block are all zero again, so it is a ' +
+          'legal block.</span>'
         : '<strong>Miscorrected, a legal block, but the wrong one.</strong> ' +
-          '<span>Beyond its budget the decoder found a block that the code ' +
-          'permits, a <em>codeword</em>, sitting closer to what arrived than ' +
-          'the one actually sent. It reports success. This is rarer ' +
-          'than a clean failure and far more dangerous, and it is why real systems ' +
-          'wrap a CRC around the outside.</span>';
+          '<span>Beyond its budget the decoder found a different codeword closer ' +
+          'to what arrived, and reports success. This is why real systems wrap ' +
+          'a CRC around the outside.</span>';
     } else {
       box.className = 'verdict partial';
       box.innerHTML = '<strong>Decoding failure declared.</strong> <span>Beyond ' +
-        'budget, and the decoder knows it. This is the <em>good</em> outcome. It ' +
-        'cannot help, so it says so and hands on nothing it cannot stand ' +
-        'behind.</span>';
+        'budget, and the decoder knows it, so it says so and hands on nothing.</span>';
     }
   }
 
@@ -355,26 +339,17 @@
     } else {
       box.className = 'verdict missed';
       box.innerHTML = '<strong>' + lost + ' block' + (lost === 1 ? '' : 's') +
-        ' lost.</strong> <span>' + article + ' ' + len + '-symbol burst concentrated ' +
-        t.worstBlockDamage + ' errors into one block, and its budget is ' + tt +
-        '. Beyond that the whole block is gone.</span>';
+        ' lost.</strong> <span>' + article + ' ' + len + '-symbol burst put ' +
+        t.worstBlockDamage + ' errors into one block, and its budget is ' + tt + '.</span>';
     }
 
     $('interleave-catches').innerHTML =
-      /* Plain words rather than ceiling brackets: ⌈ ⌉ fall back to square
-       * brackets in several common faces, which reads as something else. */
-      'With ' + IL_B + ' blocks interleaved, a burst of L symbols lands on any ' +
-      'one block at most L/' + IL_B + ' times rounded up, so every block stays inside budget exactly ' +
-      'when <strong>L ≤ B·t = ' + (IL_B * tt) + ' symbols</strong>. Sent one ' +
-      'block after another the limit is just <strong>t = ' + tt + '</strong>. ' +
-      'Interleaving buys a factor of ' + IL_B + ' and costs only delay, because ' +
-      'the receiver has to wait for the whole group before it can decode any of ' +
-      'it. That wait is the entire price, and it is why deep-space links pay it ' +
-      'happily and low-latency links often will not. A CD goes further still, ' +
-      'cross-interleaving two Reed–Solomon codes so a scratch across the track ' +
-      'is spread over many blocks at once.' +
-      ' <em>As set now, ' + (interleaved ? 'interleaved' : 'one block after another') +
-      ', the limit is ' + limit + ' symbols.</em>';
+      'As set now, every block survives a burst of up to <strong>' + limit +
+      ' symbols</strong> (' + (interleaved
+        ? 'B·t = ' + IL_B + ' × ' + tt + '). Sent one block after another, the limit is t = ' + tt + '.'
+        : 't = ' + tt + '). Interleaved, the limit is B·t = ' + IL_B + ' × ' + tt + ' = ' + (IL_B * tt) + '.') +
+      ' The price is delay, because the receiver must wait for all ' + IL_B +
+      ' blocks before it can decode any of them.';
   }
 
   /* =================================================================== */
@@ -462,27 +437,20 @@
     var box = $('circ-verdict');
     if (len === 0) {
       box.className = 'verdict ok';
-      box.innerHTML = '<strong>Nothing damaged.</strong> <span>Drag the slider to ' +
-        'destroy a run of frames outright.</span>';
+      box.innerHTML = '<strong>Nothing damaged.</strong>';
     } else if (lost === 0) {
       box.className = 'verdict caught';
       box.innerHTML = '<strong>Every frame recovered.</strong> <span>' + frames(len) +
-        ' destroyed, ' + (len * EC.CIRC.FRAME) + ' bytes of sound gone entirely, and ' +
-        'all of it reconstructed. The first decoder marked ' + frames(marked) +
-        ' as suspect rather than guessing at them, and the second decoder filled ' +
-        'every marked byte.</span>';
+        ' destroyed, ' + (len * EC.CIRC.FRAME) + ' bytes of sound. The first decoder marked ' +
+        frames(marked) + ' as suspect, and the second filled every marked byte.</span>';
     } else {
       box.className = 'verdict missed';
       box.innerHTML = '<strong>' + badBytes + ' bytes wrong, ' +
         (unmarkedWrong === 0 ? 'all of them marked and hidden by interpolation.'
           : unmarkedWrong + ' of them unmarked.') + '</strong> <span>' + frames(len) +
-        ' is more than the interleaving can spread thinly enough, and ' +
-        frames(lost) + ' come out with a few wrong bytes each. Every wrong byte ' +
-        (unmarkedWrong === 0 ? 'arrives marked' : 'should arrive marked') +
-        ', so the player knows which they are' +
-        (wrongButOk ? '' : ', and nothing was handed on as good while being wrong') +
-        '. It hides them by estimating each from the good samples either ' +
-        'side.</span>';
+        ' is too long a burst for the interleaving, and ' + frames(lost) +
+        ' come out with a few wrong bytes each. The player estimates each marked ' +
+        'byte from the good samples either side.</span>';
     }
 
     $('circ-catches').innerHTML =
@@ -494,28 +462,22 @@
       'Each word the second decoder works on takes one byte from every fourth ' +
       'frame, so a run of 16 marked frames puts at most four marked bytes into ' +
       'any word, and four is the most the second decoder can fill. A 15-frame ' +
-      'scratch marks 16 frames and is repaired in full; a 16-frame scratch marks ' +
-      '17, and some words get five. The strip below the boxes shows one word and ' +
-      'the frames its 28 bytes are spread across. ' +
-      'Structure from <strong>ECMA-130 Annex C</strong>: the second decoder’s code ' +
-      'is RS(28,24) and the first’s RS(32,28), the words are spread over 28 frames ' +
-      'four apart, and the longest delay is 108 frames. ' +
-      'The familiar millimetre figure is not printed anywhere here, because it ' +
-      'depends on track velocity and the EFM channel coding, neither of which ' +
-      'this code models.';
+      'scratch marks 16 frames and is repaired in full. A 16-frame scratch marks ' +
+      '17, and some words get five. The structure follows ECMA-130 Annex C, with ' +
+      'RS(32,28) for the first decoder, RS(28,24) for the second, and a longest ' +
+      'delay of 108 frames.';
   }
 
   function renderMDS() {
     var p = preset();
     var t = Math.floor((p.n - p.k) / 2);
     $('mds-readout').innerHTML =
-      '<strong>' + p.name + '</strong> carries ' + p.k + ' symbols of message in ' +
-      p.n + ', so it has ' + (p.n - p.k) + ' to spend. It repairs up to ' +
-      '<strong>' + t + '</strong> symbols it cannot locate, or <strong>' +
-      (p.n - p.k) + '</strong> it can, or any mix at those prices, two for ' +
-      'unlocated, one for located, ' + (p.n - p.k) + ' in the purse. ' +
-      'A symbol here is ' + p.m + ' bits, so any burst up to ' + ((t - 1) * p.m + 1) +
-      ' bits long touches at most ' + t + ' symbols, however it falls.';
+      '<strong>' + p.name + '</strong> has ' + (p.n - p.k) + ' spare symbols, so ' +
+      'it repairs up to <strong>' + t + '</strong> it cannot locate, or <strong>' +
+      (p.n - p.k) + '</strong> it can, or any mix at two spares for each unlocated ' +
+      'and one for each located. A symbol here is ' + p.m + ' bits, so any burst ' +
+      'up to ' + ((t - 1) * p.m + 1) + ' bits long touches at most ' + t +
+      ' symbols, however it falls.';
     $('mds-formal').innerHTML = 'For ' + p.name + ' over GF(' + (1 << p.m) + '): d = n − k + 1 = ' + (p.n - p.k + 1) +
       ', and 2 × errors + erasures ≤ ' + (p.n - p.k) + '.';
   }
@@ -553,12 +515,10 @@
     var box = $('trellis-verdict');
     box.className = 'verdict ' + (right ? (flips ? 'caught' : 'ok') : 'missed');
     box.innerHTML = '<strong>' + (right ? 'Decoded as ' : 'Decoded wrongly as ') +
-      v.decoded.join(' ') + '.</strong> <span>' + flips + ' received bit' +
-      (flips === 1 ? '' : 's') + ' flipped, and the path read off disagrees with what ' +
-      'was received in ' + v.count + ' place' + (v.count === 1 ? '' : 's') + '. ' +
-      (right ? 'It is the message that was sent.'
-             : 'Too much damage close together. The path with fewest disagreements ' +
-               'is no longer the one that was sent.') + '</span>';
+      v.decoded.join(' ') + (right ? ', the message sent.' : '.') + '</strong> <span>' +
+      flips + ' received bit' + (flips === 1 ? '' : 's') + ' flipped, ' + v.count +
+      ' disagreement' + (v.count === 1 ? '' : 's') + ' on the path kept.' +
+      (right ? '' : ' Too much damage close together.') + '</span>';
   }
 
   function renderAll() {

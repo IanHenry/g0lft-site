@@ -249,10 +249,9 @@
   var PRESETS = [
     { id: 'crc8', name: 'CRC-8/SMBUS', width: 8, poly: 0x07, init: 0x00,
       refin: false, refout: false, xorout: 0x00, check: 0xF4,
-      use: 'An 8-bit check with no extra settings, so it is the easiest to ' +
-           'follow in panel 2. The name follows the published catalogue of CRCs, ' +
-           'with CRC-8 for the width and SMBUS for the System Management Bus, a ' +
-           'link between the chips inside a computer, which uses it.' },
+      use: 'An 8-bit check with no extra settings, the easiest to follow. ' +
+           'SMBUS is the System Management Bus, a link between the chips ' +
+           'inside a computer, which uses it.' },
 
     { id: 'crc16ccitt', name: 'CRC-16/IBM-3740 (“CCITT-FALSE”)', width: 16,
       poly: 0x1021, init: 0xFFFF, refin: false, refout: false, xorout: 0x0000,
@@ -261,15 +260,13 @@
 
     { id: 'crc16kermit', name: 'CRC-16/KERMIT', width: 16, poly: 0x1021,
       init: 0x0000, refin: true, refout: true, xorout: 0x0000, check: 0x2189,
-      use: 'The same generator as CCITT-FALSE, with a different init and ' +
-           'reflection. The answer is completely different, and this is the ' +
-           'classic trap when two programs have to agree on a CRC.' },
+      use: 'The same generator as CCITT-FALSE with a different init and ' +
+           'reflection, and a completely different answer.' },
 
     { id: 'crc16x25', name: 'CRC-16/X-25 (AX.25 packet)', width: 16, poly: 0x1021,
       init: 0xFFFF, refin: true, refout: true, xorout: 0xFFFF, check: 0x906E,
-      use: 'The frame check sequence on every AX.25 packet frame, and on HDLC ' +
-           'and X.25 links generally. The same polynomial again, with a third ' +
-           'set of parameters.' },
+      use: 'The frame check on every AX.25 packet frame, and on HDLC and X.25 ' +
+           'links generally. The same generator again, with a third set of settings.' },
 
     { id: 'crc16arc', name: 'CRC-16/ARC', width: 16, poly: 0x8005, init: 0x0000,
       refin: true, refout: true, xorout: 0x0000, check: 0xBB3D,

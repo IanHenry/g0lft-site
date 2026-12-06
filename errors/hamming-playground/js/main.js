@@ -129,12 +129,9 @@
     }).join('');
     $('codeword-readout').innerHTML =
       '<strong>Codeword</strong> <span class="bitstring">' + parts + '</span> ' +
-      '<span>(' + lab.join(' ') + (positional
-        ? '; the small numbers above the bits are their positions, 1 to 7'
-        : '') + ') A <em>codeword</em> is simply one of the ' +
-      'bit patterns the code is allowed to send. Only 16 of the ' +
-      (isExt() ? '256 eight-bit' : '128 seven-bit') + ' patterns qualify; the ' +
-      'rest are what damage looks like.</span>';
+      '<span>(' + lab.join(' ') + (positional ? ', positions above' : '') +
+      '), one of the 16 patterns the code allows out of ' +
+      (isExt() ? '256' : '128') + '.</span>';
   }
 
   /* ---- panels 2 and 3 --------------------------------------------------- */
@@ -207,14 +204,10 @@
     }, 420));
 
     $('mode-note').textContent = isExt()
-      ? 'One more bit, the parity of the whole word, costs an eighth of the ' +
-        'frame and buys the one thing Hamming(7,4) cannot do, which is knowing ' +
-        'when to give up. It still corrects one error, and now it spots two and ' +
-        'declines to fix them. This is called single error correct, double error ' +
-        'detect, or SECDED for short. The error-correcting memory in servers, ' +
-        'sold as ECC memory, uses the same scheme on 64 bits at a time.'
-      : 'Three check bits for four data bits. Corrects any single error, and ' +
-        'miscorrects every double one.';
+      ? 'An eighth bit, the parity of the whole word, lets it spot two errors ' +
+        'and decline to fix them. This is single error correct, double error ' +
+        'detect, or SECDED for short.'
+      : 'Three check bits for four data bits. Corrects any single error.';
   }
 
   /* A flip made by hand is new damage on the way, so any correction applied
@@ -356,86 +349,69 @@
       if (!wrong) {
         box.className = 'verdict caught';
         box.innerHTML = '<strong>Corrected, and every check passes.</strong> ' +
-          '<span>The decoder flipped ' + named + ' back. Panels 2 and 3 now show ' +
-          'its output, which is exactly what was sent.</span>';
+          '<span>The decoder flipped ' + named + ' back.</span>';
       } else {
         box.className = 'verdict missed';
         box.innerHTML = '<strong>Every check passes, and ' + wrongBits + ' bits are wrong.</strong> ' +
           '<span>' + words[n] + ' bit' + (n === 1 ? ' was' : 's were') + ' flipped on ' +
           'the way, and the decoder flipped ' + named +
-          (innocent ? ', which was never damaged' : '') + '. Panels 2 and 3 now ' +
-          'show its output, a valid codeword, just not the one that was sent, so ' +
-          'every circle passes. Nothing downstream can tell.</span>';
+          (innocent ? ', which was never damaged' : '') + '. Nothing downstream ' +
+          'can tell.</span>';
       }
     } else if (res.verdict === 'doubleError') {
       /* The good outcome. Detected, refused, and honest about it. */
       box.className = 'verdict partial';
       box.innerHTML = '<strong>Two errors, detected, and not correctable.</strong> ' +
-        '<span>The syndrome names a bit, but the overall parity check passes. ' +
-        'A single error would have broken both, so the two disagree and the ' +
-        'decoder knows its assumption is false. It declines to guess and the ' +
-        'frame is discarded. Hamming(7,4) has no way to reach this state. ' +
-        'Switch back to it in panel 1 and watch it flip an innocent bit instead.</span>';
+        '<span>The circles point at a bit, but the overall parity check passes, ' +
+        'which one error cannot do. The decoder gives up.</span>';
     } else if (res.verdict === 'parityBit' && n === 1) {
       box.className = 'verdict caught';
-      box.innerHTML = '<strong>The overall parity bit itself was corrupted.</strong> ' +
-        '<span>The three circle checks all pass, so the data is intact. Only the ' +
-        'eighth bit is wrong, and it is the one bit whose loss costs nothing.</span>';
+      box.innerHTML = '<strong>Only the eighth bit was hit.</strong> ' +
+        '<span>The three circle checks all pass, so the data is intact.</span>';
     } else if (res.verdict === 'parityBit') {
       /* Three or more flips can leave the seven inner bits a valid codeword
        * that was not sent: the circles all pass, only the overall check
        * fails, and the decoder blames the eighth bit. Not "intact". */
       box.className = 'verdict missed';
       box.innerHTML = '<strong>Only the overall check fails, and ' + n + ' bits are wrong.</strong> ' +
-        '<span>The seven bits inside the circles happen to form a valid codeword, ' +
-        'though not the one that was sent, so every circle passes. The decoder ' +
-        'blames the eighth bit and hands on the wrong data.</span>';
+        '<span>The seven bits inside the circles form a different valid codeword, ' +
+        'so the decoder blames the eighth bit and hands on wrong data.</span>';
     } else if (n === 0) {
       box.className = 'verdict ok';
-      box.innerHTML = '<strong>Syndrome 000, no error detected.</strong> ' +
-        '<span>And there is no error. Nothing is flipped.</span>';
+      box.innerHTML = '<strong>Syndrome 000, no error detected.</strong>';
     } else if (n === 1 && !wrong) {
       box.className = 'verdict caught';
       box.innerHTML = '<strong>Single error corrected.</strong> <span>The syndrome ' +
-        'named ' + named + ', the decoder flipped it back, and the ' +
-        'result is exactly what was transmitted. No retransmission needed, which ' +
-        'is the whole point.</span>';
+        'named ' + named + ' and the decoder flipped it back.</span>';
     } else if (wrong && !res.flipped) {
       /* Three flips can land on another codeword: every check passes and
        * the decoder has nothing to do. */
       box.className = 'verdict missed';
       box.innerHTML = '<strong>Every check passes, and ' + n + ' bits are wrong.</strong> ' +
-        '<span>The word that arrived is a valid codeword, just not the one that ' +
-        'was sent, so the decoder has nothing to do. Nothing downstream can tell.</span>';
+        '<span>The word that arrived is a different valid codeword, so the ' +
+        'decoder has nothing to do.</span>';
     } else if (wrong) {
       box.className = 'verdict missed';
       box.innerHTML = '<strong>“Corrected” to the wrong codeword.</strong> ' +
-        '<span>' + (n === 2 ? 'Two errors look' : n + ' errors look') + ' to the ' +
-        'decoder exactly like one error somewhere else. It will flip ' +
-        named + (innocent ? ', a bit that was never damaged, ' : ' ') +
-        'and produce a valid codeword that is not the one sent. It reports success. ' +
-        'Nothing downstream can tell.</span>';
+        '<span>' + (n === 2 ? 'Two errors look' : n + ' errors look') + ' like one ' +
+        'error in ' + named + ', so the decoder flips it' +
+        (innocent ? ', though it was never damaged,' : '') +
+        ' and reports success.</span>';
     } else {
       box.className = 'verdict partial';
       box.innerHTML = '<strong>Corrected.</strong> <span>Back to a valid codeword.</span>';
     }
 
     $('decode-catches').innerHTML = isExt()
-      ? '<strong>Corrects</strong> any single error and <strong>detects</strong> ' +
-        'every double one, refusing to act on it, all 448 of them, verified ' +
-        'exhaustively. Any two legal words now differ in at least 4 places ' +
-        'where before it was 3, which is what the extra bit bought. That figure ' +
-        'is the code’s <em>minimum distance</em>, and it is the number everything ' +
-        'else follows from. ' +
-        '<strong>Still fooled by</strong> three errors. Every one of the 896 ' +
-        'three-error patterns gives a wrong result, either “corrected” to the ' +
-        'wrong codeword or reported as damage to the overall parity bit alone. ' +
-        'It is single-correct, double-detect, and claims no more than that.'
-      : '<strong>Corrects</strong> any single error, using three check bits for four ' +
-        'data bits. <strong>Miscorrects</strong> every double error, silently, ' +
-        'confidently, into a codeword that passes its own check. ' +
-        'The decoder cannot decline. A non-zero syndrome always causes a flip, ' +
-        'because correcting is what it is for.';
+      ? 'The extended code corrects any single error and detects every double ' +
+        'one, all 448 of them, checked exhaustively, because any two codewords ' +
+        'now differ in at least 4 places where before it was 3. That number is ' +
+        'the code’s <em>minimum distance</em>. Three errors still fool it. All ' +
+        '896 three-error patterns give a wrong result, either “corrected” to the ' +
+        'wrong codeword or blamed on the eighth bit alone.'
+      : 'Hamming(7,4) cannot decline. A non-zero syndrome always causes a flip, ' +
+        'so every double error is “corrected” into a codeword that passes its ' +
+        'own check.';
   }
 
   /* ---- panel 5 ---------------------------------------------------------- */
@@ -451,21 +427,21 @@
     var best = profile.reduce(function (m, p) { return p.distance < m.distance ? p : m; });
     var ties = profile.filter(function (p) { return p.distance === best.distance; }).length;
 
-    $('distance-catches').innerHTML = (isExt()
+    $('distance-count').innerHTML = isExt()
       ? '16 codewords, each with 8 neighbours one flip away, so each codeword ' +
         'and its neighbours make 9 words, and 16 × 9 = 144 of the 256 possible ' +
-        'words. That leaves 112 words more than one flip from every codeword. ' +
-        'A code that leaves no word over is called a <strong>perfect code</strong>, ' +
-        'and the extended code is deliberately not one. The 112 words left over ' +
-        'are the slack, and they are exactly where “I cannot fix this” lives. ' +
-        'Any two codewords differ in at least 4 places. '
+        'words. That leaves 112 words more than one flip from every codeword, ' +
+        'and those are where “I cannot fix this” lives. A code that leaves no ' +
+        'word over is called a <strong>perfect code</strong>, and the extended ' +
+        'code is deliberately not one.'
       : '16 codewords, each with 7 neighbours one flip away, so each codeword ' +
         'and its neighbours make 8 words, and 16 × 8 = 128, the whole 7-bit ' +
         'space. Every word that can arrive lies within one flip of exactly one ' +
-        'codeword, so none is ambiguous and none is left over. A code that uses ' +
-        'up every possible word like this is called a <strong>perfect code</strong>, ' +
-        'and Hamming(7,4) is one. That is precisely why it has nowhere to put a ' +
-        'refusal. ') +
+        'codeword. A code that uses up every possible word like this is called ' +
+        'a <strong>perfect code</strong>, and Hamming(7,4) is one, which is why ' +
+        'it has nowhere to put a refusal.';
+
+    $('distance-catches').innerHTML =
       (flipCount() === 0
         ? 'The received word <em>is</em> a codeword, at distance 0.'
         : 'The received word differs from codeword ' + best.value + ' in ' +

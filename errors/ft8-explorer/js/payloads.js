@@ -26,7 +26,7 @@
       note: 'the same, restricted to distant stations' },
     { text: 'G0LFT M0ABC -12',
       bits: '00001000111110101101101010100000010100001100100110000111000111111010100111001',
-      note: 'a signal report: 12 dB below the noise' },
+      note: 'a signal report, 12 dB below the noise' },
     { text: 'M0ABC G0LFT RRR',
       bits: '00001010000110010011000011100000010001111101011011010101000111111010010010001',
       note: 'received, received, received' },

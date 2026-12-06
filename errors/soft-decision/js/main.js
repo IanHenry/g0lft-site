@@ -135,16 +135,16 @@
     var pct = Math.round(sure);
     return '<strong>Position ' + (weakest + 1) + ' is the ' +
       (pct >= 99 ? 'least certain' : 'doubtful') + ' one.</strong> ' +
-      '<span>The decoder is ' + (pct >= 99 ? '' : 'only ') + pct + '% sure of it. ' +
+      '<span>The decoder is ' + (pct >= 99 ? '' : 'only ') + pct + '% sure of it, ' +
       (wrong
-        ? 'This time the noise pushed it over the line, so the bit above is wrong. A ' +
-          f.word[weakest] + ' was sent and a ' + f.bits[weakest] + ' is reported. '
-        : 'The bit above happens to be right. ') +
-      'The hard decision reports it as a flat “' + f.bits[weakest] +
-      '”, which looks the same as the samples the receiver is certain about. ' +
-      'That difference is the whole of what gets thrown away.</span>' +
+        ? 'and the noise pushed it over the line, so the bit is wrong. A ' +
+          f.word[weakest] + ' was sent and a ' + f.bits[weakest] + ' is reported.'
+        : 'yet the hard decision reports a flat “' + f.bits[weakest] +
+          '”, as sure as any other bit.') + '</span>' +
       '<details class="sum"><summary>for the curious</summary>' +
-      '<p>The bar is a log-likelihood ratio of ' + l.toFixed(2).replace(/^-/, '−') +
+      '<p>Each bar is a log-likelihood ratio, or LLR, the standard name for “which ' +
+      'value, and how sure”, written as one signed number. This one is ' +
+      l.toFixed(2).replace(/^-/, '−') +
       '. Positive leans to 0, negative to 1, and the size says how strongly. ' +
       'It carries ' + informationBits(l).toFixed(2) + ' of a possible 1 bit ' +
       'of information about what was sent, the height of its column in panel 2. ' +
@@ -259,7 +259,7 @@
       xMin: lo, xMax: hi, yMin: 1e-6, yMax: 0.5, logY: true,
       xTicks: [2, 4, 6, 8, 10],
       yTicks: [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1],
-      xLabel: 'energy per bit against noise, dB', yLabel: 'bits wrong',
+      xLabel: 'energy per bit of message, compared with the noise in 1 Hz, dB', yLabel: 'bits wrong',
       series: [
         { name: 'decoded from the bits', points: hard, colour: C.ink, dash: '5 3' },
         { name: 'decoded from the bars', points: soft, colour: C.accent }
@@ -277,25 +277,17 @@
     if (g && g.gainDb !== null) {
       $('gain-verdict').className = 'verdict caught';
       $('gain-verdict').innerHTML =
-        '<strong>' + g.gainDb.toFixed(2) + ' dB saved.</strong> <span>Keeping how ' +
-        'sure each sample was lets this code reach one error in a thousand at ' +
-        g.softDb.toFixed(2) + ' dB instead of ' + g.hardDb.toFixed(2) +
-        ' dB. The code and the channel are the same. The only difference is ' +
-        'that the decoder was allowed to see how sure each bit was.</span>';
+        '<strong>' + g.gainDb.toFixed(2) + ' dB saved.</strong> <span>One error in a ' +
+        'thousand at ' + g.softDb.toFixed(2) + ' dB from the bars, against ' +
+        g.hardDb.toFixed(2) + ' dB from the bits.</span>';
 
       $('gain-conditions').innerHTML =
         '<strong>Simulated for this page.</strong> ' + g.code + ', ' + g.channel +
         ', at a bit error rate of ' + g.target + ', ' + g.frames +
-        ' frames per point. The hard-decision figure is exact, all 128 error ' +
-        'patterns enumerated, and only the soft side is simulated. ' +
-        '<strong>The figure usually repeated is “about 2 dB”.</strong> It is a ' +
-        'rule of thumb that depends on the code and the error rate. It does not ' +
-        'hold for a block code this short at this error rate. Quoting it here would have been wrong by ' +
-        'more than half a decibel, which is why the number above was worked out for this page. ' +
-        '<em>The soft curve stops where it does on purpose.</em> Beyond that ' +
-        'point the simulation sees too few errors to measure a rate, and ' +
-        'carrying it further would draw a cliff to the axis floor that looks ' +
-        'like perfection and is only the sample size running out.';
+        ' frames per point. The hard-decision curve is exact, from all 128 error ' +
+        'patterns. The figure usually repeated, about 2 dB, is a rule of thumb ' +
+        'that does not hold for a block code this short. The soft curve stops ' +
+        'where the simulation sees too few errors to measure a rate.';
     }
   }
 

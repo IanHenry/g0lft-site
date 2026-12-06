@@ -16,12 +16,12 @@
 <header class="page-head">
   <h1>Consensus Explorer</h1>
   <p class="standfirst">
-    Send the same message several times through a noisy channel and every copy
-    arrives damaged. Line them up, compare them column by column, and the
-    majority reconstructs an original that no single copy preserved.
+    Send a message several times through a noisy channel and every copy
+    arrives damaged. Compare the copies column by column, and the majority
+    rebuilds a message that no single copy kept intact.
   </p>
   <p class="on-air">
-    <strong>On the air.</strong> This is what a repeat buys you. When a callsign or a report is given twice in poor conditions, the receiving operator does what this page does, comparing the copies and trusting what they agree on. Try 25% damage with two copies, then three.
+    <strong>On the air.</strong> When a callsign is given twice in poor conditions, you compare the copies and trust what they agree on. Try 25% damage with two copies, then three.
   </p>
 </header>
 
@@ -29,6 +29,7 @@
 
 <section class="panel" id="panel-input">
   <h2>1. The message and the channel</h2>
+  <p class="hint">Type a message, then set how many copies arrive and how badly each is damaged.</p>
 
   <div class="control-row">
     <label for="message">Message</label>
@@ -55,21 +56,25 @@
     </div>
   </div>
 
-  <p class="hint">
-    Substitution alone keeps every copy the same length, so the columns line up
-    by counting. Deletion and insertion are the advanced case. The copies no
-    longer agree on where anything is, and they have to be aligned before they
-    can be compared.
-  </p>
-
   <div class="control-row">
     <label for="seed" title="A number that picks which characters the noise damages. The same number with the same settings always damages the same characters.">Noise pattern</label>
     <input type="number" id="seed" value="2026" step="1"
       title="A number that picks which characters the noise damages. The same number with the same settings always damages the same characters.">
     <button type="button" id="randomise">Randomise</button>
-    <span class="hint inline">This number, sometimes called a seed, picks which
-      characters get damaged. The same number with the same settings always
-      gives the same copies. Randomise picks a new one.</span>
+  </div>
+
+  <h3 class="curious">
+    For the curious: deletion, insertion and the noise pattern
+    <button type="button" class="toggle" data-toggle="curious-channel" aria-expanded="false">show</button>
+  </h3>
+  <div id="curious-channel" hidden>
+    <p class="hint">
+      Substitution keeps every copy the same length, so the columns line up by
+      counting. Deletion and insertion move characters along, so the copies
+      have to be aligned before they can be compared. The noise pattern
+      number, sometimes called a seed, picks which characters get damaged. The
+      same number with the same settings always gives the same copies.
+    </p>
   </div>
 </section>
 
@@ -80,7 +85,7 @@
   </h2>
   <p class="hint">
     The message as sent, then the copies as received. Characters that differ
-    from the message as sent are marked. With twenty copies this gets tall.
+    from the message as sent are marked.
   </p>
   <div class="figure-scroll"><div id="copies-figure"></div></div>
 </section>
@@ -105,7 +110,7 @@
   <div class="control-row">
     <label class="radio">
       <input type="checkbox" id="residual-letters">
-      draw every candidate letter at the foot of a column, however small
+      show the grey band at the foot of each column as the letters it stands for
     </label>
   </div>
 
@@ -120,17 +125,20 @@
   </h3>
   <div id="curious-metric" hidden>
     <p class="hint" id="metric-detail"></p>
+    <p class="hint">
+      The chart is a sequence logo, borrowed from molecular biology, where it
+      shows how strongly each position of a DNA or protein motif is conserved.
+    </p>
   </div>
 </section>
 
 <section class="panel" id="panel-consensus">
   <h2>4. The reconstruction</h2>
   <p class="hint">
-    Each character is the one most copies agree on, drawn paler where the
-    receiver is less sure. Red marks a character that differs from what was
-    sent. A <strong>?</strong> means the copies disagree and there is no
-    majority, so the tool does not guess. A short dash, which appears only
-    with deletion or insertion, means most copies have nothing there.
+    Each character is the one most copies agree on, paler where the receiver
+    is less sure and red where it differs from what was sent.
+    A <strong>?</strong> means the copies disagree and there is no majority,
+    so the tool does not guess.
   </p>
   <div class="figure-scroll"><div id="consensus-figure"></div></div>
   <p class="readout" id="score-readout"></p>
@@ -139,9 +147,8 @@
 <section class="panel" id="panel-export">
   <h2>5. Export</h2>
   <p class="hint">
-    The noise pattern and the settings are written into the filename. Type the
-    same message, set those again, and you get the same figure. PNG is rendered
-    at 2× for print.
+    The filename records the settings and the noise pattern, so the same
+    message with the same settings gives the same figure.
   </p>
   <div class="button-row">
     <button type="button" data-export="logo" data-fmt="svg">Logo, SVG</button>
@@ -154,11 +161,6 @@
 </main>
 
 <footer class="page-foot">
-  <p>
-    Sequence logos come from molecular biology, where they show how strongly
-    conserved each position of a DNA or protein motif is. The visual carries
-    over intact; what it measures here is described above.
-  </p>
   <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
 </footer>
 

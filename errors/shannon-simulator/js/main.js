@@ -54,15 +54,10 @@
     /* Only an even chance is the maximum. Between about 0.44 and 0.56 the
      * entropy is above 0.99 bits and still short of it. */
     $('entropy-readout').innerHTML =
-      '<strong>' + h.toFixed(3) + ' bits per toss.</strong> <span>The chance of heads is ' +
-      p.toFixed(3) + '. ' +
-      (p === 0.5 ? 'This is the most possible. Nothing about the next toss can be guessed.'
-        : h > 0.99 ? 'This is very nearly the most possible. The best guess about the next toss ' +
-            'is right ' + right + '% of the time, hardly better than an even chance.'
-        : h < 0.05 ? 'Almost nothing is being said. You could have guessed each toss and been right ' +
-            right + '% of the time.'
-        : 'You could guess correctly ' + right +
-          '% of the time, so only ' + h.toFixed(2) + ' bits are genuinely new.') +
+      '<strong>' + h.toFixed(3) + ' bits per toss.</strong> <span>' +
+      (p === 0.5 ? 'This is the most possible.'
+        : h > 0.99 ? 'This is very nearly the most possible.'
+        : 'A guess is right ' + right + '% of the time.') +
       '</span>';
   }
 
@@ -88,14 +83,12 @@
     }));
 
     $('bsc-readout').innerHTML =
-      '<strong>' + cap.toFixed(3) + ' bits of message for each bit sent.</strong> <span>Each bit ' +
-      'is flipped with a chance of ' + p.toFixed(3) + '. ' +
+      '<strong>' + cap.toFixed(3) + ' bits of message for each bit sent.</strong> <span>' +
       (Math.abs(p - 0.5) < 0.02
-        ? 'At a coin-flip the channel carries nothing at all, because what comes out has nothing to do with what went in.'
+        ? 'What comes out has nothing to do with what went in.'
         : p > 0.5
-          ? 'The channel lies more often than not, so invert everything it says and it is as good as one with p = ' +
-            (1 - p).toFixed(3) + '.'
-          : 'To send reliably you must slow down to at most this rate. Shannon says a code exists that gets there; he does not say which.') +
+          ? 'Turn over everything it says and it is as good as p = ' + (1 - p).toFixed(3) + '.'
+          : 'No code can send reliably any faster.') +
       '</span>';
   }
 
@@ -118,10 +111,7 @@
     }));
 
     $('awgn-readout').innerHTML =
-      '<strong>' + cap.toFixed(2) + ' bits for each value sent.</strong> <span>The signal-to-noise ' +
-      'ratio is ' + Plot.minus(db) + ' dB. Every extra 3 dB, a doubling of power, buys roughly one more ' +
-      'bit once you are well above the noise. Below the noise each 3 dB still ' +
-      'doubles what the channel can carry, but from a very small start.</span>';
+      '<strong>' + cap.toFixed(2) + ' bits for each value sent.</strong>';
   }
 
   /* The limit for codes that send binary symbols. It rises without limit
@@ -184,21 +174,17 @@
       xLabel: ENERGY_AXIS,
       yLabel: 'share of the bits sent that are message',
       legend: false,
-      series: [{ name: 'Shannon limit, binary symbols', points: binaryBound(),
+      series: [{ name: 'Shannon limit, plain 1s and 0s', points: binaryBound(),
                  colour: C.error, width: 3.4 }],
       rules: [{ x: floor, label: num(floor, 2) + ' dB, the floor', colour: C.error, dash: '2 3' }],
       notes: [BOUND_NOTE]
     }));
 
     $('floor-readout').innerHTML =
-      '<strong>' + num(floor, 2) + ' dB, and no lower.</strong> <span>When half ' +
-      'the bits sent are message, the least energy per message bit that can work ' +
-      'is ' + num(Ch.binaryRateLimitDb(1 / 2), 2) + ' dB. With a third it is ' +
-      num(Ch.binaryRateLimitDb(1 / 3), 2) + ' dB, with a tenth ' +
-      num(Ch.binaryRateLimitDb(1 / 10), 2) + ' dB. The line keeps moving left ' +
-      'as the share falls and never crosses the dotted one. Towards the top it ' +
-      'bends away to the right, because sending bits with no code at all and no ' +
-      'errors would take unlimited energy.</span>';
+      '<strong>' + num(floor, 2) + ' dB, and no lower.</strong> <span>With half the bits ' +
+      'sent as message the limit is ' + num(Ch.binaryRateLimitDb(1 / 2), 2) + ' dB, with a third ' +
+      num(Ch.binaryRateLimitDb(1 / 3), 2) + ' dB and with a tenth ' +
+      num(Ch.binaryRateLimitDb(1 / 10), 2) + ' dB.</span>';
   }
 
   /* =================================================================== */
@@ -245,24 +231,16 @@
     $('coded-readout').innerHTML = crossover === null
       ? '<strong>No crossover in range.</strong>'
       : '<strong>Below ' + num(crossover, 2) + ' dB, Hamming(7,4) is worse than ' +
-        'no code at all.</strong> <span>Check bits carry energy that could have ' +
-        'gone into the message. Below this point the energy spent on the check bits ' +
-        'costs more than the corrections win back. Coding has a price, and on a ' +
-        'weak enough signal it is not worth paying.</span>';
+        'no code at all.</strong> <span>There its check bits cost more energy than ' +
+        'their corrections win back.</span>';
 
     var gain = Co.requiredEbN0(function (x) { return Ch.uncodedBer(x); }, 1e-5) -
                Co.requiredEbN0(Co.hammingBer, 1e-5);
     $('coded-catches').innerHTML =
-      'At one error in a hundred thousand, Hamming(7,4) saves <strong>' +
-      gain.toFixed(2) + ' dB</strong> over sending with no code. That is decoding from hard ' +
-      'decisions, where the receiver rounds each sample to a 0 or a 1 before the decoder ' +
-      'sees it. Hamming(7,4) is ' +
-      'one of the first error-correcting codes, and it buys less than half a ' +
-      'decibel. ' +
-      '<em>One caveat on the extended (8,4) curve.</em> It counts only errors that ' +
-      'get <em>through</em>. Frames it declares uncorrectable are dropped and never ' +
-      'delivered, so part of its apparent advantage comes from declining to answer, ' +
-      'which is a different virtue from correcting better.';
+      'At one error in 100,000, Hamming(7,4) saves ' + gain.toFixed(2) + ' dB over ' +
+      'sending with no code, decoding from bits already rounded to 0 or 1. The ' +
+      'extended (8,4) curve counts only errors that get through. Frames it declares ' +
+      'uncorrectable are dropped, so part of its advantage comes from declining to answer.';
   }
 
   /* =================================================================== */
@@ -339,13 +317,13 @@
       yTicks: [0, 0.25, 0.5, 0.75, 1],
       xLabel: ENERGY_AXIS,
       yLabel: 'share of the bits sent that are message',
-      series: [{ name: 'Shannon limit, binary symbols', points: bound, colour: C.error, width: 3.4 }],
+      series: [{ name: 'Shannon limit, plain 1s and 0s', points: bound, colour: C.error, width: 3.4 }],
       markers: markers,
       rules: [{ x: floor, label: num(floor, 2) + ' dB, the floor', colour: C.error, dash: '2 3' }],
       notes: [BOUND_NOTE],
       legend: true, legendAt: 'bottom-right', legendWidth: 240,
       legendMarkers: [
-        { colour: C.good, fill: C.goodWash, r: 7.5, label: 'simulated with the real decoder' },
+        { colour: C.good, fill: C.goodWash, r: 7.5, label: 'simulated' },
         { colour: C.accent, fill: C.paper, r: 5.5, label: 'calculated' },
         { colour: C.inkSoft, fill: C.paper, r: 5.5, label: 'no code' },
         { colour: PUBLISHED_COLOUR, fill: PUBLISHED_WASH, r: 6, shape: 'square',
@@ -360,64 +338,6 @@
     var turbo = pts.filter(function (p) { return p.name.indexOf('Turbo') === 0; })[0];
     var ft8 = pts.filter(function (p) { return p.name.indexOf('FT8') === 0; })[0];
 
-    $('chase-readout').innerHTML =
-      '<strong>At a target of one error in ' + Math.pow(10, state.targetExp).toLocaleString('en-GB') +
-      '.</strong> <span>' +
-      (best ? 'Of the codes calculated or simulated for this page, <strong>' +
-        (best.label || best.name) + ' (' + best.year + ')</strong> gets closest. ' +
-        'It needs ' + num(best.ebn0, 2) + ' dB and is still ' +
-        num(best.ebn0 - Ch.binaryRateLimitDb(best.rate), 2) +
-        ' dB short of the limit for a binary code of its rate.' : '') +
-      (published.length
-        ? ' Berrou’s published turbo code, the amber square, is nearer the line, ' +
-          num(published[0].ebn0 - Ch.binaryRateLimitDb(published[0].rate), 2) + ' dB short.'
-        : '') +
-      (stacked && ft8 && stacked.ebn0 < ft8.ebn0
-        ? ' <strong>Note what that means.</strong> A code from ' + stacked.year +
-          ' beats one from ' + ft8.year + ', so the chase did not run in a straight line.'
-        : '') +
-      '</span>';
-
-    /* Where a published figure exists, show it beside the computed one. A
-     * computed value that agrees validates the computation; one that disagrees
-     * is a finding, not something to quietly adjust. */
-    var compared = all.filter(function (p) { return p.published !== undefined; });
-    var berrou = Co.PUBLISHED_POINTS[0];
-    if (compared.length) {
-      $('chase-compare').innerHTML =
-        '<strong>Against the literature.</strong> ' +
-        compared.map(function (p) {
-          return (p.label || p.name) + ', worked out for this page <strong>' + num(p.ebn0, 2) +
-            ' dB</strong>, published ' + p.published + ' dB, ' +
-            (Math.abs(p.agreement) < 0.3 ? 'agreeing to ' : 'differing by ') +
-            Math.abs(p.agreement).toFixed(2) + ' dB';
-        }).join('. ') + '. ' +
-        'These published figures are a check on the calculations and none of them ' +
-        'is plotted. They are read from CCSDS 130.1-G-3 and from Costello and ' +
-        'Forney (2007). The stacked-code and turbo points are simulated, so treat ' +
-        'them as about ' + (stacked ? stacked.ebn0.toFixed(1) : '2.3') + ' and about ' +
-        (turbo ? turbo.ebn0.toFixed(1) : '1.2') + ' dB. The turbo point has no ' +
-        'published twin. The nearest, the UMTS turbo code at a block of 640 bits, ' +
-        'needs 1.24 dB (Valenti and Sun, 2001). ' +
-        'The amber square is the one published point on the chart, Berrou, Glavieux ' +
-        'and Thitimajshima’s own turbo code of 1993, rate 1/2 with a 65,536-bit ' +
-        'interleaver, at ' + berrou.ebn0 + ' dB (ICC ’93), ' +
-        num(berrou.ebn0 - Ch.binaryRateLimitDb(berrou.rate), 2) + ' dB short of the ' +
-        'limit for binary symbols at its rate. Much of the gap between it and the ' +
-        'turbo point simulated here is block length, 65,536 bits against ' +
-        EC.TurboMeasured.blockLength + '. ' +
-        'FT8 has no published figure for its code alone. Its published ' +
-        'sensitivity is for the whole mode, as a signal-to-noise ratio in ' +
-        '2500 Hz, −19.6 dB with this kind of decoder and −20.8 dB with the ' +
-        'two refinements WSJT-X adds. The FT8 Explorer in this series decodes ' +
-        'half its transmissions at about −19.6 dB.';
-    } else {
-      $('chase-compare').innerHTML =
-        '<strong>Against the literature.</strong> The published figures available ' +
-        'here are quoted at one error in 100,000. At other targets there is ' +
-        'nothing to compare against, so nothing is claimed.';
-    }
-
     /* The measured codes this target leaves out, and how deep each
      * simulation actually resolves. */
     var MEASURED = [
@@ -429,49 +349,77 @@
       return !pts.some(function (p) { return p.name.indexOf(m.key) === 0; });
     });
 
-    $('chase-gaps').innerHTML =
-      '<strong>Every point but one was calculated or simulated for this page.</strong> ' +
-      'The amber square is Berrou’s published result, shown only at one error in ' +
-      '100,000, the rate it was published for. The Hamming figures come from ' +
-      'working through all 128 ways the noise can flip its seven bits, with the ' +
-      'same decoder as the Hamming Playground. The Reed–Solomon figures come from ' +
-      'the standard sum for a block code. The green points come from running ' +
-      'each real decoder over a simulated noisy channel. ' +
+    $('chase-readout').innerHTML =
+      (best
+        ? '<strong>' + (best.label || best.name) + ' (' + best.year + ') gets closest.</strong> <span>' +
+          'Of the codes calculated or simulated for this page it is nearest the line, ' +
+          num(best.ebn0 - Ch.binaryRateLimitDb(best.rate), 2) + ' dB short at ' +
+          num(best.ebn0, 2) + ' dB.'
+        : '<strong>At one error in ' + Math.pow(10, state.targetExp).toLocaleString('en-GB') +
+          '.</strong> <span>') +
+      (published.length
+        ? ' Berrou’s published turbo code, the amber square, is nearer the line, ' +
+          num(published[0].ebn0 - Ch.binaryRateLimitDb(published[0].rate), 2) + ' dB short.'
+        : '') +
       (withheld.length
-        ? '<strong>' + (withheld.length === 1 ? 'One simulated point is' : 'Some simulated points are') +
-          ' left off at this target.</strong> The simulations resolve error rates ' +
-          'down to about ' + andList(MEASURED.map(function (m) {
+        ? ' The simulations cannot reach this target for ' + listNames(withheld) +
+          ', so ' + (withheld.length === 1 ? 'it is' : 'they are') + ' left off.'
+        : '') +
+      '</span>';
+
+    /* Where a published figure exists, show it beside the computed one. A
+     * computed value that agrees validates the computation; one that disagrees
+     * is a finding, not something to quietly adjust. */
+    var compared = all.filter(function (p) { return p.published !== undefined; });
+    var berrou = Co.PUBLISHED_POINTS[0];
+    $('chase-gaps').innerHTML =
+      'The green points are simulated by running each real decoder over a noisy ' +
+      'channel, and the others are calculated. The amber square is Berrou’s ' +
+      'published result, shown only at one error in 100,000, the rate it was ' +
+      'published for. ' +
+      (withheld.length
+        ? 'The simulations resolve error rates down to about ' + andList(MEASURED.map(function (m) {
             return inWords(m.floor) + ' for ' + m.name;
-          })) +
-          ', so ' + listNames(withheld) + ' cannot be placed at one error in ' +
-          Math.pow(10, state.targetExp).toLocaleString('en-GB') + '. Below what a ' +
-          'simulation resolves only a handful of errors remain, and a curve drawn ' +
-          'there would describe the random numbers more than the code. Guessing ' +
-          'beyond it would put an invented point on the chart. '
+          })) + '. Below that only a handful of errors remain, so ' + listNames(withheld) +
+          ' cannot be placed at one error in ' +
+          Math.pow(10, state.targetExp).toLocaleString('en-GB') + '. '
         : '') +
       (stacked && ft8
-        ? '<strong>The surprise is the shape.</strong> The gap to the limit ' +
-          'shrinks steadily from 1950 to 1993, through Hamming, Reed–Solomon, ' +
-          'two codes stacked and turbo. Then <strong>FT8 (' + ft8.year +
-          ') sits well back from the wall</strong>, needing ' + num(ft8.ebn0, 2) +
-          ' dB where the stacked pair needs ' + num(stacked.ebn0, 2) + '. ' +
-          'FT8’s handicap is length. The stacked pair works on an interleaved ' +
-          'frame of <strong>10,200 bits</strong>, and a space probe can wait as ' +
-          'long as it likes. FT8’s code is <strong>174 bits</strong> and the whole ' +
-          'transmission must fit inside 12.64 seconds. Short codes pay a heavy and ' +
-          'unavoidable penalty, so FT8 is solving a harder problem with far less ' +
-          'to work with. <em>The FT8 point is also cautious.</em> When its first ' +
-          'decoder gives up, WSJT-X tries a second, slower one, and the decoder ' +
-          'simulated here has no second try. '
+        ? 'FT8 (' + ft8.year + ') needs ' + num(ft8.ebn0, 2) + ' dB where two codes stacked (' +
+          stacked.year + ') need ' + num(stacked.ebn0, 2) + ', because its code is ' +
+          '174 bits long against the stacked pair’s 10,200, and short codes pay an ' +
+          'unavoidable penalty. The decoder simulated here also has no second, slower ' +
+          'try, which WSJT-X has. '
         : '') +
       (turbo
-        ? '<strong>Block length is the hidden axis.</strong> The turbo point is for ' +
-          'a block of ' + EC.TurboMeasured.blockLength + ' bits with ' +
-          EC.TurboMeasured.iterations + ' decoding passes. Quote a turbo figure ' +
-          'without saying which and it means very little. Longer blocks do better, ' +
-          'and that is the constraint FT8 cannot buy its way out of. ' +
+        ? 'The turbo point is for a block of ' + EC.TurboMeasured.blockLength + ' bits with ' +
+          EC.TurboMeasured.iterations + ' decoding passes, and longer blocks do better. ' +
           turboCaution(state.targetExp)
         : '');
+
+    if (compared.length) {
+      $('chase-compare').innerHTML =
+        'Published figures check the calculations and are not plotted. ' +
+        compared.map(function (p) {
+          return (p.label || p.name) + ' needs ' + num(p.ebn0, 2) + ' dB here and ' +
+            p.published + ' dB as published, ' +
+            (Math.abs(p.agreement) < 0.3 ? 'agreeing to ' : 'differing by ') +
+            Math.abs(p.agreement).toFixed(2) + ' dB.';
+        }).join(' ') + ' ' +
+        'These are read from CCSDS 130.1-G-3 and Costello and Forney (2007). The ' +
+        'turbo point has no published twin, and the nearest, the UMTS turbo code at ' +
+        '640 bits, needs 1.24 dB (Valenti and Sun, 2001). Berrou, Glavieux and ' +
+        'Thitimajshima’s turbo code of 1993, the amber square, is rate 1/2 with a ' +
+        '65,536-bit interleaver, at ' + berrou.ebn0 + ' dB (ICC ’93), ' +
+        num(berrou.ebn0 - Ch.binaryRateLimitDb(berrou.rate), 2) + ' dB short of the ' +
+        'line. FT8 has no published figure for its code alone. Its published ' +
+        'sensitivity is for the whole mode, −19.6 dB in 2500 Hz with this kind of ' +
+        'decoder and −20.8 dB with the two refinements WSJT-X adds.';
+    } else {
+      $('chase-compare').innerHTML =
+        'The published figures these points are checked against are quoted at one ' +
+        'error in 100,000, so at this target there is nothing to compare.';
+    }
   }
 
   /* An error rate in words, "one in 700,000", to two significant figures. */
@@ -495,11 +443,9 @@
    * 1.1 dB held 283 bit errors where the others held 21 to 182). */
   function turboCaution(targetExp) {
     if (targetExp !== 5) return '';
-    return 'Near one error in 100,000 the turbo curve is simulated over ' +
-      EC.TurboMeasured.frames.toLocaleString('en-GB') + ' blocks a point, and its ' +
-      'point is good to about a twentieth of a decibel either way. It sits close to ' +
-      'the code’s error floor, where about one block in a thousand fails however ' +
-      'strong the signal, so a few badly damaged blocks can move it.';
+    return 'Here it is simulated over ' +
+      EC.TurboMeasured.frames.toLocaleString('en-GB') + ' blocks a point and is good ' +
+      'to about a twentieth of a decibel either way.';
   }
 
   /* =================================================================== */
@@ -589,15 +535,10 @@
       : 'the signal and the noise are about equal';
 
     $('why-readout').innerHTML =
-      '<strong>With a band ' + hz(B) + ' wide the signal can carry at most ' +
-      Math.round(bits) + ' bits a second, and each bit gets ' + num(Edb, dp) +
-      ' dB of energy compared with the noise in one hertz, ' +
-      num(Edb - floor, dp) + ' dB above the floor.</strong> <span>Across the whole band ' +
-      'the signal-to-noise ratio is <strong>' + num(snrDb, 1) + ' dB</strong>, so ' +
-      versus + '. Widen the band and the noise wins by more. The extra room still ' +
-      'adds bits a second, but each extra hertz adds fewer than the one before, ' +
-      'and the energy per bit falls towards the floor, ' + num(floor, 2) +
-      ' dB, without ever reaching it.</span>';
+      '<strong>A band ' + hz(B) + ' wide carries at most ' + Math.round(bits) +
+      ' bits a second, at ' + num(Edb, dp) + ' dB of energy per bit.</strong> <span>That is ' +
+      num(Edb - floor, dp) + ' dB above the floor of ' + num(floor, 2) + ' dB. Across the ' +
+      'band the signal-to-noise ratio is ' + num(snrDb, 1) + ' dB, so ' + versus + '.</span>';
   }
 
   function renderAll() {

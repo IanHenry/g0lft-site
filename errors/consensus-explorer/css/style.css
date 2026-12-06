@@ -267,3 +267,6 @@ h3.curious {
   align-items: baseline;
   gap: 0.6rem;
 }
+
+/* The one plain line under a panel heading, clear of the controls below it. */
+#panel-input > h2 + .hint { margin: 0 0 0.9rem; }

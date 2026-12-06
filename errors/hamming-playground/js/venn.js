@@ -46,14 +46,16 @@
 
     /* Singletons sit outward along their own axis; pairs sit opposite the
      * circle they exclude; the triple sits at the centre. With discs of radius
-     * DISC, factors 1.55 and 1.12 keep each WHOLE disc inside exactly the
-     * right circles: a pair disc clears the excluded rim by about 2.5 units
-     * and sits 12 units inside the other two. At 0.9 they straddled a rim. */
+     * DISC, factors 1.55 and 1.4 keep each WHOLE disc inside exactly the
+     * right circles: a pair disc sits about 4 units inside the other two, and
+     * the decoder's square frame around it (32 units with its stroke, towards the excluded
+     * circle) clears that circle's rim. At 1.12 the square crossed the rim, so
+     * d2 in Figure 1 looked as if it might be in circle 2. */
     return {
       centres: centres,
       regions: {
         A: out(0, 1.55), B: out(1, 1.55), C: out(2, 1.55),
-        BC: opposite(0, 1.12), AC: opposite(1, 1.12), AB: opposite(2, 1.12),
+        BC: opposite(0, 1.4), AC: opposite(1, 1.4), AB: opposite(2, 1.4),
         ABC: { x: cx, y: cy }
       }
     };

@@ -299,12 +299,11 @@
       use: 'Small enough to inspect. Corrects 2 symbol errors, ' +
            'or 4 erasures, per block.' },
     { id: 'rs15_9', name: 'RS(15,9)', m: 4, n: 15, k: 9,
-      use: 'More parity, more headroom: 3 errors or 6 erasures.' },
+      use: 'More spare symbols. Corrects 3 symbol errors, or 6 erasures, per block.' },
     { id: 'rs255_223', name: 'RS(255,223)', m: 8, n: 255, k: 223,
-      use: 'The NASA/Voyager standard. Corrects 16 symbol errors per block, ' +
-           'and a symbol is 8 bits, so a burst wrecking a whole byte costs one.' },
+      use: 'The NASA and Voyager standard. Corrects 16 symbol errors per block.' },
     { id: 'rs255_239', name: 'RS(255,239)', m: 8, n: 255, k: 239,
-      use: 'Common in telecoms. 8 symbol errors per block.' }
+      use: 'Common in telecoms. Corrects 8 symbol errors per block.' }
   ];
 
   EC.RS = {
