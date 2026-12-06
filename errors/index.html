@@ -12,11 +12,11 @@
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0 auto; max-width: 46rem; padding: 2.5rem 1.25rem 4rem;
+    margin: 0 auto; max-width: 46rem; padding: 0 1.25rem;
     font: 16px/1.6 "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
     color: var(--ink); background: var(--paper);
   }
-  h1 { font-size: 1.6rem; margin: 0 0 .4rem; }
+  h1 { font-size: 1.6rem; margin: 2.5rem 0 .4rem; }
   .standfirst { color: var(--ink-soft); margin: 0 0 2rem; }
   h2 {
     font-size: 1.05rem; margin: 2.4rem 0 .3rem;
@@ -49,8 +49,18 @@
   .path li { padding: .3rem 0; }
   .path a { color: var(--accent); font-weight: 600; }
 </style>
+<link rel="stylesheet" href="site/site.css">
 </head>
 <body>
+<!--G0BAR-->
+<div class="g0-bar" role="banner"><div class="in">
+  <a href="https://g0lft.org/" aria-label="G0LFT home"><img src="site/logo-g0lft.svg" alt="G0LFT" width="218" height="34"></a>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="g0nav" aria-label="Menu" onclick="var n=document.getElementById('g0nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 2h20M1 9h20M1 16h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <nav id="g0nav" aria-label="Site">
+    <a href="https://g0lft.org/writing.html">Writing</a><a class="on" aria-current="page" href="https://g0lft.org/apps.html">Tools</a><a href="https://g0lft.org/projects.html">Projects</a><a href="https://g0lft.org/talks.html">Talks</a><a href="https://g0lft.org/learn.html">Learn</a><a href="https://g0lft.org/about.html">About</a>
+  </nav>
+</div></div>
+<!--/G0BAR-->
 
 <h1>How Information Survives Noise</h1>
 <p class="standfirst">
@@ -218,10 +228,13 @@
   <a href="shannon-simulator/#panel-capacity">the least energy a bit can need</a>.
 </p>
 
-<footer>
-  <p><a href="https://g0lft.org/">&larr; g0lft.org</a> &middot; <a href="https://g0lft.org/apps.html">all the tools on the site</a></p>
-  <p>Ian Henry, G0LFT &middot; ian@g0lft.org</p>
+<!--G0FOOT-->
+<footer class="g0-foot">
+  <p>These tools go with the series <em>How Information Survives Noise</em>. They run in your browser, with nothing to install and nothing sent anywhere. Corrections and feedback: <a href="mailto:ian@g0lft.org">ian@g0lft.org</a>.</p>
+  <p>&copy; 2026 Dr Ian Henry, G0LFT. All rights reserved.</p>
+  <p><a href="https://g0lft.org/privacy.html">Privacy Policy</a> | <a href="https://g0lft.org/about.html">About</a> | <a href="https://g0lft.org/contact.html">Contact</a> | <a href="https://www.qrz.com/db/G0LFT">QRZ</a> | <a href="https://www.youtube.com/@G0LFT-AmateurRadio">YouTube</a></p>
 </footer>
+<!--/G0FOOT-->
 
 </body>
 </html>
