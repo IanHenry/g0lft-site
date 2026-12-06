@@ -115,25 +115,16 @@
     sSvg.querySelector('rect').setAttribute('height', sH);
     mount($('consensus-figure'), sSvg);
 
-    /* Readouts */
-    var band = state.residual === 'band'
-      ? ' The darker grey band at the foot of a column is all the other ' +
-        'characters together, sharing what doubt is left.'
-      : '';
-    /* Plain words first: what the height and the slices mean. The numbers
-     * behind them (bits, the estimated error rate, R_sequence) sit under
-     * "For the curious". */
+    /* Readouts. Plain words first: what the height and the slices mean. The
+     * numbers behind them (bits, the estimated error rate, R_sequence) sit
+     * under "For the curious". */
     $('metric-note').textContent = state.metric === 'posterior'
       ? 'Each column’s height is how sure the receiver can be of the character ' +
-        'sent there, from no idea at the bottom to certain at the top. Inside a ' +
-        'column each character takes a slice as tall as its share of the ' +
-        'evidence, so the more copies vote for a character, the bigger its ' +
-        'slice. More copies give more evidence and more certainty.' + band
-      : 'Each column’s height is how alike the copies are there. A column where ' +
-        'every copy agrees reaches the top. Inside a column each character takes ' +
-        'a slice in proportion to its votes, the number of copies showing it. ' +
-        'This height falls as copies accumulate, because more copies show the ' +
-        'true spread of the noise.' + band;
+        'sent there, and each character’s slice is its share of the evidence. ' +
+        'Add copies and watch the columns grow.'
+      : 'Each column’s height is how alike the copies are there, and each ' +
+        'character’s slice is in proportion to its votes. This height falls as ' +
+        'copies are added, because more copies show the true spread of the noise.';
 
     var share = model.maxBits > 0 ? 100 * model.meanBits / model.maxBits : 0;
     $('logo-readout').innerHTML =
@@ -158,13 +149,17 @@
         'characters seen in the column.';
 
     var ties = model.columns.filter(function (c) { return c.tied; }).length;
+    /* A column whose most common entry is a gap draws a short dash. It can
+     * only happen with deletion or insertion, so it is said only then. */
+    var gaps = model.columns.filter(function (c) { return c.consensus === null; }).length;
     $('score-readout').innerHTML = current.original
       ? 'Recovered <strong>' + current.score.matched + ' of ' + current.score.total +
         '</strong> characters (' + current.score.pct.toFixed(1) + '%) from ' +
         state.count + ' copies.' +
         (ties ? ' At ' + (ties === 1 ? 'one position' : ties + ' positions') +
-          ' the copies disagree with no majority, so the reconstruction shows ' +
-          'a ? there and does not guess.' : '')
+          ' the copies disagree with no majority.' : '') +
+        (gaps ? ' A short dash marks ' + (gaps === 1 ? 'a position' : gaps + ' positions') +
+          ' where most copies have nothing.' : '')
       : 'Enter a message above.';
   }
 

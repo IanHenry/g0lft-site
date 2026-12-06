@@ -347,3 +347,15 @@ button[disabled]:hover {
 }
 .on-air strong { font-weight: 650; }
 .on-air a { color: var(--accent); font-weight: 600; }
+
+/* "For the curious": the detail an experienced reader wants and a newcomer
+ * can skip, closed until asked for. */
+h3.curious {
+  margin: 1rem 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}

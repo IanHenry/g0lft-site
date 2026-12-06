@@ -93,22 +93,20 @@
   function updateSingleVerdict(res) {
     var n = single.flips.length;
     if (n === 0) {
-      verdict('single-verdict', 'ok', 'No error detected', 'There is no error.');
+      verdict('single-verdict', 'ok', 'No error, and none detected', '');
     } else if (res.detected) {
       verdict('single-verdict', 'caught', 'Error detected',
         (n === 1 ? 'One bit is flipped' : n + ' bits are flipped') +
-        ', and an odd number of flips breaks even parity.');
+        ', and an odd number of flips makes the count odd.');
     } else {
       verdict('single-verdict', 'missed', 'No error detected',
-        'But ' + n + ' bits are wrong. An even number of flips restores even ' +
-        'parity, and the check passes on corrupted data.');
+        'But ' + n + ' bits are wrong. An even number of flips leaves the count ' +
+        'even, so the check passes.');
     }
 
     $('single-catches').innerHTML =
       '<strong>Catches</strong> any <em>odd</em> number of errors. ' +
-      '<strong>Blind to</strong> every <em>even</em> number. ' +
-      'A parity bit is often said to detect single-bit errors. That undersells ' +
-      'it, and it hides the pattern of what gets through.';
+      '<strong>Blind to</strong> every <em>even</em> number.';
   }
 
   function toggleSingle(i) {
@@ -234,22 +232,20 @@
     $('grid-correct').disabled = res.verdict !== 'located';
 
     if (res.verdict === 'clean' && n === 0) {
-      verdict('grid-verdict', 'ok', 'No error detected', 'There is no error.');
+      verdict('grid-verdict', 'ok', 'No error, and none detected', '');
     } else if (res.verdict === 'clean') {
       verdict('grid-verdict', 'missed', 'Every check passes',
         n + ' bits are wrong. An even number of errors in every row and column ' +
-        'cancels in both directions at once, so no check fails. Four errors at ' +
-        'the corners of a rectangle are the smallest pattern that does this, ' +
-        'and it is the shape of the blind spot.');
+        'cancels in both directions, so no check fails.');
     } else if (res.verdict === 'located') {
       verdict('grid-verdict', 'caught', 'Error located at row ' +
         (res.located.r + 1) + ', column ' + (res.located.c + 1),
         (n === 1
-          ? 'One row fails and one column fails. They cross at the damaged bit, ' +
-            'and once it has been found it can be flipped back.'
-          : 'One row fails and one column fails, which is what one error looks like. ' +
-            'With ' + n + ' bits wrong it is not one error. The crossing may be a ' +
-            'bit that was never damaged, and correcting it would make things worse.'));
+          ? 'One row and one column fail, and they cross at the damaged bit. ' +
+            'Press Correct it to flip it back.'
+          : 'One row and one column fail, as they would for one error. With ' + n +
+            ' bits wrong the crossing may be a bit that was never damaged, and ' +
+            'correcting it would make things worse.'));
     } else if (res.verdict === 'ambiguous') {
       verdict('grid-verdict', 'partial', 'Error detected, but not located',
         P.describeAmbiguous(res.failRows.length, res.failCols.length, res.candidates.length));
@@ -261,13 +257,10 @@
     }
 
     $('grid-catches').innerHTML =
-      '<strong>Catches and locates</strong> any single error, at the cost of ' +
+      '<strong>Locates and repairs</strong> any single error, at the cost of ' +
       P.PARITY_BITS + ' parity bits for ' + (P.GRID * P.GRID) + ' data bits. ' +
       '<strong>Detects but cannot locate</strong> two scattered errors. ' +
-      '<strong>Blind to</strong> four errors at the corners of a rectangle. ' +
-      'So the grid can repair one error with nobody asked for a repeat. It ' +
-      'costs ' + P.PARITY_BITS + ' extra bits to do it, and it works only when ' +
-      'there is exactly one error.';
+      '<strong>Blind to</strong> four errors at the corners of a rectangle.';
   }
 
   function toggleGrid(r, c) {
@@ -376,13 +369,12 @@
     $('checksum-figure').style.setProperty('--fig-w', w);
 
     var dirty = changed.some(Boolean);
+    /* The 8-bit caveat for real checksums sits under "For the curious". */
     $('cs-catches').innerHTML = !dirty
-      ? '<strong>Try it.</strong> Swap two characters and watch which schemes notice.'
-      : cs.note + ' <strong>A sum sees <em>what</em> was sent, never <em>in what ' +
-        'order</em>.</strong> Weighting each character by its position fixes that. ' +
-        'In the whole sums shown here it catches every swap of two different ' +
-        'characters. A real checksum often keeps only the last 8 bits of the ' +
-        'total, and then a few rare swaps get through again.';
+      ? (cs.note ? cs.note : '')
+      : cs.note + ' <strong>A plain sum sees <em>what</em> was sent and never ' +
+        '<em>in what order</em>.</strong> Weighting by position catches every ' +
+        'swap of two different characters in these sums.';
   }
 
   /* =================================================================== */
@@ -588,18 +580,10 @@
 
     if (!touched) {
       verdict('digit-verdict', 'ok', 'Valid',
-        dg.same
-          ? 'Those two digits are the same, so the swap changes nothing and there ' +
-            'is nothing for the check to find. Try two different digits.'
-          : 'The check digit agrees. Click an arrow under the digits to swap the ' +
-            'two either side of it.');
+        dg.same ? 'Try two different digits.' : 'The check digit agrees.');
     } else if (!valid) {
       verdict('digit-verdict', 'caught', 'Invalid, caught',
-        'The swap changed the weighted total, so the check digit no longer ' +
-        'agrees. A plain sum would not have noticed.' +
-        (dg.scheme === 'isbn10'
-          ? ' With ISBN-10 this is no accident. Because its total is divided by ' +
-            '11, no swap of two different digits can get through.' : ''));
+        'The swap changed the weighted total, so the check digit no longer agrees.');
     } else if (dg.scheme === 'isbn10') {
       /* Unreachable: the mod-11 argument rules this out, and test/checks.js
        * confirms 0 misses in 729. Kept so a future change to the maths
@@ -609,54 +593,31 @@
         'that. Seeing this means the implementation has broken.');
     } else {
       verdict('digit-verdict', 'missed', 'Still valid, so the swap is missed.',
-        'This is a real blind spot in the check, and the tool is working ' +
-        'correctly. ' + (dg.scheme === 'isbn13'
-          ? 'The ISBN-13 weights alternate between 1 and 3, so swapping two ' +
-            'neighbours changes the total by twice the difference between them. ' +
-            'When they differ by five, that is ten. ' +
-            D.isbn13.explainSwap(dg.original, dg.swapped) +
-            ' Try the same kind of swap under ISBN-10.'
-          : 'Luhn doubles every second digit, and when the double is more than 9 ' +
-            'it takes 9 off. A doubled 9 is 18, and taking 9 off leaves 9, the ' +
-            'same as an undoubled 9. A doubled 0 is still 0. So swapping a 0 and ' +
-            'a 9 leaves the total as it was. They are the only pair Luhn misses.'));
+        dg.scheme === 'isbn13'
+          ? D.isbn13.explainSwap(dg.original, dg.swapped)
+          : 'Luhn doubles every second digit and takes 9 off any double over 9. ' +
+            'A doubled 9 comes back as 9 and a doubled 0 stays 0, so swapping a ' +
+            '0 and a 9 leaves the total as it was.');
     }
 
-    /* The point of offering all three: the blind spot is not a quirk of a
-     * particular scheme, it is arithmetic. Swapping two positions changes a
-     * weighted sum by (w₁−w₂)(d₁−d₂). Modulo a prime that can only vanish if a
-     * factor does, and neither can. Modulo a composite, two non-zero factors
-     * multiply to zero: 2×5 = 10 for ISBN-13, and 2×128 = 256 for the
-     * byte-weighted checksum in section 3, which has exactly the same disease. */
+    /* The point of offering all three: the blind spot is arithmetic. Swapping
+     * two positions changes a weighted sum by (w₁−w₂)(d₁−d₂). Modulo a prime
+     * that can only vanish if a factor does, and neither can. Modulo a
+     * composite, two non-zero factors multiply to zero: 2×5 = 10 for ISBN-13,
+     * and 2×128 = 256 for the byte-weighted checksum in section 3. The reason
+     * in words is under "For the curious" in index.html. */
     $('digit-catches').innerHTML = dg.scheme === 'isbn10'
-      ? '<strong>Catches every single mistyped digit, and every transposition, ' +
-        'with no exceptions.</strong> Here is the whole reason, and it is one ' +
-        'line of arithmetic you already know. Swap two digits and the total ' +
-        'shifts by the gap between their positions times the gap between the ' +
-        'digits. Counting to ten, that shift can land on a multiple of ten ' +
-        'without either gap being zero, because <strong>2 × 5 = 10</strong>. ' +
-        'ISBN-10 weights its digits 10 down to 1 and divides the total by 11. ' +
-        'Eleven is prime, so no two smaller numbers multiply to make it, and ' +
-        'the shift can never come out as a whole number of elevens. No swap can ' +
-        'hide. <strong>That is what the X is for.</strong> The check now has ' +
-        'eleven possible values and only ten digits to write them in, so an ' +
-        'eleventh symbol had to be invented. ISBN-13 became the book’s EAN-13 ' +
-        'barcode number, which uses a mod-10 check with no X, and bought a ' +
-        'blind spot with the change.'
+      ? '<strong>Catches</strong> every single mistyped digit and every swap of ' +
+        'two digits, with no exceptions, because it divides by 11, a prime.'
       : dg.scheme === 'isbn13'
-      ? '<strong>Catches</strong> every single mistyped digit, and every adjacent ' +
-        'transposition <em>except</em> the ten pairs whose digits differ by 5 ' +
-        '(<code>05 16 27 38 49</code> and their reverses). Those slip through ' +
-        'because the swap shifts the total by a multiple of ten, ' +
-        '<strong>2 × 5 = 10</strong>, and a total that has moved by ten looks ' +
-        'like a total that has not moved at all. Switch to ISBN-10 for the ' +
-        'version with no blind spot.'
-      : '<strong>Catches</strong> every single mistyped digit, and every adjacent ' +
-        'transposition <em>except</em> <code>09</code> and <code>90</code>, ' +
-        'which slip through for the same reason, counting to ten. The card ' +
-        'number here is made up, and its ninth and tenth digits are a 9 and a ' +
-        '0, so the arrow between them shows the miss. Switch to ISBN-10 for the ' +
-        'version with no exceptions.';
+      ? '<strong>Catches</strong> every single mistyped digit, and every swap of ' +
+        'neighbours <em>except</em> the ten pairs whose digits differ by 5 ' +
+        '(<code>05 16 27 38 49</code> and their reverses). Switch to ISBN-10 for ' +
+        'a check with no blind spot.'
+      : '<strong>Catches</strong> every single mistyped digit, and every swap of ' +
+        'neighbours <em>except</em> <code>09</code> and <code>90</code>. The ' +
+        'arrow between the ninth and tenth digits of this made-up card number ' +
+        'shows the miss.';
   }
 
   /* =================================================================== */
@@ -764,6 +725,17 @@
     );
     $('digit-reset').addEventListener('click', function () {
       dgReset(); renderDigit();
+    });
+
+    /* "For the curious" sections: closed on load. */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-toggle]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var body = $(this.getAttribute('data-toggle'));
+        var open = body.hasAttribute('hidden');
+        if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', '');
+        this.textContent = open ? 'hide' : 'show';
+        this.setAttribute('aria-expanded', String(open));
+      });
     });
 
     Array.prototype.forEach.call(

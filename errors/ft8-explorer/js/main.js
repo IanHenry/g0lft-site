@@ -247,9 +247,8 @@
         (state.offset === 0 ? '' : ' The signal was shifted by ' +
           plural(state.offset, 'symbol', 'symbols') + ' and the receiver was not told.') + '</span>'
       : '<strong>Sync landed on ' + signed(m.sync.offset) + ', not ' + signed(state.offset) + '.</strong> ' +
-        '<span>Only ' + m.sync.score + ' of 21 matched. With the noise this deep the ' +
-        'tallest bar is no longer a reliable guide, and everything downstream is ' +
-        'working on the wrong samples.</span>';
+        '<span>Only ' + m.sync.score + ' of 21 matched, so everything downstream works ' +
+        'on the wrong samples.</span>';
   }
 
   /* ---- 4. soft bits ------------------------------------------------------ */
@@ -354,37 +353,29 @@
       box.className = 'verdict caught';
       box.innerHTML = '<strong>“' + m.payload.text + '”, decoded and verified.</strong> ' +
         '<span>' + (res.iterations === 0
-          ? 'Every one of the 83 checks was satisfied before the first pass, so the ' +
-            'decoder had nothing to do. Turn the signal down to watch it work. '
-          : 'The decoder settled after ' + res.iterations + ' pass' +
-            (res.iterations === 1 ? '' : 'es') + ' with all 83 checks satisfied. ') +
-        'The CRC agrees, so this is what appears on the screen.</span>';
+          ? 'All 83 checks were satisfied before the first pass, '
+          : 'All 83 checks were satisfied after ' + plural(res.iterations, 'pass', 'passes') + ', ') +
+        'and the CRC agrees.</span>';
     } else if (res.converged && !m.crc.ok) {
       box.className = 'verdict missed';
       box.innerHTML = '<strong>Settled on the wrong message, and the CRC caught it.</strong> ' +
-        '<span>The decoder found a message the code considers perfectly legal. ' +
-        'Every one of the ' +
-        '83 parity checks is satisfied. It is simply not the one that was sent, and ' +
-        'nothing inside the code could tell. The CRC fails, the frame is discarded, ' +
-        'and nothing is reported. <strong>This is why your waterfall does not fill ' +
-        'with invented callsigns.</strong></span>';
+        '<span>All 83 parity checks are satisfied by a message that was not sent. ' +
+        'The CRC fails and nothing is reported.</span>';
     } else {
       box.className = 'verdict partial';
       box.innerHTML = '<strong>Decoding failure, nothing reported.</strong> ' +
         '<span>After ' + plural(res.iterations, 'pass', 'passes') + ', ' +
         (res.history[res.history.length - 1].failing) + ' of the 83 parity checks ' +
-        'still fail. The decoder cannot help and says so. Silence is the correct ' +
-        'output.</span>';
+        'still fail, so the decoder stays silent.</span>';
     }
 
     $('decode-catches').innerHTML =
-      'Two things stop a wrong message reaching the screen. The first is the ' +
-      'code. When the decoder cannot satisfy all 83 checks it knows it has ' +
-      'failed, and nearly every failure ends that way. The second is the CRC. ' +
-      'Near the threshold this decoder satisfies every check with the wrong ' +
-      'message a few times in every ten thousand transmissions, and in ' +
-      'simulation the CRC has rejected every one. In part one a CRC detected damage so that a message ' +
-      'could be sent again. Here it checks a correction.';
+      'Two things stop a wrong message reaching the screen. When the decoder ' +
+      'cannot satisfy all 83 checks it knows it has failed, and nearly every ' +
+      'failure ends that way. Near the threshold it satisfies every check with ' +
+      'the wrong message a few times in every ten thousand transmissions, and in ' +
+      'simulation the CRC has rejected every one. In part one a CRC detected ' +
+      'damage so a message could be sent again. Here it checks a correction.';
   }
 
   /* ---- shared ------------------------------------------------------------ */

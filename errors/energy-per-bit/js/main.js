@@ -180,24 +180,27 @@
       ' times the ' + hz + ' Hz the signal occupies, which accounts for ' + plain(bw) +
       ' dB. Each bit has ' + secs + ' ÷ ' + num(state.bits) + ' = ' + num(perBitShown, 4) +
       ' seconds of the signal to itself, and ' + hz + ' × ' + num(perBitShown, 4) + ' = ' +
-      num(state.bandwidth * perBitShown) + ', which accounts for the other ' + plain(tm) + ' dB. ';
+      num(state.bandwidth * perBitShown) + ', which accounts for the other ' + plain(tm) + ' dB.';
+    /* The two steps, which the chart already draws, and how decibels work,
+     * folded away under the result. */
+    var curious = '<details class="sum"><summary>for the curious</summary><p>' + steps +
+      ' The signal’s own bandwidth divides out, so the answer is the same whatever ' +
+      'you enter for it. Turning a ratio into decibels means ten times its logarithm, ' +
+      'so a ratio of 10 is 10 dB, 100 is 20 dB and 1000 is 30 dB.</p></details>';
     if (eb > floor) {
       box.className = 'verdict caught';
       box.innerHTML = '<strong>' + (mode ? mode.name + '’s ' : 'Your ') + dB(thr) +
-        ' on the WSJT-X scale is ' + dB(eb) + ' of energy per bit.</strong> <span>' + steps + sum +
+        ' on the WSJT-X scale is ' + dB(eb) + ' of energy per bit.</strong> <span>' + sum +
         ' That is ' + plain(eb - floor) + ' dB above Shannon’s floor.' +
         (mode && mode.guideThreshold !== undefined
-          ? ' ' + dB(thr) + ' is the figure in the paper that describes the protocol. ' +
-            'The WSJT-X User Guide gives it as ' + dB(mode.guideThreshold, 0) + ', which would make it ' +
+          ? ' The WSJT-X User Guide gives it as ' + dB(mode.guideThreshold, 0) + ', which makes it ' +
             dB(M.ebn0(mode.guideThreshold, state.seconds, state.bits)) + ' per bit.'
-          : '') + '</span>';
+          : '') + '</span>' + curious;
     } else {
       box.className = 'verdict missed';
       box.innerHTML = '<strong>' + dB(eb) + ' of energy per bit is below the floor.</strong> ' +
-        '<span>' + steps + sum + ' For decoding nearly every time, no code can work below ' +
-        dB(floor, 2) + '. A threshold where half the transmissions decode is an easier test, so a ' +
-        'figure a little below the floor is not impossible. Every real mode in ' +
-        'the table is at least 5 dB above it.</span>';
+        '<span>' + sum + ' No code can work below ' + dB(floor, 2) + ' every time, though ' +
+        'a threshold where half the transmissions decode is an easier test.</span>' + curious;
     }
   }
 
@@ -292,11 +295,8 @@
     var thr = M.MODES.map(function (m) { return m.threshold; });
     var tSpread = Math.max.apply(null, thr) - Math.min.apply(null, thr);
     $('slope-verdict').innerHTML = '<strong>' + tSpread.toFixed(1) + ' dB apart as published, ' +
-      (eHi - eLo).toFixed(1) + ' dB apart as energy per bit.</strong> <span>Every one of these ' +
-      'modes needs between ' + plain(eLo) + ' and ' + plain(eHi) + ' dB for each bit of ' +
-      'message, which puts them all between ' + plain(eLo - floor) + ' and ' +
-      plain(eHi - floor) + ' dB above the floor. Most of what separates their published ' +
-      'figures is how long each spends on a bit.</span>';
+      (eHi - eLo).toFixed(1) + ' dB apart as energy per bit.</strong> <span>All eight are between ' +
+      plain(eLo - floor) + ' and ' + plain(eHi - floor) + ' dB above the floor.</span>';
 
     renderTable();
   }
@@ -375,9 +375,7 @@
     $('time-verdict').innerHTML = '<strong>WSPR spends ' + ratio.toFixed(1) +
       ' times as long on each bit as FT8.</strong> <span>That alone is worth ' +
       (10 * Math.log10(ratio)).toFixed(1) + ' dB, and WSPR’s published threshold is ' +
-      (ft8.threshold - wspr.threshold).toFixed(0) + ' dB lower. FT8 gives a bit ' +
-      s8.toFixed(2) + ' seconds and WSPR gives it ' + M.secondsPerBit(wspr).toFixed(2) +
-      ' seconds.</span>';
+      (ft8.threshold - wspr.threshold).toFixed(0) + ' dB lower.</span>';
   }
 
   /* =================================================================== */

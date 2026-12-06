@@ -106,20 +106,19 @@
      * hex leaves out in front. */
     var gbits = Steps.generatorBits(p.poly, p.width).join('');
     $('poly-explain').innerHTML =
-      'Hex, short for hexadecimal, is a compact way to write bits. Each group ' +
-      'of four bits becomes one symbol, 0 to 9 and then A to F, and the 0x in ' +
-      'front only marks the number as hex. ' +
-      'The generator ' + CRC.hex(p.poly, p.width) + ' in binary is <code>' +
-      CRC.bin(p.poly, p.width) + '</code>. Every generator starts with a 1 ' +
-      'one place further left, so the hex leaves it out. Put it back and you ' +
-      'get <code>' + gbits + '</code>, the ' + gbits.length + ' bits in the ' +
-      'red rows of panel 2.';
+      'Hex, short for hexadecimal, writes each group of four bits as one ' +
+      'symbol, 0 to 9 then A to F. The generator ' + CRC.hex(p.poly, p.width) +
+      ' is <code>' + CRC.bin(p.poly, p.width) + '</code>, and the hex leaves ' +
+      'out the 1 that every generator has one place further left. With it, ' +
+      'the generator is <code>' + gbits + '</code>, the ' + gbits.length +
+      ' bits in the red rows of panel 2.';
 
-    $('raw-note').textContent = Steps.isRaw(p)
-      ? 'With these settings the remainder is the check value itself.'
+    /* Said only when it matters: with the other settings in play, the check
+     * value in panel 1 is not this remainder. */
+    $('raw-note').textContent = Steps.isRaw(p) ? ''
       : 'With this preset the check value in panel 1 differs from this ' +
-        'remainder, because of the extra settings listed under “For the ' +
-        'curious” in panel 1. The division itself is the same.';
+        'remainder, because of the other settings under “For the curious” in ' +
+        'panel 1. The division itself is the same.';
 
     var q = matchingPreset();
     if (q) {
@@ -132,11 +131,8 @@
         (vector === q.check ? '. They agree.' : '. <strong>They do not agree.</strong>');
     } else {
       $('vector-note').innerHTML =
-        'These parameters do not match any catalogue entry, so there is no ' +
-        'published vector to check against. CRC-12, CRC-16 and CRC-32 each have ' +
-        'several incompatible definitions in circulation under the same name, ' +
-        'which is why every preset here is named for its full parameter set ' +
-        'rather than its width.';
+        'These settings match no catalogue entry, so there is no published ' +
+        'check value to compare with.';
     }
   }
 
@@ -275,16 +271,8 @@
 
     svgs.division = mountInto('division-figure', svg);
 
-    /* The same in words, from the message's own first character. */
-    var b0 = bytes[0];
-    $('bits-note').innerHTML = b0 === undefined
-      ? 'A computer stores each character as a number, and the division works ' +
-        'on those numbers written in binary, eight bits to a character.'
-      : 'A computer stores each character as a number, and the division works ' +
-        'on those numbers written in binary, eight bits to a character. ' +
-        (b0 >= 33 && b0 < 127 ? String.fromCharCode(b0) : 'The first character') +
-        ' is ' + b0 + ', which is <code>' + CRC.bin(b0, 8) + '</code>, and the ' +
-        'top row of the division shows each character above its eight bits.';
+    /* The top row of the drawing shows each character over the eight bits of
+     * the number a computer stores for it, so no sentence repeats it. */
     /* Drawn to fit the panel where it can, so a 16-bit or 32-bit preset does
      * not run off the page; style.css sets the floor below which it scrolls. */
     $('division-figure').style.setProperty('--fig-w', w);
@@ -440,10 +428,7 @@
     }
 
     if (!state.corrupted || diff === 0) {
-      Draw.PALETTE;
-      setVerdict('ok', 'Nothing corrupted yet',
-        'Click a received bit, set the burst controls and press Inject burst, ' +
-        'or craft an undetectable error.');
+      setVerdict('ok', 'Nothing corrupted yet', '');
     } else if (now !== clean) {
       setVerdict('caught', 'Error detected',
         diff + ' bit' + (diff > 1 ? 's' : '') + ' changed, and the check value moved from ' +
@@ -459,9 +444,7 @@
         (/^(8|11|18)$/.test(String(p.width)) ? 'an ' : 'a ') + p.width + '-bit check' +
         (over === 1 ? ', one bit more than the check, ' : over > 1 ? ', ' + over +
           ' bits more than the check, ' : ', ') +
-        'so the guarantee for short bursts does not cover it. This error pattern ' +
-        'is a multiple of the generator. The blind spot follows a rule, so an ' +
-        'error like this can be made to order.');
+        'so the guarantee for short bursts does not cover it.');
     }
 
     /* The burst guarantee is not a property of the degree alone. It needs the
@@ -473,22 +456,13 @@
     var hasConstantTerm = (p.poly & 1) === 1;
     $('lab-catches').innerHTML = (hasConstantTerm
       ? '<strong>Guaranteed</strong> to detect every burst of ' + p.width +
-        ' bits or fewer, the width of the check, every time and for every message. ' +
-        (p.refin ? 'With <em>Reflect in</em> set, a burst means bits next to each other ' +
-          'as they are sent, low bit of each byte first, which is not the order ' +
-          'drawn above, so a run of flips that looks short here may not be. ' : '')
+        ' bits or fewer, for every message. ' +
+        (p.refin ? 'With <em>Reflect in</em> set, the bits are sent low bit of ' +
+          'each byte first, so a run of flips that looks short here may not be. ' : '')
       : '<strong>No burst guarantee with this generator, because it ends in a 0.</strong> ' +
-        'The guarantee works because a short burst is always too small to ' +
-        'divide by the generator exactly. That argument needs the generator’s ' +
-        'last bit to be a 1. This one ends in 0, which makes it a shorter ' +
-        'generator with a shift bolted on, and bursts landing far enough to ' +
-        'the left fall through the gap. Every CRC in the catalogue ends in a 1, ' +
-        'for exactly this reason. ') +
+        'The argument needs a last bit of 1, and every CRC in the catalogue has one. ') +
       '<strong>Blind to</strong> exactly those error patterns that are multiples ' +
-      'of the generator. ' +
-      '<strong>Not a security mechanism.</strong> A CRC is linear, so anyone can ' +
-      'modify a message and repair the check value. It protects against noise ' +
-      'and gives no protection against deliberate changes.';
+      'of the generator.';
   }
 
   /* From the first damaged bit to the last, inclusive. */

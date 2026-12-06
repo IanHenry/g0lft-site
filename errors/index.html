@@ -38,21 +38,11 @@
     grid-column: 2; margin: .15rem 0 0; font: .8rem/1.5 var(--mono);
     color: var(--ink-soft);
   }
-  .note {
-    background: var(--wash); border-left: 3px solid var(--accent);
-    padding: .8rem 1rem; margin: 1.6rem 0; font-size: .93rem;
-  }
-  .note p { margin: 0; }
-  .note p + p { margin-top: .6rem; }
   footer a { color: var(--accent); }
   footer {
     margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule);
     font-size: .85rem; color: var(--ink-soft);
   }
-  .start { margin: 1.4rem 0 0; padding: 0; list-style: none; }
-  .start li { padding: .55rem 0; border-bottom: 1px solid #eef2f4; }
-  .start li:last-child { border-bottom: 0; }
-  .start a { color: var(--accent); font-weight: 600; }
   .also { font-size: .93rem; color: var(--ink-soft); margin: .6rem 0 0; }
   .also a { color: var(--accent); font-weight: 600; }
   .path { margin: .8rem 0 0; padding-left: 1.6rem; }
@@ -64,19 +54,12 @@
 
 <h1>How Information Survives Noise</h1>
 <p class="standfirst">
-  Nine tools that go with a three-part series on how radio detects and corrects
-  errors, from "say again?" to the codes inside modern digital modes. Each one
-  runs in the browser with nothing
-  to install. If you have come here from the printed article, the list is
-  arranged by figure number so you can go straight to the one you were looking
-  at.
+  Nine tools for a three-part series on how radio detects and corrects errors.
+  Each runs in your browser with nothing to install. The figures from the
+  printed articles are listed below by part and number.
 </p>
 
-<h2>New to this? Start here</h2>
-<p class="also">
-  The tools build on one another in this order, which is the order of the
-  three articles. Each one assumes only what the ones before it showed.
-</p>
+<h2>Start here <span>in the order of the articles</span></h2>
 <ol class="path">
   <li><a href="consensus-explorer/">Consensus Explorer</a>, sending a message several times and taking the majority.</li>
   <li><a href="parity-checksum/">Parity &amp; Checksum</a>, one check bit, then a grid of them, then check digits.</li>
@@ -88,34 +71,6 @@
   <li><a href="energy-per-bit/">Energy per Bit</a>, what a mode&rsquo;s quoted threshold means for each bit.</li>
   <li><a href="ft8-explorer/">FT8 Message Explorer</a>, all of it working together in one mode.</li>
 </ol>
-
-<div class="note">
-  <p>
-    <strong>Each tool does the real arithmetic.</strong> Every figure is
-    computed live in your browser as you change it; the few curves that take
-    hours to simulate are loaded from this project&rsquo;s own runs. You can
-    push any tool past the point where it fails, which is usually the most
-    instructive part. Every figure can be saved as SVG or PNG.
-  </p>
-</div>
-
-<h2>Three quick experiments <span>once you have the idea</span></h2>
-<ul class="start">
-  <li>
-    <a href="hamming-playground/">Fool an error-correcting code.</a>
-    Flip two bits and watch the decoder repair a third that was never damaged.
-  </li>
-  <li>
-    <a href="ft8-explorer/">Watch a decoder give up.</a>
-    Turn the signal down past &minus;21 dB and see how many of its 83 checks
-    are still failing when it stops.
-  </li>
-  <li>
-    <a href="energy-per-bit/">How weak can a signal be?</a>
-    Turn a mode&rsquo;s published threshold into energy per bit, and see why
-    FT4, FT8 and WSPR are closer than their figures suggest.
-  </li>
-</ul>
 
 <h2>Part 1 <span>Detecting errors: say again?</span></h2>
 
@@ -149,7 +104,7 @@
 <div class="fig">
   <div class="num">Fig 4</div>
   <p class="what">
-    One parity bit: one flip caught, two flips missed.
+    One parity bit, catching one flip and missing two.
     <a href="parity-checksum/">Parity &amp; Checksum</a>
   </p>
   <p class="set">panel 1 &middot; the Flip one bit and Flip two bits buttons</p>
@@ -164,9 +119,8 @@
   <p class="set">panel 2 &middot; the One error and Four in a rectangle buttons</p>
 </div>
 <p class="also">
-  Also for part 1: the <a href="crc-explorer/">CRC Explorer</a>, which works
-  through the check carried by every packet frame. FT8&rsquo;s 14-bit check is
-  in the <a href="ft8-explorer/">FT8 Message Explorer</a>.
+  The <a href="crc-explorer/">CRC Explorer</a> also goes with part 1, and so does
+  FT8&rsquo;s 14-bit check in the <a href="ft8-explorer/">FT8 Message Explorer</a>.
 </p>
 
 <h2>Part 2 <span>Correcting errors: when there is nobody to ask</span></h2>
@@ -183,7 +137,7 @@
 <div class="fig">
   <div class="num">Fig 2</div>
   <p class="what">
-    Two errors: the seven-bit decoder flips an undamaged bit, and an eighth bit lets the decoder give up instead.
+    Two errors. The seven-bit decoder flips an undamaged bit, and an eighth bit lets the decoder give up instead.
     <a href="hamming-playground/#panel-decode">Hamming Playground</a>
   </p>
   <p class="set">data 11 &middot; panel 4, the figure under the heading Two errors, with and without the eighth bit</p>
@@ -219,16 +173,14 @@
 <div class="fig">
   <div class="num">Fig 6</div>
   <p class="what">
-    A small convolutional code, the kind Voyager uses inside, decoded step by step. One bit is flipped, and the path kept through the trellis is read off as the message. The trellis is in the Reed&ndash;Solomon tool, panel 7.
+    A small convolutional code decoded step by step, with one bit flipped.
     <a href="reed-solomon/#panel-trellis">Reed&ndash;Solomon Recovery, panel 7</a>
   </p>
   <p class="set">panel 7 &middot; as it opens (the One bit flipped button gives the same)</p>
 </div>
 <p class="also">
-  Also for part 2: the <a href="reed-solomon/#panel-circ">compact disc panel</a>
-  of the Reed&ndash;Solomon tool, which follows a scratch through the two codes
-  of a CD and shows one word of the second code picking up a byte from every
-  fourth frame.
+  The <a href="reed-solomon/#panel-circ">compact disc panel</a> of the
+  Reed&ndash;Solomon tool also goes with part 2. It follows a scratch through both decoders.
 </p>
 
 <h2>Part 3 <span>Reaching the limit: how close can a code get?</span></h2>
@@ -260,22 +212,15 @@
   <p class="set">message CQ G0LFT IO92 &middot; panels 1 and 5 &middot; &minus;19.5 dB, then &minus;21 dB</p>
 </div>
 <p class="also">
-  Also for part 3: <a href="energy-per-bit/">Energy per Bit</a>, which does the
-  sum behind &ldquo;what &minus;21 dB really means&rdquo; and compares eight
-  WSJT-X modes; the <a href="shannon-simulator/#panel-why-floor">Shannon Channel
-  Simulator&rsquo;s panel &ldquo;Why there is a floor&rdquo;</a>, which widens the
-  band until the energy per bit falls towards &minus;1.59 dB and levels off just
-  above it; and the same tool&rsquo;s <a href="shannon-simulator/#panel-capacity">panel 2</a>,
-  which draws the least energy a bit of message can need as more bits are sent
-  for each one.
+  <a href="energy-per-bit/">Energy per Bit</a> also goes with part 3, and so do the
+  Shannon Channel Simulator&rsquo;s panels on
+  <a href="shannon-simulator/#panel-why-floor">why there is a floor</a> and
+  <a href="shannon-simulator/#panel-capacity">the least energy a bit can need</a>.
 </p>
 
 <footer>
   <p><a href="https://g0lft.org/">&larr; g0lft.org</a> &middot; <a href="https://g0lft.org/apps.html">all the tools on the site</a></p>
-  <p>
-    Ian Henry, G0LFT &middot; ian@g0lft.org &middot; plain JavaScript that runs
-    in your browser, with nothing to install and nothing sent anywhere.
-  </p>
+  <p>Ian Henry, G0LFT &middot; ian@g0lft.org</p>
 </footer>
 
 </body>
