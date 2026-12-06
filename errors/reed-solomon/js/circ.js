@@ -124,9 +124,15 @@
   function decode(F, stream, frameCount) {
     var total = stream.length;
 
-    /* Undo C.9 inversion and C.8 alternate-byte delay. */
+    /* Undo C.9 inversion and C.8 alternate-byte delay. A first-stage frame
+     * takes its odd bytes from the next frame on the disc, so the last frame
+     * in the stream cannot be formed: it is left out. (Until 6 December it was
+     * formed with zeros for its odd bytes and flagged in every run, even on a
+     * clean stream, which added one flagged frame and 28 marked bytes to
+     * every count.) */
+    var nC1 = total - 1;
     var c1Words = [], t;
-    for (t = 0; t < total; t++) {
+    for (t = 0; t < nC1; t++) {
       var word = [];
       for (var b = 0; b < C1_N; b++) {
         var src = (b % 2 === 1) ? stream[t + 1] : stream[t];
@@ -139,7 +145,7 @@
 
     /* C1 stage. */
     var c1Data = [], c1Flags = [], stats = { c1Repaired: 0, c1Flagged: 0, c1Clean: 0 };
-    for (t = 0; t < total; t++) {
+    for (t = 0; t < nC1; t++) {
       var res = RS.decode(F, c1Words[t], C1_N, C1_K, []);
       if (res.status === 'clean') {
         stats.c1Clean++;
@@ -163,8 +169,8 @@
       var word2 = [], flags2 = [];
       for (var i = 0; i < C2_N; i++) {
         var srcT = t + i * D;
-        word2.push(srcT < total ? c1Data[srcT][i] : 0);
-        flags2.push(srcT < total ? c1Flags[srcT][i] : 0);
+        word2.push(srcT < nC1 ? c1Data[srcT][i] : 0);
+        flags2.push(srcT < nC1 ? c1Flags[srcT][i] : 0);
       }
       c2Words.push(word2);
       c2Flags.push(flags2);
@@ -195,7 +201,10 @@
         stats2.c2Failed++;
         out24 = c2Words[t].slice(C2_N - C2_K);
       }
-      recovered.push({ bytes: out24, ok: ok, erasures: erasures.length });
+      recovered.push({ bytes: out24, ok: ok, erasures: erasures.length,
+        /* marked bytes in the 24 data positions (the 4 check bytes sit at the
+         * low indices and are never handed on) */
+        erasedData: erasures.filter(function (j) { return j >= C2_N - C2_K; }).length });
     }
 
     /* Undo C.3 first delay section to recover the original 24-byte frames. */
@@ -212,7 +221,15 @@
     return {
       frames: frames,
       stats: Object.assign(stats, stats2),
-      c1Flags: c1Flags
+      c1Flags: c1Flags,
+      /* Which bytes of each second-stage word arrived marked, so a lost byte
+       * can be traced to the mark that told the player to hide it. */
+      c2Flags: c2Flags,
+      /* Per second-stage word: how many of its 28 bytes arrived marked, and
+       * whether it was repaired. The figure counts from these. */
+      words: recovered.map(function (r) {
+        return { marked: r.erasures, markedData: r.erasedData, ok: r.ok };
+      })
     };
   }
 

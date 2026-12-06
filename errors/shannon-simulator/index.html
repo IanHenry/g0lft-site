@@ -19,7 +19,7 @@
     In 1948 Claude Shannon proved how much information a noisy channel can carry, and how little energy each bit of message needs. He did not say which codes get there. This page works out his limit and shows how close the codes in this series come to it.
   </p>
   <p class="on-air">
-    <strong>On the air.</strong> No mode can work with less than −1.59 dB of energy per bit against the noise, and panel 4 shows how far real codes are from that. To see what FT8’s −21 dB means on the same scale, use the <a href="../energy-per-bit/">Energy per Bit</a> page.
+    <strong>On the air.</strong> No mode can work with less than −1.59 dB of energy per bit against the noise, and panel 5 shows how far real codes are from the limit for their share of message bits. To see what FT8’s −21 dB means on the same scale, use the <a href="../energy-per-bit/">Energy per Bit</a> page.
   </p>
 </header>
 
@@ -29,12 +29,12 @@
   <h2>1. How much is being said</h2>
   <p class="hint">
     A fair coin carries one bit. A coin that lands heads 99 times in a hundred
-    carries about a twelfth of that, almost everything it “says” was already
-    known. Entropy measures what is left after you subtract what you could have
-    guessed.
+    carries about a twelfth of that, because almost everything it “says” was
+    already known. Entropy is the name for how much each toss tells you that
+    you could not have guessed. It is measured in bits.
   </p>
   <div class="control-row">
-    <label for="bias">P(heads) <output id="bias-out">0.50</output></label>
+    <label for="bias">Chance of heads <output id="bias-out">0.50</output></label>
     <input type="range" id="bias" min="1" max="999" step="1" value="500">
   </div>
   <div class="figure-scroll"><div id="entropy-figure"></div></div>
@@ -44,21 +44,30 @@
 <section class="panel" id="panel-capacity">
   <h2>2. The ceiling</h2>
   <p class="hint">
-    Capacity is the most information a channel can carry, per use, however
-    cleverly you encode it. Note the shape of the binary curve: it reaches zero
-    at <em>p</em> = 0.5 and climbs back to 1 at <em>p</em> = 1, a channel that
-    lies every single time is exactly as useful as one that never does, because
-    you need only invert everything it says. Plots that stop at 0.5 hide that.
+    Capacity is the most information a channel can carry each time it is
+    used, however cleverly you encode it. The first chart is the simplest channel there is.
+    It takes in bits and turns each one over by mistake with a chance
+    <em>p</em>, called the crossover probability. The curve falls to zero at
+    <em>p</em> = 0.5 and climbs back to 1 at <em>p</em> = 1. A channel that
+    gets every bit wrong is exactly as useful as one that never does, because
+    you need only turn over everything it says. Plots that stop at 0.5 hide that.
   </p>
   <div class="control-row">
-    <label for="cross">Crossover <em>p</em> <output id="cross-out">0.10</output></label>
+    <label for="cross">Chance each bit is flipped, <em>p</em> <output id="cross-out">0.10</output></label>
     <input type="range" id="cross" min="0" max="1000" step="1" value="100">
   </div>
   <div class="figure-scroll"><div id="bsc-figure"></div></div>
   <div class="verdict ok" id="bsc-readout"></div>
 
+  <p class="hint">
+    The second chart is a radio channel with steady random hiss, the kind every
+    receiver hears. Engineers call it additive white Gaussian noise, AWGN for
+    short. How much it can carry each time the transmitter sends a value
+    depends on the signal-to-noise ratio, SNR, the signal's power compared
+    with the noise's, in decibels.
+  </p>
   <div class="control-row">
-    <label for="snr">AWGN SNR <output id="snr-out">10 dB</output></label>
+    <label for="snr">Signal-to-noise ratio <output id="snr-out">10 dB</output></label>
     <input type="range" id="snr" min="-10" max="30" step="1" value="10">
   </div>
   <div class="figure-scroll"><div id="awgn-figure"></div></div>
@@ -68,19 +77,69 @@
     The same result asked the other way round. Spend more of the band on each
     bit of message, by sending two, five or twenty bits for every one that
     matters, and the energy each message bit needs keeps falling. It does not
-    fall for ever.
+    fall for ever. The chart has the same axes and the same line as the chase
+    chart in panel 5. The line is the limit for codes that send binary symbols,
+    and the share of the bits sent that are message is up the side.
   </p>
   <div class="figure-scroll"><div id="floor-figure"></div></div>
   <div class="verdict ok" id="floor-readout"></div>
 </section>
 
-<section class="panel" id="panel-coded">
-  <h2>3. What a code buys</h2>
+<section class="panel" id="panel-why-floor">
+  <h2>3. Why there is a floor</h2>
   <p class="hint">
-    Every curve here is <strong>computed</strong>, not quoted. The Hamming
-    figures come from enumerating all 128 error patterns through the same
-    decoder as the Hamming Playground; the Reed–Solomon figures from the
-    standard block-error expression.
+    Take a signal of fixed strength and a receiver whose band you can widen.
+    Noise is spread evenly across the band, so every hertz of it lets in the
+    same amount. That amount is what “the noise in one hertz” means, and a band
+    twice as wide lets in twice as much noise. A wider band gives the signal
+    more room, so it can carry more bits a second, but it also lets in more
+    noise. Each extra hertz adds fewer bits a second than the one before, and
+    however wide the band, the signal can never carry more than a fixed number
+    of bits a second.
+  </p>
+  <p class="hint">
+    Energy per bit is the signal's power shared among the bits it sends each
+    second. A signal of one watt sending 100 bits a second puts a hundredth of
+    a joule into each bit. The bits a second can never pass the ceiling, so the
+    energy per bit can never fall below the power divided by the ceiling. On
+    the charts below the signal's power is 1000 times the noise in one hertz,
+    and the ceiling is 1443 bits a second. So the floor is 1000 ÷ 1443 = 0.69
+    times the noise in one hertz, which is −1.59 dB. Any signal gives the same
+    0.69, because a stronger one raises the ceiling in step. No code sets it.
+    It comes from the noise that a wider band lets in, and that is where
+    Shannon's floor comes from.
+  </p>
+  <div class="control-row">
+    <label for="band">Wider band <output id="band-out">1000 Hz</output></label>
+    <input type="range" id="band" min="0" max="100" step="1" value="40">
+  </div>
+  <div class="figure-scroll"><div id="why-capacity-figure"></div></div>
+  <div class="figure-scroll"><div id="why-energy-figure"></div></div>
+  <div class="verdict ok" id="why-readout"></div>
+  <details class="sum">
+    <summary>show the sum</summary>
+    <p>
+      For a signal of power <em>P</em>, noise of <em>N</em><sub>0</sub> per
+      hertz and a band <em>B</em> hertz wide, the most bits a second is
+      <em>C</em> = <em>B</em> log<sub>2</sub>(1 + <em>P</em>/(<em>N</em><sub>0</sub><em>B</em>)).
+      As <em>B</em> grows this tends to <em>P</em>/(<em>N</em><sub>0</sub> ln 2).
+      The energy per bit compared with the noise in one hertz is
+      <em>E</em><sub>b</sub>/<em>N</em><sub>0</sub> = <em>P</em>/(<em>N</em><sub>0</sub><em>C</em>),
+      which tends to ln 2 = 0.693, or −1.59 dB. Here the signal's power
+      compared with the noise in one hertz is fixed at 1000, so the ceiling is
+      1000 ÷ ln 2 = 1443 bits a second.
+    </p>
+  </details>
+</section>
+
+<section class="panel" id="panel-coded">
+  <h2>4. What a code buys</h2>
+  <p class="hint">
+    Every curve here is <strong>calculated</strong> on this page. Each assumes
+    BPSK, the simplest radio signal, which sends each bit as one of two
+    opposite waves, through the steady hiss of panel 2. The Hamming figures come from working through all 128 ways the noise
+    can flip its seven bits, with the same decoder as the Hamming Playground.
+    The Reed–Solomon figures come from the standard sum for a block code.
   </p>
   <div class="figure-scroll"><div id="coded-figure"></div></div>
   <div class="verdict" id="coded-readout"></div>
@@ -88,28 +147,34 @@
 </section>
 
 <section class="panel" id="panel-chase">
-  <h2>4. The chase</h2>
+  <h2>5. The chase</h2>
   <p class="hint">
     Each code is placed by its rate, the share of the bits sent that are
     message, and by the energy per bit it needs to reach the target error rate
-    below. The wall on the left is Shannon’s, drawn in 1948: the least that any
-    code of that rate can need. Everything else is somebody trying to get
-    closer to it. The green
-    points are <em>measured</em>, real decoders run over a simulated channel, rather than computed in closed form, so each is withheld at targets its
-    simulation cannot resolve.
+    below. The wall on the left is Shannon’s limit for codes that send binary
+    symbols, one of two levels for each bit sent, as all of these do. No such
+    code of that rate can need less. The
+    wall bends away to the right near the top, because sending uncoded bits
+    without error would take unlimited energy. Everything else is somebody
+    trying to get closer to it. The green points are <em>simulated</em>, by
+    running the real decoder on a computer over a noisy channel, so each is
+    left off at targets its simulation cannot reach.
   </p>
   <div class="control-row">
-    <label for="target">Target error rate <output id="target-out">1e-5</output></label>
+    <label for="target">Target error rate <output id="target-out">one error in 100,000</output></label>
     <input type="range" id="target" min="3" max="8" step="1" value="5">
   </div>
   <div class="figure-scroll"><div id="chase-figure"></div></div>
   <div class="verdict" id="chase-readout"></div>
-  <p class="catches" id="chase-compare"></p>
   <p class="catches" id="chase-gaps"></p>
+  <details class="sum curious">
+    <summary>for the curious: the published figures these are checked against</summary>
+    <p class="catches" id="chase-compare"></p>
+  </details>
 </section>
 
 <section class="panel" id="panel-export">
-  <h2>5. Export</h2>
+  <h2>6. Export</h2>
   <p class="hint">PNG at 2× for print.</p>
   <div class="button-row">
     <button type="button" data-export="entropy" data-fmt="svg">Entropy, SVG</button>
@@ -131,12 +196,24 @@
 
 <footer class="page-foot">
   <p>
-    The −1.59 dB floor is derived here from the capacity formula, not typed in:
-    for spectral efficiency <em>η</em> the minimum is (2<sup>η</sup> − 1)/η,
-    which tends to ln 2 as η tends to zero. If the formula above it were wrong,
-    the number would move. A code of rate <em>R</em> is compared with that
-    expression at η = 2<em>R</em>, which is the usual Shannon limit for a code
-    of that rate: 0 dB at rate one half.
+    The −1.59 dB floor is worked out on this page from the capacity formula.
+    For spectral efficiency <em>η</em>, in bits a second per hertz, the least
+    energy per bit is (2<sup>η</sup> − 1)/η times the noise in one hertz, which
+    tends to ln 2 as η tends to zero. If the formula were wrong, the number
+    would move. The general Shannon limit for a code of rate <em>R</em> is that
+    expression at η = 2<em>R</em>, for a signal free to take any level, and it
+    is 0 dB at rate one half. The charts use the limit for binary symbols,
+    described next.
+  </p>
+  <p>
+    The floor chart and the chase chart both draw the limit for binary symbols,
+    because every code here sends one of two levels. Take the energy of each
+    symbol sent, against the noise in one hertz, at which a two-level signal
+    can carry exactly the code's rate, and divide it by the rate. That is
+    the limit. It is 0.19 dB at rate one half, close to the general limit at low
+    rates (both reach −1.59 dB), well above it at high rates (2.8 dB at
+    Reed–Solomon’s rate of 0.875), and has no finite value at rate 1. Each gap
+    on the chase chart is measured to this line.
   </p>
   <p>Ian Henry, G0LFT · runs in your browser, with nothing to install and nothing sent anywhere.</p>
 </footer>

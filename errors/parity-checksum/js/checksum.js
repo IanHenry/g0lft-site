@@ -1,8 +1,8 @@
 /* Parity & Checksum, modular sum, one's complement, position weighting.
  *
  * The point of this section is the failure: a plain sum sees WHAT was sent,
- * never IN WHAT ORDER. Transposition, the most common human transcription
- * error there is, is completely invisible to it.
+ * never IN WHAT ORDER. Swapping two characters, one of the commonest slips
+ * after a single wrong character, is completely invisible to it.
  */
 (function (root) {
   'use strict';
@@ -32,8 +32,9 @@
   }
 
   /* One's complement sum with end-around carry, as used by IP/TCP/UDP but at
-   * byte width here so it lines up with the byte display. Still order-blind, * what it buys is sane handling of carries and of the all-zero message,
-   * not sensitivity to order.
+   * byte width here so it lines up with the byte display. It is still
+   * order-blind. What it buys is sane handling of carries and of the
+   * all-zero message, and no sensitivity to order.
    */
   function onesComplement(bytes) {
     var s = 0;
@@ -66,6 +67,19 @@
     return steps;
   }
 
+  /* The same two sums without the wrap to 8 bits, for the printed figure: a
+   * reader adding up the codes shown gets exactly these numbers. */
+  function simpleWhole(bytes) {
+    var s = 0;
+    for (var i = 0; i < bytes.length; i++) s += bytes[i];
+    return s;
+  }
+  function weightedWhole(bytes) {
+    var s = 0;
+    for (var i = 0; i < bytes.length; i++) s += (i + 1) * bytes[i];
+    return s;
+  }
+
   function transpose(bytes, i, j) {
     var out = bytes.slice();
     var t = out[i]; out[i] = out[j]; out[j] = t;
@@ -84,6 +98,8 @@
   EC.Checksum = {
     toBytes: toBytes,
     simple: simple,
+    simpleWhole: simpleWhole,
+    weightedWhole: weightedWhole,
     simpleSteps: simpleSteps,
     onesComplement: onesComplement,
     weighted: weighted,

@@ -49,7 +49,7 @@
   /* model: { coeffs, n, k, deleted:{i:true}, onToggle } */
   function renderReal(model, width) {
     var w = Math.max(width || 430, 360), h = 320;
-    var padL = 44, padR = 18, padT = 52, padB = 46;
+    var padL = 44, padR = 18, padT = 64, padB = 46;
     var svg = Draw.svgRoot(w, h);
 
     var xs = [], ys = [];
@@ -77,13 +77,21 @@
     for (var s = 0; s < model.n; s++) if (!model.deleted[s]) survivors.push(s);
     var enough = survivors.length >= model.k;
 
+    /* Curves are clipped to the plot, so a wrong curve that runs off the
+     * scale cannot wander into the key. */
+    var clipId = 'curve-clip-' + Math.random().toString(36).slice(2, 8);
+    var defs = Draw.el('defs', null, svg);
+    var cp = Draw.el('clipPath', { id: clipId }, defs);
+    Draw.el('rect', { x: padL, y: padT - 6, width: w - padL - padR, height: h - padT - padB + 6 }, cp);
+
     function path(coeffs, stroke, dash) {
       var d = '';
       for (var px = 0.4; px <= model.n + 0.2; px += 0.06) {
         d += (d ? ' L' : 'M') + X(px) + ',' + Y(realEval(coeffs, px));
       }
       Draw.el('path', { d: d, fill: 'none', stroke: stroke, 'stroke-width': dash ? 1.2 : 2,
-        'stroke-dasharray': dash || null, 'stroke-opacity': dash ? 0.85 : 1 }, svg);
+        'stroke-dasharray': dash || null, 'stroke-opacity': dash ? 0.85 : 1,
+        'clip-path': 'url(#' + clipId + ')' }, svg);
     }
 
     if (enough) {
@@ -92,6 +100,15 @@
        * than performing it. */
       var sx = survivors.slice(0, model.k).map(function (i) { return xs[i]; });
       var sy = survivors.slice(0, model.k).map(function (i) { return ys[i]; });
+      /* A curve through only two of the survivors cannot be pinned down: show
+       * one such wrong curve, faint and dashed, beside the right one. */
+      if (survivors.length >= 3 && survivors.length < model.n && model.k === 3) {
+        /* Through the first two survivors, missing the third by a little. */
+        var wx = survivors.slice(0, 3).map(function (i) { return xs[i]; });
+        var wy = survivors.slice(0, 3).map(function (i) { return ys[i]; });
+        wy[2] -= (yMax - yMin) * 0.25;
+        path(realInterpolate(wx, wy), C.rule, '5 4');
+      }
       path(realInterpolate(sx, sy), C.accent, null);
     } else {
       /* Too few points: show WHY it fails rather than reporting that it did.
@@ -136,6 +153,10 @@
     Draw.label(svg, enough ? 'curve redrawn from the samples that arrived'
                            : 'too few samples: many curves fit',
       padL + 2, ky + 20, 'start', 11, enough ? C.accent : C.error);
+    if (enough && survivors.length >= 3 && survivors.length < model.n && model.k === 3) {
+      Draw.label(svg, 'dashed: one of the many curves through only two of them',
+        padL + 2, ky + 34, 'start', 10, C.inkSoft);
+    }
 
     return svg;
   }

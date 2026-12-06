@@ -395,3 +395,16 @@ select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 }
 .on-air strong { font-weight: 650; }
 .on-air a { color: var(--accent); font-weight: 600; }
+
+/* A doubtful bit decided correctly: amber, the colour of its shaded column.
+ * Red (missed) is kept for a bit decided wrongly. */
+.verdict.doubtful { border-left-color: #a8650a; background: #fbecd2; }
+
+/* A slider's value keeps its own case. */
+.control-row > label output { text-transform: none; letter-spacing: 0; color: var(--ink); }
+
+/* Detail for the curious, folded away by default. */
+details.sum { margin: 0.6rem 0 0; max-width: 46rem; font-size: 0.85rem; color: var(--ink-soft); }
+details.sum > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details.sum > summary:hover { text-decoration: underline; }
+details.sum p { margin: 0.4rem 0 0; }

@@ -30,7 +30,7 @@
    *
    * This detects any ODD number of errors and is blind to every EVEN number.
    * "Detects single-bit errors" is the common half-truth and it hides the
-   * structure, two flips restore even parity and the check passes on
+   * structure. Two flips restore even parity and the check passes on
    * corrupted data.
    */
   function encode7(data) {
@@ -147,6 +147,48 @@
 
   function cloneGrid(g) { return g.map(function (row) { return row.slice(); }); }
 
+  /* What panel 2 says when errors are detected but cannot be located. With
+   * failures in only one direction there are no crossings to offer, and a
+   * sentence built from the counts ("0 rows and 2 columns fail, giving 0
+   * candidate intersections") said nothing a reader could use. */
+  function number(n) {
+    return ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n] || String(n);
+  }
+  function describeAmbiguous(rows, cols, candidates) {
+    if (rows === 0 && cols > 0) {
+      return (cols === 2
+        ? 'Two columns fail and every row passes. The simplest explanation is ' +
+          'two errors in the same row, and nothing says which row it is.'
+        : number(cols).replace(/^./, function (c) { return c.toUpperCase(); }) +
+          ' columns fail and every row passes, so each damaged row holds an ' +
+          'even number of errors. Nothing says which rows they are.');
+    }
+    if (cols === 0 && rows > 0) {
+      return (rows === 2
+        ? 'Two rows fail and every column passes. The simplest explanation is ' +
+          'two errors in the same column, and nothing says which column it is.'
+        : number(rows).replace(/^./, function (c) { return c.toUpperCase(); }) +
+          ' rows fail and every column passes, so each damaged column holds an ' +
+          'even number of errors. Nothing says which columns they are.');
+    }
+    return number(rows).replace(/^./, function (c) { return c.toUpperCase(); }) +
+      ' row' + (rows === 1 ? '' : 's') + ' and ' + number(cols) + ' column' +
+      (cols === 1 ? '' : 's') + ' fail. The errors are somewhere among the ' +
+      number(candidates) + ' crossings marked ?, and nothing says which.';
+  }
+
+  /* The grid panel 2 opens on, one byte a row. Chosen so that it looks like
+   * data: every row and column holds three to five 1s, and the parity bits
+   * come out mixed (rows 1 1 1 0 1 1 0 0, columns 1 1 1 1 0 1 0 0) with the
+   * corner bit, which checks the check bits, at 1. The earlier default
+   * alternated rows and made all 17 parity bits 0, which hid what they are.
+   * The article's Figure 5 uses the One error and Four in a rectangle
+   * buttons, whose outcome does not depend on the data. */
+  var DEFAULT_ROWS = [0xC2, 0x49, 0xBA, 0xC5, 0x86, 0x7C, 0x71, 0x8B];
+  function defaultGrid() {
+    return blankGrid(function (r, c) { return (DEFAULT_ROWS[r] >> (GRID - 1 - c)) & 1; });
+  }
+
   EC.Parity = {
     DATA_BITS: DATA_BITS,
     GRID: GRID,
@@ -160,6 +202,9 @@
     checkGrid: checkGrid,
     blankGrid: blankGrid,
     cloneGrid: cloneGrid,
+    defaultGrid: defaultGrid,
+    describeAmbiguous: describeAmbiguous,
+    DEFAULT_ROWS: DEFAULT_ROWS,
     rowOf: rowOf,
     colOf: colOf
   };

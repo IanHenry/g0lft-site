@@ -182,7 +182,9 @@
    * generator. XOR the generator into the message at any offset and the check
    * value is unchanged.
    *
-   * This holds whatever init and xorout are set to. The CRC is affine, * CRC(m) = L(m) XOR c for a constant c depending on init, xorout and length, * so CRC(m XOR e) = CRC(m) XOR L(e), and L(e) is zero exactly when e is a
+   * This holds whatever init and xorout are set to. The CRC is affine:
+   * CRC(m) = L(m) XOR c for a constant c depending on init, xorout and length,
+   * so CRC(m XOR e) = CRC(m) XOR L(e), and L(e) is zero exactly when e is a
    * multiple of the generator. The length must not change, which is why this
    * flips bits in place rather than inserting any.
    *
@@ -214,7 +216,8 @@
 
   /* ---- Bursts -----------------------------------------------------------
    *
-   * A generator of degree n detects EVERY burst of length <= n. Not usually, * always. A burst is an error polynomial E(x) = x^i . B(x) where B has a
+   * A generator of degree n detects EVERY burst of length <= n, without
+   * exception. A burst is an error polynomial E(x) = x^i . B(x) where B has a
    * non-zero constant term and degree < n. For the error to slip through, g(x)
    * must divide E(x); since g has a non-zero constant term it shares no factor
    * of x, so g must divide B, impossible for a non-zero B of lower degree.
@@ -246,7 +249,10 @@
   var PRESETS = [
     { id: 'crc8', name: 'CRC-8/SMBUS', width: 8, poly: 0x07, init: 0x00,
       refin: false, refout: false, xorout: 0x00, check: 0xF4,
-      use: 'SMBus, and the simplest case to read in the division view.' },
+      use: 'An 8-bit check with no extra settings, so it is the easiest to ' +
+           'follow in panel 2. The name follows the published catalogue of CRCs, ' +
+           'with CRC-8 for the width and SMBUS for the System Management Bus, a ' +
+           'link between the chips inside a computer, which uses it.' },
 
     { id: 'crc16ccitt', name: 'CRC-16/IBM-3740 (“CCITT-FALSE”)', width: 16,
       poly: 0x1021, init: 0xFFFF, refin: false, refout: false, xorout: 0x0000,
@@ -255,8 +261,9 @@
 
     { id: 'crc16kermit', name: 'CRC-16/KERMIT', width: 16, poly: 0x1021,
       init: 0x0000, refin: true, refout: true, xorout: 0x0000, check: 0x2189,
-      use: 'Same polynomial as CCITT-FALSE. Different init and reflection, ' +
-           'completely different answer, the classic interoperability trap.' },
+      use: 'The same generator as CCITT-FALSE, with a different init and ' +
+           'reflection. The answer is completely different, and this is the ' +
+           'classic trap when two programs have to agree on a CRC.' },
 
     { id: 'crc16x25', name: 'CRC-16/X-25 (AX.25 packet)', width: 16, poly: 0x1021,
       init: 0xFFFF, refin: true, refout: true, xorout: 0xFFFF, check: 0x906E,

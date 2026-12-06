@@ -55,6 +55,9 @@
   .start a { color: var(--accent); font-weight: 600; }
   .also { font-size: .93rem; color: var(--ink-soft); margin: .6rem 0 0; }
   .also a { color: var(--accent); font-weight: 600; }
+  .path { margin: .8rem 0 0; padding-left: 1.6rem; }
+  .path li { padding: .3rem 0; }
+  .path a { color: var(--accent); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -69,21 +72,38 @@
   at.
 </p>
 
+<h2>New to this? Start here</h2>
+<p class="also">
+  The tools build on one another in this order, which is the order of the
+  three articles. Each one assumes only what the ones before it showed.
+</p>
+<ol class="path">
+  <li><a href="consensus-explorer/">Consensus Explorer</a>, sending a message several times and taking the majority.</li>
+  <li><a href="parity-checksum/">Parity &amp; Checksum</a>, one check bit, then a grid of them, then check digits.</li>
+  <li><a href="crc-explorer/">CRC Explorer</a>, the check carried by every packet frame.</li>
+  <li><a href="hamming-playground/">Hamming Playground</a>, checks arranged to point at the damaged bit.</li>
+  <li><a href="reed-solomon/">Reed&ndash;Solomon Recovery</a>, repairing whole symbols, interleaving, the compact disc and a small convolutional code.</li>
+  <li><a href="soft-decision/">Soft Decision Visualiser</a>, what a receiver throws away when it rounds each bit to 0 or 1.</li>
+  <li><a href="shannon-simulator/">Shannon Channel Simulator</a>, the limit every code is measured against.</li>
+  <li><a href="energy-per-bit/">Energy per Bit</a>, what a mode&rsquo;s quoted threshold means for each bit.</li>
+  <li><a href="ft8-explorer/">FT8 Message Explorer</a>, all of it working together in one mode.</li>
+</ol>
+
 <div class="note">
   <p>
-    <strong>Each tool does the real arithmetic.</strong> Nothing is a recording
-    or an animation, so you can push any of them past the point where it fails,
-    which is usually the most instructive part. Every figure can be saved as
-    SVG or PNG.
+    <strong>Each tool does the real arithmetic.</strong> Every figure is
+    computed live in your browser as you change it; the few curves that take
+    hours to simulate are loaded from this project&rsquo;s own runs. You can
+    push any tool past the point where it fails, which is usually the most
+    instructive part. Every figure can be saved as SVG or PNG.
   </p>
 </div>
 
-<h2>Three places to start</h2>
+<h2>Three quick experiments <span>once you have the idea</span></h2>
 <ul class="start">
   <li>
-    <a href="energy-per-bit/">How weak can a signal be?</a>
-    Turn a mode&rsquo;s published threshold into energy per bit, and see why
-    FT4, FT8 and WSPR are closer than their figures suggest.
+    <a href="hamming-playground/">Fool an error-correcting code.</a>
+    Flip two bits and watch the decoder repair a third that was never damaged.
   </li>
   <li>
     <a href="ft8-explorer/">Watch a decoder give up.</a>
@@ -91,8 +111,9 @@
     are still failing when it stops.
   </li>
   <li>
-    <a href="hamming-playground/">Fool an error-correcting code.</a>
-    Flip two bits and watch the decoder repair a third that was never damaged.
+    <a href="energy-per-bit/">How weak can a signal be?</a>
+    Turn a mode&rsquo;s published threshold into energy per bit, and see why
+    FT4, FT8 and WSPR are closer than their figures suggest.
   </li>
 </ul>
 
@@ -144,7 +165,8 @@
 </div>
 <p class="also">
   Also for part 1: the <a href="crc-explorer/">CRC Explorer</a>, which works
-  through the check carried by every packet frame and every FT8 message.
+  through the check carried by every packet frame. FT8&rsquo;s 14-bit check is
+  in the <a href="ft8-explorer/">FT8 Message Explorer</a>.
 </p>
 
 <h2>Part 2 <span>Correcting errors: when there is nobody to ask</span></h2>
@@ -152,75 +174,72 @@
 <div class="fig">
   <div class="num">Fig 1</div>
   <p class="what">
-    Hamming&rsquo;s code as three circles, and one error identified.
-    <a href="hamming-playground/">Hamming Playground</a>
+    Hamming&rsquo;s code as three circles, numbered 1, 2 and 4, and one error identified.
+    <a href="hamming-playground/#panel-venn">Hamming Playground</a>
   </p>
-  <p class="set">data 11 &middot; panel 2 &middot; the One error button</p>
+  <p class="set">data 11 &middot; panel 2, after No errors, then One error (both buttons in panel 4)</p>
 </div>
 
 <div class="fig">
   <div class="num">Fig 2</div>
   <p class="what">
-    Two errors, and the undamaged third bit the decoder flips.
-    <a href="hamming-playground/">Hamming Playground</a>
+    Two errors: the seven-bit decoder flips an undamaged bit, and an eighth bit lets the decoder give up instead.
+    <a href="hamming-playground/#panel-decode">Hamming Playground</a>
   </p>
-  <p class="set">data 11 &middot; panel 4 &middot; the Two errors button</p>
+  <p class="set">data 11 &middot; panel 4, the figure under the heading Two errors, with and without the eighth bit</p>
 </div>
 
 <div class="fig">
   <div class="num">Fig 3</div>
   <p class="what">
-    One more bit, and the same two errors are recognised.
-    <a href="hamming-playground/">Hamming Playground</a>
+    A curve through six points that survives the loss of three.
+    <a href="reed-solomon/#panel-curve">Reed&ndash;Solomon Recovery</a>
   </p>
-  <p class="set">panel 1, Extended (8,4) &middot; panel 4, Two errors</p>
+  <p class="set">panel 1 &middot; Lose three</p>
 </div>
 
 <div class="fig">
   <div class="num">Fig 4</div>
   <p class="what">
-    A curve through six points that survives the loss of three.
-    <a href="reed-solomon/">Reed&ndash;Solomon Recovery</a>
-  </p>
-  <p class="set">panel 1 &middot; delete three points</p>
-</div>
-
-<div class="fig">
-  <div class="num">Fig 5</div>
-  <p class="what">
     Four spare symbols spent on two errors, or on four erasures.
-    <a href="reed-solomon/">Reed&ndash;Solomon Recovery</a>
+    <a href="reed-solomon/#panel-blocks">Reed&ndash;Solomon Recovery</a>
   </p>
   <p class="set">panel 3 &middot; Fill with errors, then Fill with erasures</p>
 </div>
 
 <div class="fig">
-  <div class="num">Fig 6</div>
+  <div class="num">Fig 5</div>
   <p class="what">
     A burst that destroys one block, shared among four by interleaving.
-    <a href="reed-solomon/">Reed&ndash;Solomon Recovery</a>
+    <a href="reed-solomon/#panel-interleave">Reed&ndash;Solomon Recovery</a>
   </p>
-  <p class="set">panel 5 &middot; one after another, then round-robin</p>
+  <p class="set">panel 5 &middot; One block after another, then Interleaved</p>
 </div>
 
 <div class="fig">
-  <div class="num">Fig 7</div>
+  <div class="num">Fig 6</div>
   <p class="what">
-    The two codes of a compact disc repairing a scratch.
-    <a href="reed-solomon/">Reed&ndash;Solomon Recovery</a>
+    A small convolutional code, the kind Voyager uses inside, decoded step by step. One bit is flipped, and the path kept through the trellis is read off as the message. The trellis is in the Reed&ndash;Solomon tool, panel 7.
+    <a href="reed-solomon/#panel-trellis">Reed&ndash;Solomon Recovery, panel 7</a>
   </p>
-  <p class="set">panel 6 &middot; a burst of 15 frames, then 20</p>
+  <p class="set">panel 7 &middot; as it opens (the One bit flipped button gives the same)</p>
 </div>
+<p class="also">
+  Also for part 2: the <a href="reed-solomon/#panel-circ">compact disc panel</a>
+  of the Reed&ndash;Solomon tool, which follows a scratch through the two codes
+  of a CD and shows one word of the second code picking up a byte from every
+  fourth frame.
+</p>
 
-<h2>Part 3 <span>The limit, and how long it took</span></h2>
+<h2>Part 3 <span>Reaching the limit: how close can a code get?</span></h2>
 
 <div class="fig">
   <div class="num">Fig 1</div>
   <p class="what">
-    The least energy a bit of message can need, and the floor it never reaches.
-    <a href="shannon-simulator/">Shannon Channel Simulator</a>
+    Seventy years of codes against Shannon&rsquo;s limit.
+    <a href="shannon-simulator/#panel-chase">Shannon Channel Simulator</a>
   </p>
-  <p class="set">panel 2 &middot; the third chart</p>
+  <p class="set">panel 5 &middot; target error rate 1e-5</p>
 </div>
 
 <div class="fig">
@@ -235,24 +254,20 @@
 <div class="fig">
   <div class="num">Fig 3</div>
   <p class="what">
-    Seventy years of codes against Shannon&rsquo;s limit.
-    <a href="shannon-simulator/">Shannon Channel Simulator</a>
-  </p>
-  <p class="set">panel 4 &middot; target error rate 1e-5</p>
-</div>
-
-<div class="fig">
-  <div class="num">Fig 4</div>
-  <p class="what">
     An FT8 transmission, a decode, and a decoder giving up.
     <a href="ft8-explorer/">FT8 Message Explorer</a>
   </p>
-  <p class="set">message CQ G0LFT IO92 &middot; panels 1 and 5 &middot; &minus;20.5 dB, then &minus;21 dB</p>
+  <p class="set">message CQ G0LFT IO92 &middot; panels 1 and 5 &middot; &minus;19.5 dB, then &minus;21 dB</p>
 </div>
 <p class="also">
   Also for part 3: <a href="energy-per-bit/">Energy per Bit</a>, which does the
-  sum behind &ldquo;what a weak-signal figure really means&rdquo; and compares eight
-  WSJT-X modes.
+  sum behind &ldquo;what &minus;21 dB really means&rdquo; and compares eight
+  WSJT-X modes; the <a href="shannon-simulator/#panel-why-floor">Shannon Channel
+  Simulator&rsquo;s panel &ldquo;Why there is a floor&rdquo;</a>, which widens the
+  band until the energy per bit falls towards &minus;1.59 dB and levels off just
+  above it; and the same tool&rsquo;s <a href="shannon-simulator/#panel-capacity">panel 2</a>,
+  which draws the least energy a bit of message can need as more bits are sent
+  for each one.
 </p>
 
 <footer>

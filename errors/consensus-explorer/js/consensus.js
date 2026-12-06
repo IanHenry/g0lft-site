@@ -10,6 +10,7 @@
 
   var GAP = Noise.GAP;
   var MAX_BITS = Noise.MAX_BITS;
+  var TIE = '?';   /* not in Noise's alphabet, so it never matches */
 
   /* Flat scoring: every match worth the same regardless of which character
    * matched. The bioinformatics objection is that this over-values matching a
@@ -205,15 +206,18 @@
     var occupancy = total > 0 ? nObs / total : 0;
     var bits = R * occupancy;
 
-    /* Consensus: modal symbol, gaps competing. Ties between characters go to
-     * first appearance in the column; a tie against the gap goes to the
-     * character, on the grounds that emitting something beats emitting nothing.
+    /* Consensus: modal symbol, gaps competing. When two or more characters
+     * share the top count there is nothing to vote on, and the honest answer
+     * is TIE ('?'), which never matches the original: the tool does not guess.
+     * A tie against the gap goes to the character, on the grounds that
+     * emitting something beats emitting nothing.
      */
-    var best = null, bestCount = 0;
+    var best = null, bestCount = 0, tied = false;
     for (i = 0; i < order.length; i++) {
-      if (counts[order[i]] > bestCount) { best = order[i]; bestCount = counts[order[i]]; }
+      if (counts[order[i]] > bestCount) { best = order[i]; bestCount = counts[order[i]]; tied = false; }
+      else if (counts[order[i]] === bestCount) tied = true;
     }
-    var consensus = (best !== null && bestCount >= nGap) ? best : null;
+    var consensus = (best !== null && bestCount >= nGap) ? (tied ? TIE : best) : null;
 
     var stack = order.slice().sort(function (x, y) {
       var d = counts[y] - counts[x];
@@ -228,7 +232,7 @@
       n: nObs, nGap: nGap, total: total,
       H: H, K: K, e: e, R: R,
       occupancy: occupancy, bits: bits,
-      consensus: consensus, stack: stack
+      consensus: consensus, tied: consensus === TIE, stack: stack
     };
   }
 
@@ -414,6 +418,7 @@
   }
 
   EC.Consensus = {
+    TIE: TIE,
     SCORES: SCORES,
     nw: nw,
     align: align,

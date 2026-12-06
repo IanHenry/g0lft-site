@@ -77,11 +77,16 @@
    * codewords at distance 3, and every codeword has exactly seven such
    * neighbours, so the graph is dense by nature rather than by accident.
    */
+  /* Until 6 December the basis put codewords 2 and 9, and 6 and 13, almost
+   * on top of one another (4.5 units apart). This one was found by search:
+   * every pair of the 16 nodes is at least 44 units apart, which
+   * test/checks.js holds it to. With 56 edges an edge will still pass behind
+   * a node here and there; the nodes are drawn opaque, over the edges. */
   var BASIS = [
-    { x: 62, y: 0 },
-    { x: 0, y: 56 },
-    { x: 34, y: 30 },
-    { x: -26, y: 26 }
+    { x: 66, y: -97 },
+    { x: -42, y: -15 },
+    { x: 7, y: 51 },
+    { x: -104, y: -13 }
   ];
 
   function project(value, ox, oy) {
@@ -94,12 +99,20 @@
 
   function renderCube(model, width) {
     var w = Math.max(width || 420, 340);
-    var h = 260;
+    var raw = [];
+    for (var v = 0; v < 16; v++) raw.push(project(v, 0, 0));
+    var minX = Math.min.apply(null, raw.map(function (p) { return p.x; }));
+    var maxX = Math.max.apply(null, raw.map(function (p) { return p.x; }));
+    var minY = Math.min.apply(null, raw.map(function (p) { return p.y; }));
+    var maxY = Math.max.apply(null, raw.map(function (p) { return p.y; }));
+    /* Room above and below the lattice for the received-word marker, and a
+     * two-line key underneath, clear of every node. */
+    var top = 40, keyH = 44;
+    var h = top + (maxY - minY) + 34 + keyH;
     var svg = Draw.svgRoot(w, h);
-    var ox = w / 2 - 35, oy = 30;
+    var ox = w / 2 - (minX + maxX) / 2, oy = top - minY;
 
-    var pts = [];
-    for (var v = 0; v < 16; v++) pts.push(project(v, ox, oy));
+    var pts = raw.map(function (p) { return { x: p.x + ox, y: p.y + oy }; });
 
     var codewords = H.allCodewords(model.extended);
     var minD = model.extended ? 4 : 3;
@@ -131,19 +144,35 @@
       });
     }
 
-    /* The received word, plotted as a distinct marker off the lattice. */
+    /* The received word, plotted as a distinct marker off the lattice, on
+     * whichever side of its nearest codeword is furthest from every other
+     * node. Its words go in the key below, where they cannot land on a node;
+     * until 6 December they sat beside the marker and ran over two nodes. */
+    var keyY = h - keyH + 12;
     if (best.distance > 0) {
-      var bp = pts[best.value];
-      Draw.el('rect', {
-        x: bp.x - 4, y: bp.y - 26, width: 8, height: 8,
-        fill: C.error, transform: 'rotate(45 ' + bp.x + ' ' + (bp.y - 22) + ')'
-      }, svg);
+      var bp = pts[best.value], mk = null, clear = -1;
+      for (var a8 = 0; a8 < 8; a8++) {
+        var ang = -Math.PI / 2 + a8 * Math.PI / 4;
+        var cx = bp.x + 24 * Math.cos(ang), cy = bp.y + 24 * Math.sin(ang);
+        if (cx < 10 || cx > w - 10 || cy < 10 || cy > keyY - 16) continue;
+        var near = Infinity;
+        pts.forEach(function (p, i) {
+          if (i !== best.value) near = Math.min(near, Math.hypot(p.x - cx, p.y - cy));
+        });
+        if (near > clear + 0.5) { clear = near; mk = { x: cx, y: cy, ang: ang }; }
+      }
+      drawMarker(svg, mk.x, mk.y);
       Draw.el('line', {
-        x1: bp.x, y1: bp.y - 18, x2: bp.x, y2: bp.y - 9,
-        stroke: C.error, 'stroke-width': 1.4, 'stroke-dasharray': '2 2'
+        x1: mk.x - 7 * Math.cos(mk.ang), y1: mk.y - 7 * Math.sin(mk.ang),
+        x2: bp.x + 10 * Math.cos(mk.ang), y2: bp.y + 10 * Math.sin(mk.ang),
+        stroke: C.error, 'stroke-width': 1.4, 'stroke-dasharray': '2 2', 'data-leader': '1'
       }, svg);
-      Draw.label(svg, 'received, distance ' + best.distance,
-        bp.x + 8, bp.y - 20, 'start', 9, C.error);
+      drawMarker(svg, 18, keyY - 3);
+      var tied = profile.filter(function (p) { return p.distance === best.distance; }).length;
+      Draw.label(svg, 'the received word, ' + best.distance + ' bit' +
+        (best.distance === 1 ? '' : 's') + ' from codeword ' + best.value +
+        (tied > 1 ? ' and from ' + (tied - 1) + ' other' + (tied > 2 ? 's' : '') : ''),
+        28, keyY, 'start', 9, C.error);
     }
 
     Draw.label(svg, 'edges join codewords at distance ' + minD + ', the minimum',
@@ -152,5 +181,13 @@
     return svg;
   }
 
-  EC.Distance = { renderBars: renderBars, renderCube: renderCube };
+  function drawMarker(svg, x, y) {
+    Draw.el('rect', {
+      x: x - 4, y: y - 4, width: 8, height: 8, fill: C.error,
+      transform: 'rotate(45 ' + x + ' ' + y + ')', 'data-marker': '1'
+    }, svg);
+  }
+
+  EC.Distance = { renderBars: renderBars, renderCube: renderCube,
+    project: project, BASIS: BASIS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

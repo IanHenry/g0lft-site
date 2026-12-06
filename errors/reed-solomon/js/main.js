@@ -23,6 +23,8 @@
     erasures: {},
     corrupted: {},
     corruptValues: {},
+    tapMode: 'erase',     /* what a click on a symbol in panel 3 does */
+    showPowers: false,    /* the alpha-power line, shown once explained */
 
     chienUpto: -1,
     playing: false,
@@ -87,9 +89,15 @@
     return n;
   }
 
+  /* The ordinary-numbers panel uses its own curve, 2 + 8x - x squared,
+   * which rises and falls (9, 14, 17, 18, 17, 14) so it is visibly a curve
+   * and not mistaken for a straight line. The field panel keeps state.coeffs,
+   * whose values must stay inside GF(16). */
+  var REAL_COEFFS = [2, 8, -1];
+
   function renderCurves() {
     var model = {
-      coeffs: state.coeffs, n: state.curveN, k: state.curveK,
+      coeffs: REAL_COEFFS, n: state.curveN, k: state.curveK,
       deleted: state.deleted,
       onToggle: function (i) {
         state.deleted[i] = !state.deleted[i];
@@ -111,17 +119,42 @@
     if (left >= state.curveK) {
       box.className = 'verdict caught';
       box.innerHTML = '<strong>' + left + ' of ' + state.curveN + ' points remaining, ' +
-        state.curveK + ' needed, recovered</strong> <span>The curve through the ' +
+        state.curveK + ' needed, recovered.</strong> <span>The curve through the ' +
         'survivors is the curve that was sent. Losing points cost nothing.</span>';
     } else {
       box.className = 'verdict missed';
       box.innerHTML = '<strong>' + left + ' of ' + state.curveN + ' remaining, ' +
-        state.curveK + ' needed, ambiguous</strong> <span>Every dashed curve ' +
+        state.curveK + ' needed, ambiguous.</strong> <span>Every dashed curve ' +
         'above passes through every surviving point. Nothing distinguishes them, ' +
-        'so nothing can be recovered. One point too few is not a degraded ' +
-        'answer, it is no answer.</span>';
+        'so nothing can be recovered. ' + (left === state.curveK - 1 ? 'One point too few gives no answer at all.' : 'Too few points give no answer at all.') + '</span>';
+    }
+    renderFieldRecovered();
+  }
+
+  /* Panel 2's promise, kept: the three numbers of the message read back
+   * from the points that survive, or a plain statement that they cannot be. */
+  function renderFieldRecovered() {
+    var pts = RS.encodeEvaluation(GF16, state.coeffs, state.curveN);
+    var got = pts.map(function (y, i) { return state.deleted[i] ? RS.GAP : y; });
+    var left = survivorCount();
+    var back = RS.decodeEvaluation(GF16, got, state.curveK);
+    var box = $('field-recovered');
+    if (back) {
+      box.className = 'verdict caught';
+      box.innerHTML = '<strong>Message recovered: ' + back.join(', ') + '.</strong> ' +
+        '<span>The message sent was ' + state.coeffs.join(', ') + '. The ' +
+        word(left) + ' points that arrived give it back' +
+        (back.join(',') === state.coeffs.join(',') ? ' exactly' : '') + '.</span>';
+    } else {
+      box.className = 'verdict missed';
+      box.innerHTML = '<strong>The message cannot be recovered.</strong> ' +
+        '<span>' + (left === 0 ? 'No points arrived' : 'Only ' + word(left) + ' point' + (left === 1 ? '' : 's') + ' arrived') +
+        ', and three numbers need three points.</span>';
     }
   }
+
+  var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
+  function word(n) { return n < WORDS.length ? WORDS[n] : String(n); }
 
   function renderFieldArith() {
     var a = clamp(parseInt($('fa').value, 10), 0, 15);
@@ -130,10 +163,14 @@
     var prod = GF16.mul(a, b);
     var pa = GF16.asPower(a), pb = GF16.asPower(b), pp = GF16.asPower(prod);
 
+    var bin = function (v) { return ('000' + v.toString(2)).slice(-4); };
     $('field-arith').innerHTML =
+      '<span>In binary ' + a + ' is ' + bin(a) + ' and ' + b + ' is ' + bin(b) +
+      '; keeping a 1 wherever exactly one has a 1 gives ' + bin(sum) + ', which is ' +
+      sum + '.</span><br>' +
       '<strong>' + a + ' + ' + b + ' = ' + sum + '</strong> ' +
-      '<span>plain XOR, addition and subtraction are the same operation, ' +
-      'which is why the hardware is cheap</span><br>' +
+      '<span>in this number system, where adding and subtracting are the same ' +
+      'operation, which is why the hardware is cheap</span><br>' +
       '<strong>' + a + ' × ' + b + ' = ' + prod + '</strong> ' +
       '<span>' + (pa === null || pb === null
         ? 'anything times zero is zero'
@@ -157,7 +194,7 @@
       F: F, n: p.n, k: p.k,
       sent: sent(), received: received(),
       erasures: state.erasures, corrupted: state.corrupted,
-      result: res,
+      result: res, tapMode: state.tapMode, showPowers: state.showPowers,
       onErase: function (i) {
         state.erasures[i] = !state.erasures[i];
         if (!state.erasures[i]) delete state.erasures[i];
@@ -184,13 +221,14 @@
 
     var nsym = p.n - p.k;
     $('blocks-catches').innerHTML =
-      '<strong>Damage you can point at</strong>, you know which symbol, not what ' +
-      'it was, costs one parity symbol each, up to ' + nsym + '. These are ' +
-      '<strong>erasures</strong>. <strong>Damage you cannot point at</strong>, ' +
-      'wrong, and nothing says which one, costs two each, so at most ' +
-      Math.floor(nsym / 2) + '. Half the price for saying "I don’t know", which ' +
-      'is why a CD player tells its decoder which frames it failed to read ' +
-      'rather than guessing at them, and doubles its reach for nothing.';
+      '<strong>Damage you can point at</strong> costs one spare symbol each, up ' +
+      'to ' + nsym + '. You know which symbol is gone, though not what it held, ' +
+      'and these are the <strong>erasures</strong>. <strong>Damage you cannot ' +
+      'point at</strong> costs two each, so at most ' + Math.floor(nsym / 2) +
+      ', because the decoder has to find the wrong symbol before it can put it ' +
+      'right. Saying "I don’t know" halves the price. That is why a CD’s first ' +
+      'decoder tells the second which bytes it could not repair, and so doubles ' +
+      'the second decoder’s reach for nothing.';
   }
 
   /* =================================================================== */
@@ -201,41 +239,51 @@
     var steps = res.chien || [];
 
     svgs.chien = mount('chien-figure', Blocks.renderChien({
-      steps: steps, n: p.n, upto: state.chienUpto
+      steps: steps, n: p.n, k: p.k, upto: state.chienUpto
     }, 660));
 
     $('chien-count').textContent = steps.length
       ? 'position ' + Math.max(0, state.chienUpto + 1) + ' of ' + steps.length
-      : 'nothing to search, no errors to locate';
+      : (res.status === 'corrected' && res.erasures && !res.errors
+        ? 'nothing to search, the erased positions are already known'
+        : 'nothing to search, no errors to locate');
 
     var S = res.syndromes || [];
+    var after = res.corrected ? RS.syndromes(F, res.corrected, p.n - p.k) : null;
     $('syndrome-readout').innerHTML =
-      'The block boiled down to a few numbers, its <strong>syndromes</strong>, ' +
+      'The block boiled down to a few numbers, ' +
       '<code>' + S.join(' ') + '</code>' +
-      (RS.allZero(S) ? '. All zero, which is what "nothing is wrong" looks like.'
-        : '. Not all zero, so something is wrong, and these numbers are all the ' +
+      (RS.allZero(S) ? ', all zero, which is what “nothing is wrong” looks like.'
+        : ', not all zero, so something is wrong, and these numbers are all the ' +
           'decoder has to work from.') +
-      (res.locator && res.locator.length > 1
-        ? '  ·  From them it built the formula whose roots mark the broken ' +
-          'positions, the <strong>error locator</strong>, Λ(x) = <code>' +
-          polyText(res.locator) + '</code>. The sweep below is looking for those roots.'
+      (after && !RS.allZero(S)
+        ? ' Recomputed on the repaired block they are <code>' + after.join(' ') + '</code>' +
+          (RS.allZero(after) ? ', all zero again.' : '.')
         : '');
+    $('locator-readout').innerHTML = res.locator && res.locator.length > 1
+      ? 'The error locator for the block above is Λ(x) = <code>' + polyText(res.locator) +
+        '</code>; the sweep is looking for its roots.'
+      : (res.status === 'clean'
+        ? 'With nothing wrong there is no error locator to find.'
+        : res.erasures
+          ? 'The erased positions are already known, so there is nothing left to locate.'
+          : 'There is no error locator to show for this block.');
 
     var box = $('decode-verdict');
     if (res.status === 'clean') {
       box.className = 'verdict ok';
-      box.innerHTML = '<strong>Nothing wrong</strong> <span>Every one of those ' +
+      box.innerHTML = '<strong>Nothing wrong.</strong> <span>Every one of those ' +
         'numbers came out zero. The frame arrived intact.</span>';
     } else if (res.status === 'corrected') {
       var exact = res.corrected.join(',') === sent().join(',');
       box.className = 'verdict ' + (exact ? 'caught' : 'missed');
       box.innerHTML = exact
-        ? '<strong>Recovered exactly</strong> <span>' + res.errors + ' error' +
+        ? '<strong>Recovered exactly.</strong> <span>' + res.errors + ' error' +
           (res.errors === 1 ? '' : 's') + ' and ' + res.erasures + ' erasure' +
           (res.erasures === 1 ? '' : 's') + ', within a budget of ' + (p.n - p.k) +
-          '. Every symbol is back to what was sent, and the proof is that those ' +
-          'numbers have all gone to zero again.</span>'
-        : '<strong>Miscorrected, a legal block, and the wrong one</strong> ' +
+          '. Every symbol is back to what was sent. Those numbers, recomputed on ' +
+          'the repaired block, are all zero again, so it is a legal block.</span>'
+        : '<strong>Miscorrected, a legal block, but the wrong one.</strong> ' +
           '<span>Beyond its budget the decoder found a block that the code ' +
           'permits, a <em>codeword</em>, sitting closer to what arrived than ' +
           'the one actually sent. It reports success. This is rarer ' +
@@ -243,10 +291,10 @@
           'wrap a CRC around the outside.</span>';
     } else {
       box.className = 'verdict partial';
-      box.innerHTML = '<strong>Decoding failure declared</strong> <span>Beyond ' +
-        'budget, and the decoder knows it. This is the <em>good</em> outcome: it ' +
-        'cannot help, so it says so rather than handing on an answer it cannot ' +
-        'stand behind.</span>';
+      box.innerHTML = '<strong>Decoding failure declared.</strong> <span>Beyond ' +
+        'budget, and the decoder knows it. This is the <em>good</em> outcome. It ' +
+        'cannot help, so it says so and hands on nothing it cannot stand ' +
+        'behind.</span>';
     }
   }
 
@@ -300,16 +348,16 @@
     var box = $('interleave-verdict');
     if (t.recovered) {
       box.className = 'verdict caught';
-      box.innerHTML = '<strong>All four blocks recovered</strong> <span>' + article + ' ' + len +
+      box.innerHTML = '<strong>All four blocks recovered.</strong> <span>' + article + ' ' + len +
         '-symbol burst, and the worst-hit block took only ' + t.worstBlockDamage +
         ' error' + (t.worstBlockDamage === 1 ? '' : 's') + ', inside its budget of ' +
         tt + '.</span>';
     } else {
       box.className = 'verdict missed';
       box.innerHTML = '<strong>' + lost + ' block' + (lost === 1 ? '' : 's') +
-        ' lost</strong> <span>' + article + ' ' + len + '-symbol burst concentrated ' +
+        ' lost.</strong> <span>' + article + ' ' + len + '-symbol burst concentrated ' +
         t.worstBlockDamage + ' errors into one block, and its budget is ' + tt +
-        '. Beyond that the block is gone, not degraded, gone.</span>';
+        '. Beyond that the whole block is gone.</span>';
     }
 
     $('interleave-catches').innerHTML =
@@ -319,20 +367,28 @@
       'one block at most L/' + IL_B + ' times rounded up, so every block stays inside budget exactly ' +
       'when <strong>L ≤ B·t = ' + (IL_B * tt) + ' symbols</strong>. Sent one ' +
       'block after another the limit is just <strong>t = ' + tt + '</strong>. ' +
-      'Interleaving buys a factor of ' + IL_B + ' and costs nothing but latency, ' +
+      'Interleaving buys a factor of ' + IL_B + ' and costs only delay, because ' +
       'the receiver has to wait for the whole group before it can decode any of ' +
       'it. That wait is the entire price, and it is why deep-space links pay it ' +
       'happily and low-latency links often will not. A CD goes further still, ' +
       'cross-interleaving two Reed–Solomon codes so a scratch across the track ' +
       'is spread over many blocks at once.' +
-      ' <em>Currently ' + (interleaved ? 'interleaved' : 'sequential') +
-      ': limit ' + limit + ' symbols.</em>';
+      ' <em>As set now, ' + (interleaved ? 'interleaved' : 'one block after another') +
+      ', the limit is ' + limit + ' symbols.</em>';
   }
 
   /* =================================================================== */
   /* Panel 6, CIRC                                                       */
 
-  var CIRC_FRAMES = 140;
+  /* The burst starts at frame 140, beyond the 108-frame reach of the
+   * interleaving, and the stream runs far enough past it for every word the
+   * burst touches to be decoded. Until 6 December the burst sat at frame 70
+   * in 140 frames, so part of its spread fell before the start of the stream
+   * and was never counted. With that fixed, and the decoder no longer
+   * forming (and flagging) a last frame it had no odd bytes for, a 15-frame
+   * scratch marks 16 frames, touches 124 words and is fully repaired, and a
+   * 20-frame scratch leaves 97 words beyond help and 442 bytes lost. */
+  var CIRC_FRAMES = 320, CIRC_START = 140;
   var circCache = null;      /* encoding is the slow part and never changes */
 
   function circStream() {
@@ -352,50 +408,98 @@
   function renderCirc() {
     var c = circStream();
     var len = state.circBurst;
-    var hit = len > 0 ? EC.CIRC.burst(c.stream, 70, len) : c.stream;
+    var hit = len > 0 ? EC.CIRC.burst(c.stream, CIRC_START, len) : c.stream;
     var got = EC.CIRC.decode(c.F, hit, c.frames.length);
 
-    var lost = 0, wrongButOk = 0;
+    /* A wrong byte is "marked" when it came out of a word the second decoder
+     * could not repair, at a position that arrived marked: the player then
+     * knows to hide it. Frame byte k comes from word t (k < 12) or word t + 2,
+     * at position 4 + k of that word. */
+    var lost = 0, wrongButOk = 0, badBytes = 0, unmarkedWrong = 0;
+    var NSYM2 = EC.CIRC.C2_N - EC.CIRC.C2_K;
     for (var i = 0; i < c.frames.length; i++) {
       var same = got.frames[i].bytes.join(',') === c.frames[i].join(',');
+      got.frames[i].bytes.forEach(function (b, k) {
+        if (b === c.frames[i][k]) return;
+        badBytes++;
+        var wt = k < 12 ? i : i + EC.CIRC.FIRST_DELAY;
+        var flagged = got.c2Flags[wt] && got.c2Flags[wt][NSYM2 + k] && !got.words[wt].ok;
+        if (!flagged) unmarkedWrong++;
+      });
       if (!got.frames[i].ok) lost++;
       else if (!same) wrongButOk++;
     }
 
+    var touched = got.words.filter(function (w) { return w.marked > 0; });
     svgs.circ = mount('circ-figure', Blocks.renderCirc({
-      burst: len, stats: got.stats, lost: lost
-    }, 660));
+      burst: len, stats: got.stats, lost: lost, badBytes: badBytes,
+      frameBytes: EC.CIRC.FRAME,
+      wordsTouched: touched.length,
+      wordsOverFour: touched.filter(function (w) { return w.marked > 4; }).length,
+      wordsFailed: got.words.filter(function (w) { return !w.ok; }).length
+    }, 690));
 
+    /* One second-decoder word, drawn against the frames it reads: the word
+     * that picks up the most marked bytes. Frame f is marked when the first
+     * decoder gave up on it. */
+    var D = EC.CIRC.D, N2 = EC.CIRC.C2_N;
+    var markedFrame = got.c1Flags.map(function (fl) { return fl[0] === 1; });
+    /* Of the words with the most marked bytes, the one whose span of frames
+     * has the scratch nearest its middle, so the strip shows frames on both
+     * sides of it. */
+    var bestT = -1, bestHits = -1, mid = CIRC_START + len / 2, half = (N2 - 1) * D / 2;
+    got.words.forEach(function (w, t) {
+      var better = w.marked > bestHits ||
+        (w.marked === bestHits && Math.abs(t + half - mid) < Math.abs(bestT + half - mid));
+      if (better) { bestHits = w.marked; bestT = t; }
+    });
+    svgs.circWord = mount('circ-word-figure', Blocks.renderCircWord({
+      word: bestT, D: D, n: N2, marked: markedFrame, hits: bestHits, burst: len
+    }, 690));
+
+    var marked = got.stats.c1Flagged;
+    var frames = function (n) { return n + ' frame' + (n === 1 ? '' : 's'); };
     var box = $('circ-verdict');
     if (len === 0) {
       box.className = 'verdict ok';
-      box.innerHTML = '<strong>Nothing damaged</strong> <span>Drag the slider to ' +
+      box.innerHTML = '<strong>Nothing damaged.</strong> <span>Drag the slider to ' +
         'destroy a run of frames outright.</span>';
     } else if (lost === 0) {
       box.className = 'verdict caught';
-      box.innerHTML = '<strong>Every frame recovered</strong> <span>' + len +
-        ' frames destroyed, ' + (len * EC.CIRC.FRAME) + ' user bytes gone ' +
-        'entirely, and all of it reconstructed. C1 flagged ' +
-        got.stats.c1Flagged + ' words rather than guessing at them, and C2 ' +
-        'filled the holes.</span>';
+      box.innerHTML = '<strong>Every frame recovered.</strong> <span>' + frames(len) +
+        ' destroyed, ' + (len * EC.CIRC.FRAME) + ' bytes of sound gone entirely, and ' +
+        'all of it reconstructed. The first decoder marked ' + frames(marked) +
+        ' as suspect rather than guessing at them, and the second decoder filled ' +
+        'every marked byte.</span>';
     } else {
       box.className = 'verdict missed';
-      box.innerHTML = '<strong>' + lost + ' frames lost</strong> <span>' + len +
-        ' frames is past what the interleaving can spread. The frames are ' +
-        'declared lost rather than reported wrong' +
-        (wrongButOk ? '' : ', nothing was handed on as good while being wrong') +
-        '. On a disc this is where concealment takes over: interpolate between ' +
-        'neighbouring samples and hope nobody hears it.</span>';
+      box.innerHTML = '<strong>' + badBytes + ' bytes wrong, ' +
+        (unmarkedWrong === 0 ? 'all of them marked and hidden by interpolation.'
+          : unmarkedWrong + ' of them unmarked.') + '</strong> <span>' + frames(len) +
+        ' is more than the interleaving can spread thinly enough, and ' +
+        frames(lost) + ' come out with a few wrong bytes each. Every wrong byte ' +
+        (unmarkedWrong === 0 ? 'arrives marked' : 'should arrive marked') +
+        ', so the player knows which they are' +
+        (wrongButOk ? '' : ', and nothing was handed on as good while being wrong') +
+        '. It hides them by estimating each from the good samples either ' +
+        'side.</span>';
     }
 
     $('circ-catches').innerHTML =
-      'Measured, not quoted: <strong>the longest fully recovered burst is 15 ' +
-      'consecutive frames: 360 user bytes destroyed outright</strong>. The ' +
-      'arithmetic predicts D × (n − k) = 4 × 4 = 16, and the delay sections ' +
-      'either side account for the difference. ' +
-      'Structure from <strong>ECMA-130 Annex C</strong>: C2 is RS(28,24), ' +
-      'C1 is RS(32,28), the second delay section is 28 lines four frames apart, ' +
-      'and the longest delay is 108 frames. ' +
+      '<strong>Why ' + (len ? frames(len) + ' destroyed become ' + frames(marked) + ' marked' :
+        'a scratch marks one frame more than it destroys') + '.</strong> Half of the bytes ' +
+      'in each frame the first decoder works on are taken from the next frame on ' +
+      'the disc (a one-frame delay on alternate bytes), so the frame just before ' +
+      'the scratch is damaged too. <strong>Why 15 frames is the limit.</strong> ' +
+      'Each word the second decoder works on takes one byte from every fourth ' +
+      'frame, so a run of 16 marked frames puts at most four marked bytes into ' +
+      'any word, and four is the most the second decoder can fill. A 15-frame ' +
+      'scratch marks 16 frames and is repaired in full; a 16-frame scratch marks ' +
+      '17, and some words get five. The strip below the boxes shows one word and ' +
+      'the frames its 28 bytes are spread across. ' +
+      'Structure from <strong>ECMA-130 Annex C</strong>: the second decoder’s code ' +
+      'is RS(28,24) and the first’s RS(32,28), the words are spread over 28 frames ' +
+      'four apart, and the longest delay is 108 frames. ' +
       'The familiar millimetre figure is not printed anywhere here, because it ' +
       'depends on track velocity and the EFM channel coding, neither of which ' +
       'this code models.';
@@ -411,9 +515,9 @@
       (p.n - p.k) + '</strong> it can, or any mix at those prices, two for ' +
       'unlocated, one for located, ' + (p.n - p.k) + ' in the purse. ' +
       'A symbol here is ' + p.m + ' bits, so any burst up to ' + ((t - 1) * p.m + 1) +
-      ' bits long touches at most ' + t + ' symbols, however it falls. ' +
-      '<em>Formally: d = n − k + 1 = ' + (p.n - p.k + 1) + ', and 2·errors + ' +
-      'erasures ≤ ' + (p.n - p.k) + '.</em>';
+      ' bits long touches at most ' + t + ' symbols, however it falls.';
+    $('mds-formal').innerHTML = 'For ' + p.name + ' over GF(' + (1 << p.m) + '): d = n − k + 1 = ' + (p.n - p.k + 1) +
+      ', and 2 × errors + erasures ≤ ' + (p.n - p.k) + '.';
   }
 
   /* =================================================================== */
@@ -425,11 +529,44 @@
     return svg;
   }
 
+  /* Panel 7, the convolutional code. The message is 1 0 1 1 and two 0s to
+   * bring the encoder back to state 00; by default the first bit of the third
+   * pair is flipped. */
+  var TRELLIS_MSG = [1, 0, 1, 1, 0, 0];
+  var trellisFlip = { step: 2, bit: 0 };
+
+  function renderTrellis() {
+    var built = EC.Trellis.render({
+      message: TRELLIS_MSG, flushed: 2, flip: trellisFlip,
+      onFlip: function (t, b) {
+        trellisFlip = (trellisFlip && trellisFlip.step === t && trellisFlip.bit === b)
+          ? null : { step: t, bit: b };
+        renderTrellis();
+      }
+    }, 660);
+    svgs.trellis = mount('trellis-figure', built.svg);
+    var v = built.result, flips = 0;
+    built.received.forEach(function (p, t) {
+      flips += (p[0] !== built.sent[t][0]) + (p[1] !== built.sent[t][1]);
+    });
+    var right = v.decoded.join('') === TRELLIS_MSG.join('');
+    var box = $('trellis-verdict');
+    box.className = 'verdict ' + (right ? (flips ? 'caught' : 'ok') : 'missed');
+    box.innerHTML = '<strong>' + (right ? 'Decoded as ' : 'Decoded wrongly as ') +
+      v.decoded.join(' ') + '.</strong> <span>' + flips + ' received bit' +
+      (flips === 1 ? '' : 's') + ' flipped, and the path read off disagrees with what ' +
+      'was received in ' + v.count + ' place' + (v.count === 1 ? '' : 's') + '. ' +
+      (right ? 'It is the message that was sent.'
+             : 'Too much damage close together. The path with fewest disagreements ' +
+               'is no longer the one that was sent.') + '</span>';
+  }
+
   function renderAll() {
     renderBlocks();
     renderDecoder();
     renderInterleave();
     renderCirc();
+    renderTrellis();
     renderMDS();
   }
 
@@ -491,7 +628,11 @@
     var sel = $('preset');
     RS.PRESETS.forEach(function (p) {
       var o = document.createElement('option');
-      o.value = p.id; o.textContent = p.name;
+      o.value = p.id;
+      /* The bare name means nothing to a newcomer, so the option says what
+       * the two numbers count. */
+      o.textContent = p.name + ', blocks of ' + p.n + ' symbols of ' + p.m +
+        ' bits, ' + p.k + ' of them message';
       sel.appendChild(o);
     });
     sel.value = state.presetId;
@@ -516,6 +657,17 @@
 
     ['fa', 'fb'].forEach(function (id) {
       $(id).addEventListener('input', renderFieldArith);
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="tapmode"]'),
+      function (r) {
+        r.addEventListener('change', function () {
+          if (this.checked) { state.tapMode = this.value; renderBlocks(); }
+        });
+      });
+    $('powers-more').parentNode.addEventListener('toggle', function () {
+      state.showPowers = this.open;
+      renderBlocks();
     });
 
     $('blocks-reset').addEventListener('click', function () { fill('none'); });
@@ -578,6 +730,11 @@
       circTimer = setTimeout(renderCirc, 90);
     });
 
+    $('trellis-clean').addEventListener('click', function () { trellisFlip = null; renderTrellis(); });
+    $('trellis-one').addEventListener('click', function () {
+      trellisFlip = { step: 2, bit: 0 }; renderTrellis();
+    });
+
     Array.prototype.forEach.call(document.querySelectorAll('[data-export]'), function (btn) {
       btn.addEventListener('click', function () {
         var which = this.getAttribute('data-export');
@@ -601,6 +758,8 @@
     bind();
     renderCurves();
     renderFieldArith();
-    renderAll();
+    /* Open with two errors in the block, so panels 3 and 4 have something to
+     * show before a reader touches anything. */
+    fill('errors');
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

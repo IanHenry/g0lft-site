@@ -8,6 +8,9 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var svgs = {};
+  /* A new message or generator opens on the finished division, so panel 2
+   * always shows something; Reset and Step replay it from the start. */
+  var ALL = Infinity;
 
   var state = {
     message: 'G0LFT',
@@ -15,7 +18,8 @@
     presetId: 'crc8',
     corrupted: null,      /* bytes, or null when clean */
     lastAction: '',
-    step: 0,
+    step: Infinity,       /* open on the whole division; renderAll clamps it */
+    stepped: false,       /* true once Step or Play has moved the division */
     playing: false,
     timer: null
   };
@@ -94,8 +98,28 @@
 
     $('value-readout').className = 'verdict ' + (state.corrupted ? (differs ? 'caught' : 'missed') : 'ok');
     $('value-readout').innerHTML =
-      '<strong>Check value ' + CRC.hex(now, p.width) + '</strong> ' +
-      '<span>' + CRC.bin(now, p.width) + '</span>';
+      '<strong>Check value ' + CRC.hex(now, p.width) + '.</strong> ' +
+      '<span>In binary that is <code>' + CRC.bin(now, p.width) + '</code>.</span>';
+
+    /* How the hex in the generator box becomes the row of bits the division
+     * takes away: write it in binary to the full width and put the 1 that the
+     * hex leaves out in front. */
+    var gbits = Steps.generatorBits(p.poly, p.width).join('');
+    $('poly-explain').innerHTML =
+      'Hex, short for hexadecimal, is a compact way to write bits. Each group ' +
+      'of four bits becomes one symbol, 0 to 9 and then A to F, and the 0x in ' +
+      'front only marks the number as hex. ' +
+      'The generator ' + CRC.hex(p.poly, p.width) + ' in binary is <code>' +
+      CRC.bin(p.poly, p.width) + '</code>. Every generator starts with a 1 ' +
+      'one place further left, so the hex leaves it out. Put it back and you ' +
+      'get <code>' + gbits + '</code>, the ' + gbits.length + ' bits in the ' +
+      'red rows of panel 2.';
+
+    $('raw-note').textContent = Steps.isRaw(p)
+      ? 'With these settings the remainder is the check value itself.'
+      : 'With this preset the check value in panel 1 differs from this ' +
+        'remainder, because of the extra settings listed under “For the ' +
+        'curious” in panel 1. The division itself is the same.';
 
     var q = matchingPreset();
     if (q) {
@@ -121,21 +145,68 @@
 
   function model() { return Steps.build(workingBytes(), params()); }
 
+  /* The division laid out as school long division: the message as characters
+   * and as bits, then for each subtraction the generator taken away and what
+   * is left written under it, with the next bits brought down. Returned as
+   * data so the drawing and test/sequences.js read the same rows. */
+  function divisionRows(m, upto) {
+    var p = params();
+    var work = m.dividend.slice();
+    var rows = [];
+    upto = Math.min(upto, m.steps.length);
+    for (var i = 0; i < upto; i++) {
+      if (work[i] === 1) {
+        for (var j = 0; j <= p.width; j++) work[i + j] ^= m.generator[j];
+        rows.push({ index: i, after: work.slice() });
+      }
+    }
+    /* What is left after each subtraction runs to the end of the next
+     * generator row, or for the last one to where the next step will look. */
+    var cols = m.dividend.length;
+    rows.forEach(function (r, k) {
+      var next = rows[k + 1];
+      r.from = r.index + 1;
+      r.to = next ? next.index + p.width
+        : Math.min(cols - 1, Math.max(r.index + p.width, upto - 1 + p.width));
+    });
+    return { rows: rows, work: work };
+  }
+
   function renderDivision(m) {
     var p = params();
-    var cw = 15, rowH = 19, left = 116, top = 18;
+    var cw = 15, rowH = 18, left = 104, top = 30;
     var cols = m.dividend.length;
-    var shown = m.steps.slice(0, state.step).filter(function (s) { return s.xored; });
-    var rows = shown.length;
-    var w = left + cols * cw + 24;
-    var h = top + (rows + 3) * rowH + 34;
+    var done = state.step >= m.steps.length;
+    var d = divisionRows(m, state.step);
+    var rows = d.rows;
+    /* Room on the right for the last "step N" label, which sits one column
+     * past the end of its generator row (it used to run off the edge). */
+    var w = left + cols * cw + 52;
+    var lines = 1 + rows.length * 2 + (done && !rows.length ? 1 : 0);
+    var h = top + lines * rowH + 36;
     var svg = Draw.svgRoot(w, h);
 
-    function bitRow(y, bits, from, labelText, fill, faded) {
+    /* The current column, while stepping: a pale band down the whole
+     * division, behind everything else. */
+    var cur = state.stepped && state.step > 0 ? state.step - 1 : -1;
+    if (cur >= 0) {
+      Draw.el('rect', {
+        x: left + cur * cw, y: top - 2, width: cw, height: lines * rowH + 4,
+        fill: C.accentWash, 'data-current': cur
+      }, svg);
+    }
+
+    /* fadeBefore: leading zeros in columns before this one are drawn pale,
+     * as school long division leaves them out. */
+    function bitRow(y, bits, from, labelText, fill, fadeBefore, kind) {
       if (labelText) Draw.label(svg, labelText, left - 10, y + 12, 'end', 9, C.inkSoft);
+      var leading = !!fadeBefore;
+      var g = Draw.el('g', kind ? { 'data-row': kind, 'data-from': from } : null, svg);
       for (var i = 0; i < bits.length; i++) {
         var col = (from || 0) + i;
-        Draw.text(svg, String(bits[i]), {
+        var faded = leading && bits[i] === 0 && col < fadeBefore;
+        if (bits[i] === 1) leading = false;
+        Draw.text(g, String(bits[i]), {
           x: left + col * cw + cw / 2, y: y + 13, 'text-anchor': 'middle',
           'font-family': MONO, 'font-size': 12,
           'font-weight': faded ? 400 : 600,
@@ -144,74 +215,103 @@
       }
     }
 
+    /* How the message becomes bits: each character over the eight bits of the
+     * number a computer stores for it, G = 71 over 01000111. */
+    var bytes = workingBytes();
+    for (var k = 0; k < bytes.length; k++) {
+      var ch = bytes[k] >= 32 && bytes[k] < 127 ? String.fromCharCode(bytes[k]) : '?';
+      Draw.label(svg, (ch === ' ' ? 'space' : ch) + ' = ' + bytes[k],
+        left + (k * 8 + 4) * cw, top - 14, 'middle', 9, C.ink);
+      Draw.el('path', {
+        d: 'M' + (left + k * 8 * cw + 2) + ',' + (top - 6) + ' v-3 h' + (8 * cw - 4) + ' v3',
+        fill: 'none', stroke: C.rule, 'stroke-width': 1
+      }, svg);
+    }
+    Draw.label(svg, 'character', left - 10, top - 14, 'end', 9, C.inkSoft);
+    Draw.label(svg, '+ ' + p.width + ' zeros', left + m.msgBits * cw + 2, top - 14,
+      'start', 9, C.accent);
+
     /* The dividend: message bits, then the appended zeros that make the
      * remainder come out as the check value. */
     bitRow(top, m.dividend.slice(0, m.msgBits), 0, 'message', C.ink);
     bitRow(top, m.dividend.slice(m.msgBits), m.msgBits, null, C.accent);
-    Draw.label(svg, '+ ' + p.width + ' zeros', left + m.msgBits * cw + 2, top - 4,
-      'start', 8, C.accent);
 
-    Draw.el('line', {
-      x1: left - 4, y1: top + rowH - 2, x2: left + cols * cw, y2: top + rowH - 2,
-      stroke: C.rule, 'stroke-width': 1
-    }, svg);
-
-    /* One row per XOR performed so far. */
+    /* One generator row per subtraction, a rule under it, and what is left
+     * written beneath, as at school. */
     var y = top + rowH;
-    shown.forEach(function (s, k) {
-      bitRow(y, m.generator, s.index, k === 0 ? 'generator' : null, C.error);
-      Draw.label(svg, 'step ' + (s.index + 1), left + (s.index + p.width + 1) * cw + 4,
+    rows.forEach(function (r, k) {
+      bitRow(y, m.generator, r.index, k === 0 ? 'generator' : null, C.error, false, 'generator');
+      Draw.label(svg, 'step ' + (r.index + 1), left + (r.index + p.width + 1) * cw + 4,
         y + 13, 'start', 8, C.inkSoft);
+      Draw.el('line', {
+        x1: left + r.index * cw + 1, y1: y + rowH - 1,
+        x2: left + (r.index + p.width + 1) * cw - 1, y2: y + rowH - 1,
+        stroke: C.inkSoft, 'stroke-width': 1
+      }, svg);
+      y += rowH;
+      /* The remainder, once it is reached, is drawn in full. */
+      bitRow(y, r.after.slice(r.from, r.to + 1), r.from, k === 0 ? 'what is left' : null,
+        C.ink, done && k === rows.length - 1 ? cols - p.width : Infinity, 'left');
       y += rowH;
     });
 
-    /* Working remainder as it stands at the current step. */
-    Draw.el('line', {
-      x1: left - 4, y1: y + 2, x2: left + cols * cw, y2: y + 2,
-      stroke: C.rule, 'stroke-width': 1
-    }, svg);
-
-    var partial = partialWork(m, state.step);
-    bitRow(y + 4, partial, 0, 'working', C.ink);
+    /* A message with no 1 in it is never divided into, and the remainder is
+     * the appended zeros as they stand. */
+    if (done && !rows.length) {
+      bitRow(y, d.work, 0, 'what is left', C.ink, cols - p.width, 'left');
+      y += rowH;
+    }
 
     /* Once complete, the last `width` bits are the remainder. */
-    if (state.step >= m.steps.length) {
+    if (done) {
       var rx = left + (cols - p.width) * cw;
       Draw.el('rect', {
-        x: rx - 2, y: y + 2, width: p.width * cw + 4, height: rowH,
+        x: rx - 2, y: y - rowH + 1, width: p.width * cw + 4, height: rowH,
         fill: 'none', stroke: C.good, 'stroke-width': 1.6, rx: 3
       }, svg);
       Draw.label(svg, 'remainder = ' + CRC.hex(m.remainder, p.width),
-        rx - 2, y + rowH + 18, 'start', 10, C.good);
+        rx - 2, y + 16, 'start', 10, C.good);
     }
 
     svgs.division = mountInto('division-figure', svg);
+
+    /* The same in words, from the message's own first character. */
+    var b0 = bytes[0];
+    $('bits-note').innerHTML = b0 === undefined
+      ? 'A computer stores each character as a number, and the division works ' +
+        'on those numbers written in binary, eight bits to a character.'
+      : 'A computer stores each character as a number, and the division works ' +
+        'on those numbers written in binary, eight bits to a character. ' +
+        (b0 >= 33 && b0 < 127 ? String.fromCharCode(b0) : 'The first character') +
+        ' is ' + b0 + ', which is <code>' + CRC.bin(b0, 8) + '</code>, and the ' +
+        'top row of the division shows each character above its eight bits.';
+    /* Drawn to fit the panel where it can, so a 16-bit or 32-bit preset does
+     * not run off the page; style.css sets the floor below which it scrolls. */
+    $('division-figure').style.setProperty('--fig-w', w);
   }
 
-  /* Replay the division to an arbitrary step, so stepping backwards works
-   * without keeping a full snapshot per step. */
-  function partialWork(m, upto) {
-    var p = params();
-    var work = m.dividend.slice();
-    for (var i = 0; i < upto && i < m.steps.length; i++) {
-      if (work[i] === 1) {
-        for (var j = 0; j <= p.width; j++) work[i + j] ^= m.generator[j];
-      }
-    }
-    return work;
+  /* One sentence for the step just taken, in the words of panel 2. */
+  function stepSentence(m) {
+    if (!state.stepped || state.step === 0) return '';
+    var s = m.steps[state.step - 1];
+    return s.xored
+      ? ' The leading bit is 1, so the generator is taken away and the rest brought down.'
+      : ' The leading bit is 0, so nothing is taken away and the next bit is brought down.';
   }
 
   function renderRegister(m) {
     var p = params();
     var size = Math.max(16, Math.min(30, 520 / p.width));
     var left = 116, top = 44;
-    var w = left + p.width * size + 150;
-    var h = top + size + 74;
+    /* Wide enough for the longest caption below at any width (at CRC-8 the
+     * register alone left the caption clipped mid-word). */
+    var w = Math.max(left + p.width * size + 150, left + 330);
+    var h = top + size + 80;
     var svg = Draw.svgRoot(w, h);
 
     var idx = Math.min(state.step, m.steps.length) - 1;
     var s = idx >= 0 ? m.steps[idx] : null;
-    var reg = s ? s.register : (p.init & CRC.maskOf(p.width));
+    var reg = Steps.registerAt(m, state.step);
 
     /* No "register" caption on this row: it collides with the outgoing-bit
      * indicator to its left, and the section heading already says what this
@@ -253,13 +353,14 @@
         fill: s.decision ? C.error : C.inkSoft
       });
     } else {
-      Draw.text(svg, 'Starts at zero: this is the raw division. Step forward to clock the message in.', {
-        x: left, y: top + size + 22, 'font-size': 11, fill: C.inkSoft
-      });
+      /* Two lines, so the caption never outruns the drawing. */
+      var cap = Draw.text(svg, '', { x: left, y: top + size + 22, 'font-size': 11, fill: C.inkSoft });
+      Draw.el('tspan', { x: left }, cap).textContent = 'It starts at zero, the same as the division above.';
+      Draw.el('tspan', { x: left, dy: 14 }, cap).textContent = 'Press Step to clock the message in.';
     }
 
     Draw.text(svg, CRC.hex(reg, p.width) + '   ' + CRC.bin(reg, p.width), {
-      x: left, y: top + size + 44, 'font-family': MONO, 'font-size': 12, fill: C.ink
+      x: left, y: top + size + 52, 'font-family': MONO, 'font-size': 12, fill: C.ink
     });
 
     svgs.register = mountInto('register-figure', svg);
@@ -341,17 +442,26 @@
     if (!state.corrupted || diff === 0) {
       Draw.PALETTE;
       setVerdict('ok', 'Nothing corrupted yet',
-        'Click a received bit, drag the burst controls, or craft an undetectable error.');
+        'Click a received bit, set the burst controls and press Inject burst, ' +
+        'or craft an undetectable error.');
     } else if (now !== clean) {
       setVerdict('caught', 'Error detected',
-        diff + ' bit' + (diff > 1 ? 's' : '') + ' changed, the check value moved from ' +
+        diff + ' bit' + (diff > 1 ? 's' : '') + ' changed, and the check value moved from ' +
         CRC.hex(clean, p.width) + ' to ' + CRC.hex(now, p.width) + '.');
     } else {
+      /* The lesson of a crafted error is its length: it spans one bit more
+       * than the check, the generator itself, so the burst guarantee (every
+       * burst no longer than the check) does not reach it. */
+      var span = spanOf(a, b, p.refin), over = span - p.width;
       setVerdict('missed', 'Not detected',
         diff + ' bits are wrong and the check value is unchanged at ' +
-        CRC.hex(clean, p.width) + '. This error pattern is a multiple of the ' +
-        'generator, the blind spot has structure, and it can be constructed ' +
-        'to order.');
+        CRC.hex(clean, p.width) + '. As sent, the damage spans ' + span + ' bits against ' +
+        (/^(8|11|18)$/.test(String(p.width)) ? 'an ' : 'a ') + p.width + '-bit check' +
+        (over === 1 ? ', one bit more than the check, ' : over > 1 ? ', ' + over +
+          ' bits more than the check, ' : ', ') +
+        'so the guarantee for short bursts does not cover it. This error pattern ' +
+        'is a multiple of the generator. The blind spot follows a rule, so an ' +
+        'error like this can be made to order.');
     }
 
     /* The burst guarantee is not a property of the degree alone. It needs the
@@ -362,12 +472,12 @@
      * guarantee applies rather than asserting it unconditionally. */
     var hasConstantTerm = (p.poly & 1) === 1;
     $('lab-catches').innerHTML = (hasConstantTerm
-      ? '<strong>Guaranteed</strong> to detect every burst of length ≤ ' + p.width +
-        ', the generator’s degree. Not usually, always. ' +
+      ? '<strong>Guaranteed</strong> to detect every burst of ' + p.width +
+        ' bits or fewer, the width of the check, every time and for every message. ' +
         (p.refin ? 'With <em>Reflect in</em> set, a burst means bits next to each other ' +
           'as they are sent, low bit of each byte first, which is not the order ' +
           'drawn above, so a run of flips that looks short here may not be. ' : '')
-      : '<strong>No burst guarantee with this generator, it ends in a 0.</strong> ' +
+      : '<strong>No burst guarantee with this generator, because it ends in a 0.</strong> ' +
         'The guarantee works because a short burst is always too small to ' +
         'divide by the generator exactly. That argument needs the generator’s ' +
         'last bit to be a 1. This one ends in 0, which makes it a shorter ' +
@@ -376,14 +486,28 @@
         'for exactly this reason. ') +
       '<strong>Blind to</strong> exactly those error patterns that are multiples ' +
       'of the generator. ' +
-      '<strong>Not a security mechanism:</strong> a CRC is linear, so anyone can ' +
-      'modify a message and repair the check value. It protects against noise, ' +
-      'never against intent.';
+      '<strong>Not a security mechanism.</strong> A CRC is linear, so anyone can ' +
+      'modify a message and repair the check value. It protects against noise ' +
+      'and gives no protection against deliberate changes.';
+  }
+
+  /* From the first damaged bit to the last, inclusive. */
+  function spanOf(a, b, reflected) {
+    var first = -1, last = -1;
+    for (var i = 0; i < a.length * 8; i++) {
+      if (CRC.getBit(a, i, !!reflected) !== CRC.getBit(b, i, !!reflected)) {
+        if (first < 0) first = i;
+        last = i;
+      }
+    }
+    return first < 0 ? 0 : last - first + 1;
   }
 
   function setVerdict(kind, headline, detail) {
     var box = $('lab-verdict');
     box.className = 'verdict ' + kind;
+    /* House style: a bold verdict heading ends with a full stop. */
+    if (!/[.!?]$/.test(headline)) headline += '.';
     box.innerHTML = '<strong>' + headline + '</strong> <span>' + detail + '</span>';
   }
 
@@ -406,7 +530,7 @@
     renderRegister(m);
     renderLab();
 
-    $('step-count').textContent = 'step ' + state.step + ' of ' + maxStep;
+    $('step-count').textContent = 'Step ' + state.step + ' of ' + maxStep + '.' + stepSentence(m);
 
     var bits = workingBytes().length * 8;
     var pos = $('burst-pos');
@@ -419,8 +543,9 @@
 
   /* ---- stepping --------------------------------------------------------- */
 
-  function setStep(n) {
+  function setStep(n, stepped) {
     var maxStep = model().steps.length;
+    state.stepped = !!stepped;
     state.step = Math.max(0, Math.min(maxStep, n));
     renderAll();
   }
@@ -439,7 +564,7 @@
     $('step-play').textContent = '❚❚ Pause';
     state.timer = setInterval(function () {
       if (state.step >= model().steps.length) { stopPlaying(); return; }
-      setStep(state.step + 1);
+      setStep(state.step + 1, true);
     }, 260);
   }
 
@@ -462,7 +587,8 @@
     sel.value = state.presetId;
     sel.addEventListener('change', function () {
       loadPreset(this.value);
-      state.step = 0;
+      state.step = ALL;
+      state.stepped = false;
       stopPlaying();
       renderAll();
     });
@@ -470,7 +596,8 @@
     ['p-width', 'p-poly', 'p-init', 'p-xorout'].forEach(function (id) {
       $(id).addEventListener('input', function () {
         readParamInputs();
-        state.step = 0;
+        state.step = ALL;
+        state.stepped = false;
         stopPlaying();
         renderAll();
       });
@@ -486,13 +613,14 @@
       state.message = this.value;
       state.corrupted = null;
       state.lastAction = '';
-      state.step = 0;
+      state.step = ALL;
+      state.stepped = false;
       stopPlaying();
       renderAll();
     });
 
-    $('step-fwd').addEventListener('click', function () { stopPlaying(); setStep(state.step + 1); });
-    $('step-back').addEventListener('click', function () { stopPlaying(); setStep(state.step - 1); });
+    $('step-fwd').addEventListener('click', function () { stopPlaying(); setStep(state.step + 1, true); });
+    $('step-back').addEventListener('click', function () { stopPlaying(); setStep(state.step - 1, true); });
     $('step-end').addEventListener('click', function () { stopPlaying(); setStep(model().steps.length); });
     $('step-reset').addEventListener('click', function () { stopPlaying(); setStep(0); });
     $('step-play').addEventListener('click', togglePlay);
@@ -533,6 +661,17 @@
       if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', '');
       this.textContent = open ? 'hide' : 'show';
       this.setAttribute('aria-expanded', String(open));
+    });
+
+    /* "For the curious" sections: closed on load, the defaults kept. */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-toggle]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var body = $(this.getAttribute('data-toggle'));
+        var open = body.hasAttribute('hidden');
+        if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', '');
+        this.textContent = open ? 'hide' : 'show';
+        this.setAttribute('aria-expanded', String(open));
+      });
     });
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-export]'), function (btn) {

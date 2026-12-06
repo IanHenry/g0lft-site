@@ -88,6 +88,72 @@
   function rateLimit(rate) { return minEbN0(2 * rate); }
   function rateLimitDb(rate) { return linearToDb(rateLimit(rate)); }
 
+  /* ---- Why there is a floor ---------------------------------------------
+   *
+   * A signal of fixed power P in noise of N0 per hertz, received in a band B
+   * hertz wide, can carry at most
+   *
+   *     C = B log2(1 + P / (N0 B))   bits a second.
+   *
+   * Widening the band gives more room but lets in more noise, so C rises by
+   * less each time and levels off at P / (N0 ln 2). The energy each bit then
+   * gets, compared with the noise in one hertz, is (P / C) / N0, which falls
+   * towards ln 2 (0.693, -1.59 dB) and never goes below it. The panel uses
+   * P/N0 = 1000 hertz.
+   */
+  function bandCapacity(pOverN0, B) { return B * Math.log2(1 + pOverN0 / B); }
+  function bandCeiling(pOverN0) { return pOverN0 / Math.LN2; }
+  function bandEnergyPerBit(pOverN0, B) { return pOverN0 / bandCapacity(pOverN0, B); }
+
+  /* ---- The limit for a code of rate R sending binary symbols ------------
+   *
+   * The expression above lets the transmitter use any signal level it likes.
+   * Every code on the chase chart sends binary symbols, one of two levels,
+   * and a channel restricted to two levels carries less. Its capacity, in
+   * bits per symbol at symbol energy Es/N0, is
+   *
+   *     C = 1 - E[ log2(1 + exp(-L)) ],   L = 2y / sigma^2,  y = 1 + sigma z,
+   *
+   * with sigma^2 = 1 / (2 Es/N0) and z standard normal. The least Eb/N0 for a
+   * code of rate R is the Es/N0 at which C = R, divided by R. Low rates give
+   * nearly the same answer as the unconstrained limit (both reach -1.59 dB as
+   * R falls); high rates give a good deal more (about 2.8 dB at rate 0.875
+   * against 1.3 dB), and at rate 1 there is no finite limit at all. Comparing
+   * binary codes with this limit charges them only for what a binary signal
+   * could ever have done.
+   */
+  var GH = (function () {
+    var nodes = [], N = 600, span = 9;
+    var wsum = 0;
+    for (var i = 0; i <= N; i++) {
+      var z = -span + 2 * span * i / N, w = Math.exp(-z * z / 2);
+      nodes.push([z, w]); wsum += w;
+    }
+    nodes.forEach(function (n) { n[1] /= wsum; });
+    return nodes;
+  })();
+
+  function biawgnCapacity(esn0) {
+    var sigma = Math.sqrt(1 / (2 * esn0)), loss = 0;
+    for (var i = 0; i < GH.length; i++) {
+      var llr = 2 * (1 + sigma * GH[i][0]) / (sigma * sigma);
+      /* log2(1 + e^-L), written to stay finite for large |L| */
+      var t = llr > 0 ? Math.log1p(Math.exp(-llr)) : -llr + Math.log1p(Math.exp(llr));
+      loss += GH[i][1] * t / Math.LN2;
+    }
+    return 1 - loss;
+  }
+
+  function binaryRateLimitDb(rate) {
+    if (rate >= 1) return Infinity;
+    var lo = -30, hi = 30;
+    for (var k = 0; k < 60; k++) {
+      var mid = (lo + hi) / 2;
+      if (biawgnCapacity(dbToLinear(mid)) < rate) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2 - linearToDb(rate);
+  }
+
   /* The absolute floor, obtained by taking the limit numerically rather than
    * asserting it, if the capacity formula above were wrong, this would move. */
   function shannonFloorDb() {
@@ -155,6 +221,11 @@
     minEbN0dB: minEbN0dB,
     rateLimit: rateLimit,
     rateLimitDb: rateLimitDb,
+    biawgnCapacity: biawgnCapacity,
+    bandCapacity: bandCapacity,
+    bandCeiling: bandCeiling,
+    bandEnergyPerBit: bandEnergyPerBit,
+    binaryRateLimitDb: binaryRateLimitDb,
     shannonFloorDb: shannonFloorDb,
     erfc: erfc,
     qfunc: qfunc,

@@ -395,3 +395,8 @@ select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 }
 .on-air strong { font-weight: 650; }
 .on-air a { color: var(--accent); font-weight: 600; }
+
+/* "For the curious": detail a newcomer can skip, folded away. */
+details.curious { margin: 0.8rem 0; }
+details.curious > summary { cursor: pointer; color: #1c5d7a; font-weight: 600; }
+details.curious[open] > summary { margin-bottom: 0.5rem; }

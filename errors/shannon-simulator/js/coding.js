@@ -6,16 +6,21 @@
  * data point in a figure about theoretical limits would be a poor
  * advertisement for the series."
  *
- * Every point this file produces is COMPUTED rather than cited, which is
- * stricter than that, and avoids the sourcing problem entirely. The
- * Hamming figures come from enumerating all 128 error patterns through the
- * same decoder the Hamming Playground uses; the Reed-Solomon figures come from
- * the standard block-error expression for a t-error-correcting code.
+ * Every point chasePoints() produces is calculated or simulated here, which
+ * is stricter than that. The Hamming figures come from enumerating all 128
+ * error patterns through the same decoder the Hamming Playground uses; the
+ * Reed-Solomon figures come from the standard block-error expression for a
+ * t-error-correcting code; the stacked pair, the turbo code and FT8's LDPC
+ * code are simulated, and their curves are the generated files
+ * js/voyager-measured.js, js/turbo-measured.js and js/ft8-measured.js.
  *
- * Codes this project has NOT implemented, turbo, the Voyager concatenated
- * scheme, LDPC, appear nowhere. They are listed in js/main.js as gaps
- * awaiting a citable figure, deliberately, rather than being
- * placed by eye.
+ * The chase chart carries exactly one point that is not ours: Berrou,
+ * Glavieux and Thitimajshima's own turbo result of 1993, PUBLISHED_POINTS
+ * below. It is drawn as an amber square, labelled as published, and only at
+ * the error rate it was published for, so it cannot be mistaken for one of
+ * this project's points. The PUBLISHED table further down is different: it
+ * holds published figures for codes this project also calculates, kept only
+ * as a check on the calculation, and none of it is plotted.
  */
 (function (root) {
   'use strict';
@@ -263,9 +268,11 @@
    *       nearest is the UMTS turbo code, also 8-state and rate 1/3, at
    *       block 640 with 10 iterations of log-MAP: 1.235 dB (Valenti and
    *       Sun, 2001, table I). Block 5114 with 14 iterations reaches 0.417.
-   *       Ours at 1.23 dB is therefore plausible and a little conservative
-   *       for its block length. The measured curve is also noisy near 1e-5,
-   *       so the crossing is good to perhaps 0.2 dB.
+   *       Ours at 1.15 dB is therefore plausible for its block length. Until
+   *       6 December it was 1.23 dB from 5000 frames a point, a curve that
+   *       was not even monotone near 1e-5 (the crossing rested on 16 bit
+   *       errors). Rerun at 48,000 frames a point from 0.9 dB up, resampling
+   *       the chunks puts 90% of crossings between 1.10 and 1.17 dB.
    *   FT8 LDPC(174,91)       no published BPSK curve exists for this code.
    *       The published FT8 thresholds are for the complete mode, 8-GFSK
    *       detected noncoherently with sync overhead, as SNR in 2500 Hz:
@@ -286,6 +293,20 @@
       source: 'CCSDS 130.1-G-3, figure 6-7, interleaving depth 5' }
   };
 
+  /* The one published point on the chase chart. Berrou, Glavieux and
+   * Thitimajshima, ICC '93: rate 1/2, a 65,536-bit interleaver, one bit
+   * error in 100,000 at 0.7 dB. */
+  var PUBLISHED_POINTS = [
+    { name: 'Turbo, Berrou 1993', label: 'Turbo, Berrou’s 65,536 bits · 1993 (published)',
+      year: 1993, rate: 1 / 2, ebn0: 0.7, target: 1e-5, blockLength: 65536,
+      source: 'Berrou, Glavieux and Thitimajshima, ICC ’93, vol 2, pp 1064-1070' }
+  ];
+  function publishedPointsAt(target) {
+    return PUBLISHED_POINTS.filter(function (p) {
+      return Math.abs(Math.log10(target) - Math.log10(p.target)) < 1e-9;
+    });
+  }
+
   function publishedFor(name, target) {
     var p = PUBLISHED[name];
     if (!p) return null;
@@ -296,7 +317,7 @@
   /* ---- The chase ----------------------------------------------------------
    * Only codes this project has implemented and verified. Each is plotted at
    * its code rate and compared with the Shannon limit for that rate
-   * (Channel.rateLimitDb). `label` is what the figure prints where the name
+   * (Channel.binaryRateLimitDb, the limit for binary symbols). `label` is what the figure prints where the name
    * would mean nothing to a reader of the articles; `place` puts the label
    * where it does not run into a neighbour.
    */
@@ -312,28 +333,33 @@
     });
 
     pts.push({
-      name: 'Hamming(7,4)', year: 1950, rate: 4 / 7,
+      name: 'Hamming(7,4)', label: 'Hamming, seven bits', year: 1950, rate: 4 / 7,
       place: { anchor: 'start', dy: -3 },
       ebn0: requiredEbN0(hammingBer, target),
       note: 'corrects one error, miscorrects every two'
     });
 
     pts.push({
-      name: 'Extended Hamming(8,4)', label: 'Hamming(8,4)', year: 1950, rate: 4 / 8,
+      /* Off the chart (extra): it counts only the errors that get through and
+       * drops the codewords it refuses, a more favourable basis than the rest.
+       * Kept in the list for the published-figures comparison. */
+      name: 'Extended Hamming(8,4)', label: 'Hamming(8,4)', year: 1950, rate: 4 / 8, extra: true,
       place: { anchor: 'start', dy: 17 },
       ebn0: requiredEbN0(function (x) { return extendedHamming(x).ber; }, target),
       note: 'SECDED, corrects one, detects two'
     });
 
     pts.push({
-      name: 'RS(255,223)', label: 'Reed-Solomon', year: 1960, rate: 223 / 255,
-      place: { anchor: 'end', dy: 13 },
+      name: 'RS(255,223)', label: 'Reed-Solomon (Voyager’s, 255 bytes)', year: 1960, rate: 223 / 255,
+      /* Right of the point: to its left the label would cross the limit line,
+       * which now bends right at high rates. */
+      place: { anchor: 'start', dy: 5 },
       ebn0: requiredEbN0(function (x) { return rsBer(x, 255, 223, 8); }, target),
       note: 'the Voyager outer code, 16 symbol errors per block'
     });
 
     pts.push({
-      name: 'RS(255,239)', label: 'RS(255,239)', year: 1960, rate: 239 / 255,
+      name: 'RS(255,239)', label: 'RS(255,239)', year: 1960, rate: 239 / 255, extra: true,
       place: { anchor: 'end', dy: -3 },
       ebn0: requiredEbN0(function (x) { return rsBer(x, 255, 239, 8); }, target),
       note: 'common in telecoms'
@@ -361,7 +387,8 @@
     var turbo = turboCrossing(target);
     if (turbo !== null) {
       pts.push({
-        name: 'Turbo, block ' + EC.TurboMeasured.blockLength, label: 'Turbo code', year: 1993,
+        name: 'Turbo, block ' + EC.TurboMeasured.blockLength,
+        label: 'Turbo, block of ' + EC.TurboMeasured.blockLength + ' bits', year: 1993,
         rate: EC.TurboMeasured.rate, ebn0: turbo, measured: true,
         note: 'two 8-state RSC encoders, ' + EC.TurboMeasured.iterations +
               ' iterations of log-MAP'
@@ -377,7 +404,7 @@
          * implements and measures, arrived with WSJT-X 2.0 in December 2018
          * and is not backward compatible with it. Dating this point 2017
          * attaches the wrong parameters to the wrong year. */
-        name: 'FT8 LDPC(174,91)', label: 'FT8’s code', year: 2018, rate: EC.FT8Measured.rate,
+        name: 'FT8 LDPC(174,91)', label: 'FT8’s present code', year: 2018, rate: EC.FT8Measured.rate,
         ebn0: ft8, measured: true,
         note: 'WSJT-X 2.0 protocol; measured, not cited, and conservative, ' +
               'since WSJT-X also has OSD'
@@ -403,6 +430,8 @@
     requiredEbN0: requiredEbN0,
     PUBLISHED: PUBLISHED,
     publishedFor: publishedFor,
+    PUBLISHED_POINTS: PUBLISHED_POINTS,
+    publishedPointsAt: publishedPointsAt,
     measuredCrossing: measuredCrossing,
     measuredFloor: measuredFloor,
     ft8Crossing: ft8Crossing,

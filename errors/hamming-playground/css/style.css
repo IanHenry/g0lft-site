@@ -353,10 +353,19 @@ select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .bitstring .pbit { color: var(--accent); font-weight: 700; }
 .bitstring .dbit { color: var(--ink); font-weight: 700; }
 
+/* Hamming's layout: each bit with its position, 1 to 7, above it. */
+.bitstring .bitcol {
+  display: inline-flex; flex-direction: column; align-items: center;
+  vertical-align: bottom; letter-spacing: 0; margin-right: 0.3em;
+}
+.bitstring .bitcol small {
+  font-size: 0.62rem; line-height: 1; color: var(--ink-soft); font-weight: 400;
+}
+
+/* The explanation after the codeword reads as ordinary prose, at body size:
+ * it was a run of tiny monospace that a newcomer skipped. */
 #codeword-readout span:last-child {
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.02em;
+  font-size: 0.95rem;
   color: var(--ink-soft);
 }
 
@@ -395,3 +404,8 @@ select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 }
 .on-air strong { font-weight: 650; }
 .on-air a { color: var(--accent); font-weight: 600; }
+
+/* "For the curious": detail a newcomer can skip, folded away. */
+details.curious { margin: 0.8rem 0; }
+details.curious > summary { cursor: pointer; color: #1c5d7a; font-weight: 600; }
+details.curious[open] > summary { margin-bottom: 0.5rem; }

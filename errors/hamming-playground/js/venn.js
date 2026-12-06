@@ -23,7 +23,11 @@
   var CIRCLE_WASH = ['#e3edf2', '#f6ecdd', '#ebe4f2'];
 
   var R = 78;      /* circle radius */
+  /* Circles A, B, C are shown as 1, 2 and 4, Hamming's values: the failing
+   * circles add up to the bad bit's position in his ordering. */
+  var NAMES = ['1', '2', '4'];
   var D = 46;      /* centre offset from the middle */
+  var DISC = 17;   /* radius of the disc that shows a bit */
 
   function geometry(cx, cy) {
     var s = Math.sqrt(3) / 2;
@@ -41,24 +45,27 @@
     }
 
     /* Singletons sit outward along their own axis; pairs sit opposite the
-     * circle they exclude; the triple sits at the centre. Factors 1.55 and 0.9
-     * keep each point inside exactly the right circles. */
+     * circle they exclude; the triple sits at the centre. With discs of radius
+     * DISC, factors 1.55 and 1.12 keep each WHOLE disc inside exactly the
+     * right circles: a pair disc clears the excluded rim by about 2.5 units
+     * and sits 12 units inside the other two. At 0.9 they straddled a rim. */
     return {
       centres: centres,
       regions: {
         A: out(0, 1.55), B: out(1, 1.55), C: out(2, 1.55),
-        BC: opposite(0, 0.9), AC: opposite(1, 0.9), AB: opposite(2, 0.9),
+        BC: opposite(0, 1.12), AC: opposite(1, 1.12), AB: opposite(2, 1.12),
         ABC: { x: cx, y: cy }
       }
     };
   }
 
   /* model: { word, ordering, labels, failing: [bool,bool,bool], flipped: {i:true},
-   *          located: index|null, onFlip: fn(i) } */
+   *          located: index|null, decoderFlip: index|-1, onFlip: fn(i) }
+   * flipped marks the bits that differ from what was sent. */
   function render(model, width) {
     var w = width || 420;
-    var h = 352;
-    var cy0 = h / 2 - 8;
+    var h = 392;               /* room for the key under the circles */
+    var cy0 = 352 / 2 - 8;
     var svg = Draw.svgRoot(w, h);
     var g = geometry(w / 2, cy0);
 
@@ -88,16 +95,16 @@
       var lx = c.x + ux * (R + 26);
       var ly = c.y + uy * (R + 26);
 
-      Draw.text(svg, 'ABC'[i], {
+      Draw.text(svg, 'circle ' + NAMES[i], {
         x: lx, y: ly + 5, 'text-anchor': 'middle',
-        'font-size': 15, 'font-weight': 700, fill: fails ? C.error : CIRCLE[i]
+        'font-size': 13, 'font-weight': 700, fill: fails ? C.error : CIRCLE[i]
       });
-      if (fails) {
-        Draw.text(svg, 'odd', {
-          x: lx, y: ly + 18, 'text-anchor': 'middle',
-          'font-size': 9, 'font-weight': 600, fill: C.error
-        });
-      }
+      /* Every circle says what it counted, even or odd, so the passing ones
+       * are stated too and not left to be inferred. */
+      Draw.text(svg, fails ? 'odd' : 'even', {
+        x: lx, y: ly + 18, 'text-anchor': 'middle',
+        'font-size': 9, 'font-weight': 600, fill: fails ? C.error : C.inkSoft
+      });
     });
 
     /* One disc per region, showing its bit. */
@@ -108,21 +115,38 @@
       var located = model.located === i;
       var value = model.word[i];
 
+      /* Red means damaged, always. The bit the decoder names gets a heavy
+       * black square frame, a different shape and weight from anything else
+       * on the diagram, so it never depends on telling red from green and
+       * never reads as "fine" when the decoder has named an undamaged bit. */
       var fill = C.paper, stroke = C.rule, ink = C.ink;
       if (flipped) { fill = C.errorWash; stroke = C.error; ink = C.error; }
-      if (located) { fill = C.goodWash; stroke = C.good; ink = C.good; }
 
       var node = Draw.el('g', null, svg);
+      /* After the correction is applied, the bit the decoder changed gets a
+       * dashed ring, so its flip is never mistaken for damage on the way. */
+      if (model.decoderFlip === i) {
+        Draw.el('circle', {
+          cx: p.x, cy: p.y, r: DISC + 5, fill: 'none', stroke: C.ink,
+          'stroke-width': 2, 'stroke-dasharray': '4 3'
+        }, node);
+      }
+      if (located) {
+        Draw.el('rect', {
+          x: p.x - DISC - 5, y: p.y - DISC - 5, width: 2 * DISC + 10, height: 2 * DISC + 10,
+          rx: 2, fill: 'none', stroke: C.ink, 'stroke-width': 3
+        }, node);
+      }
       Draw.el('circle', {
-        cx: p.x, cy: p.y, r: 19, fill: fill, stroke: stroke,
-        'stroke-width': (flipped || located) ? 2 : 1.2
+        cx: p.x, cy: p.y, r: DISC, fill: fill, stroke: stroke,
+        'stroke-width': flipped ? 2 : 1.2
       }, node);
       Draw.text(node, String(value), {
         x: p.x, y: p.y + 2, 'text-anchor': 'middle',
-        'font-family': MONO, 'font-size': 16, 'font-weight': 700, fill: ink
+        'font-family': MONO, 'font-size': 15, 'font-weight': 700, fill: ink
       });
       Draw.text(node, model.labels[i], {
-        x: p.x, y: p.y + 15, 'text-anchor': 'middle',
+        x: p.x, y: p.y + 13, 'text-anchor': 'middle',
         'font-size': 8, fill: C.inkSoft
       });
 
@@ -135,14 +159,21 @@
      * them. That is not a compromise in the drawing, it is what the bit is.
      * It checks everything, including itself. */
     if (model.extended) {
-      var ex = 40, ey = h - 44;
+      var ex = 40, ey = 352 - 44;
       var flipped = !!model.flipped[7];
       var located = model.located === 7;
       var fill = C.paper, stroke = C.rule, ink = C.ink;
       if (flipped) { fill = C.errorWash; stroke = C.error; ink = C.error; }
-      if (located) { fill = C.goodWash; stroke = C.good; ink = C.good; }
 
       var node8 = Draw.el('g', null, svg);
+      if (model.decoderFlip === 7) {
+        Draw.el('circle', { cx: ex, cy: ey, r: 24, fill: 'none', stroke: C.ink,
+          'stroke-width': 2, 'stroke-dasharray': '4 3' }, node8);
+      }
+      if (located) {
+        Draw.el('rect', { x: ex - 24, y: ey - 24, width: 48, height: 48, rx: 2,
+          fill: 'none', stroke: C.ink, 'stroke-width': 3 }, node8);
+      }
       Draw.el('circle', {
         cx: ex, cy: ey, r: 19, fill: fill, stroke: stroke,
         'stroke-width': (flipped || located) ? 2 : 1.2,
@@ -173,8 +204,35 @@
       }
     }
 
+    /* Key for the two marks, so a printed panel explains itself. */
+    var anyFlip = Object.keys(model.flipped).some(function (k) { return model.flipped[k]; });
+    var named = model.located !== null && model.located !== undefined && model.located >= 0;
+    var changed = model.decoderFlip !== undefined && model.decoderFlip !== null && model.decoderFlip >= 0;
+    if (anyFlip || named || changed) {
+      /* Under the circles, side by side, so the panel does not get wider. */
+      var kx = w / 2 - 130, ky = 372;
+      if (anyFlip) {
+        Draw.el('circle', { cx: kx, cy: ky, r: 7, fill: C.errorWash, stroke: C.error,
+          'stroke-width': 2 }, svg);
+        Draw.text(svg, changed ? 'differs from what was sent' : 'flipped on the way',
+          { x: kx + 14, y: ky + 4, 'font-size': 10, fill: C.inkSoft });
+        kx += changed ? 160 : 140;
+      }
+      if (changed) {
+        Draw.el('circle', { cx: kx, cy: ky, r: 8, fill: 'none', stroke: C.ink,
+          'stroke-width': 2, 'stroke-dasharray': '4 3' }, svg);
+        Draw.text(svg, 'changed by the decoder', { x: kx + 14, y: ky + 4, 'font-size': 10, fill: C.inkSoft });
+        kx += 150;
+      }
+      if (named) {
+        Draw.el('rect', { x: kx - 8, y: ky - 8, width: 16, height: 16, rx: 2,
+          fill: 'none', stroke: C.ink, 'stroke-width': 2.4 }, svg);
+        Draw.text(svg, 'named by the decoder', { x: kx + 14, y: ky + 4, 'font-size': 10, fill: C.inkSoft });
+      }
+    }
+
     return svg;
   }
 
-  EC.Venn = { render: render, CIRCLE: CIRCLE, CIRCLE_WASH: CIRCLE_WASH };
+  EC.Venn = { render: render, CIRCLE: CIRCLE, CIRCLE_WASH: CIRCLE_WASH, NAMES: NAMES };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

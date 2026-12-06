@@ -184,6 +184,16 @@ button:active { background: #e4eaee; }
 
 .radio input { accent-color: var(--accent); }
 
+/* A radio or checkbox label sitting directly in a control row reads as a
+ * sentence, not as the row's capitalised field label. */
+.control-row > label.radio {
+  font-size: 0.88rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  min-width: 0;
+}
+
 /* ---- figures ----------------------------------------------------------- */
 
 .figure-scroll { overflow-x: auto; padding: 0.25rem 0; }
@@ -245,3 +255,15 @@ button:active { background: #e4eaee; }
 }
 .on-air strong { font-weight: 650; }
 .on-air a { color: var(--accent); font-weight: 600; }
+
+/* "For the curious": the detail an experienced reader wants and a newcomer
+ * can skip, closed until asked for. */
+h3.curious {
+  margin: 1rem 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}

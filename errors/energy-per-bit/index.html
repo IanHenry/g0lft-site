@@ -40,8 +40,8 @@
     its transmissions decode. Two steps turn it into
     energy per bit. The first allows for the reference bandwidth being much
     wider than the signal. The second allows for how much of the signal goes
-    into each bit of message: its bandwidth multiplied by the seconds it spends
-    on each bit.
+    into each bit of message, which is its bandwidth multiplied by the seconds
+    it spends on each bit.
     Choose a mode, or change any of the four numbers to try one of your own.
   </p>
   <div class="control-row">
@@ -57,6 +57,7 @@
     <div class="control">
       <label for="bandwidth">Signal bandwidth, Hz</label>
       <input type="number" id="bandwidth" step="0.1" min="0.1" max="2500">
+      <span class="control-note">This one cancels out. It moves the split between the two steps and leaves the answer alone.</span>
     </div>
     <div class="control">
       <label for="seconds">Transmission, seconds</label>
@@ -72,9 +73,13 @@
   <p class="catches">
     The signal’s own bandwidth divides out of the sum, so the answer is the
     same whatever you enter for it. It is here because it splits the
-    conversion into two parts that are easy to picture. In full: energy per
-    bit, in dB, is the threshold plus ten times the logarithm of 2500 times the
-    seconds, divided by the message bits.
+    conversion into two parts that are easy to picture. In full, multiply
+    2500 by the seconds, divide by the message bits, turn the answer into
+    decibels and add the threshold. For FT8 that is (2500 × 12.64) ÷ 77 = 410,
+    which is 26.1 dB, and −20.8 + 26.1 = +5.3 dB. Turning a ratio into
+    decibels means ten times its logarithm, so a ratio of 10 is 10 dB, 100 is
+    20 dB and 1000 is 30 dB. A ratio of 410 is between the last two, at
+    26.1 dB.
   </p>
 </section>
 
@@ -85,9 +90,28 @@
     eight thresholds as energy per bit. They span fifteen decibels as
     published and three as energy per bit.
   </p>
+  <p class="hint">
+    The chart draws two scales on one set of lines. Both are in decibels and
+    the numbers down the right apply to both columns, but each column
+    measures something different. The left column is the signal against the
+    noise in 2500 Hz. The right column is the energy in each bit of message
+    against the noise in 1 Hz. A line joins each mode’s two figures.
+  </p>
   <div class="figure-scroll"><div id="slope-figure"></div></div>
   <div class="verdict ok" id="slope-verdict"></div>
   <div class="figure-scroll"><div id="mode-table"></div></div>
+  <details class="sum">
+    <summary>for the curious: the codes by name</summary>
+    <p>
+      FT4 and FT8 use the low-density parity-check code LDPC (174,91), the one
+      in the FT8 Explorer. JT65A uses Reed-Solomon (63,12), from part two. JT9A
+      and WSPR use a convolutional code of constraint length 32 at rate 1/2.
+      Q65-60A uses a Q-ary repeat-accumulate code (63,13). FST4-60 and
+      FST4W-120 use LDPC (240,101) and LDPC (240,74). The tones are sent by
+      frequency shift keying, FSK, smoothed as GFSK in FT4, FT8, FST4 and
+      FST4W.
+    </p>
+  </details>
 </section>
 
 <section class="panel" id="panel-time">
@@ -95,7 +119,7 @@
   <p class="hint">
     Each mode placed by how long it spends on the air for each bit of message,
     and by its threshold. The line shows what time alone would buy, starting
-    from FT8: ten times longer on each bit is worth 10 dB.
+    from FT8. Ten times longer on each bit is worth 10 dB.
   </p>
   <div class="figure-scroll"><div id="time-figure"></div></div>
   <div class="verdict ok" id="time-verdict"></div>
@@ -111,14 +135,21 @@
   <h2>4. Where the numbers come from</h2>
   <p>
     Every threshold, bandwidth and duration on this page is from the table of
-    slow modes in the <em>WSJT-X User Guide</em>, version 2.7.0, and the
-    message lengths are from the same guide’s descriptions of each protocol.
-    Nothing here was measured for this page. The guide defines each threshold
-    as the signal-to-noise ratio above which the chance of a decode is 50% or
-    more. It gives FT8’s as −21 dB, and FT8’s 12.64 seconds is its 79 symbols
-    at 6.25 per second. The paper that describes the protocol gives −20.8 dB, which is
-    +5.3 dB of energy per bit: Franke, Somerville and Taylor, ‘The FT4 and FT8
-    communication protocols’, <em>QEX</em>, July/August 2020.
+    slow modes in the <em>WSJT-X User Guide</em>, version 2.7.0, with two
+    exceptions, both for FT8. The message lengths are from the same guide’s
+    descriptions of each protocol. Nothing here was measured for this page.
+    The guide defines each threshold as the signal-to-noise ratio above which
+    the chance of a decode is 50% or more.
+  </p>
+  <p>
+    The first exception is FT8’s duration. The guide gives it as 12.6
+    seconds, and this page uses 12.64 seconds, which is its 79 symbols at
+    6.25 a second. The second is FT8’s threshold. The guide gives it as
+    −21 dB, and the paper that describes the protocol gives −20.8 dB, which is
+    +5.3 dB of energy per bit (Franke, Somerville and Taylor, ‘The FT4 and FT8
+    communication protocols’, <em>QEX</em>, July/August 2020, table 5). This
+    page uses the paper’s figure, as the article does. The guide’s −21 dB
+    gives +5.1 dB.
   </p>
   <p>
     The FT4 and FT8 figures are for a steady signal in white noise, and the
@@ -127,7 +158,7 @@
     need the steadiest paths. The floor of −1.59 dB is Shannon’s limit on
     energy per bit for decoding nearly every time. A threshold where half the
     transmissions decode is an easier test, so read the distance above the
-    floor as a guide and not an exact figure. The
+    floor as a rough guide. The
     <a href="../shannon-simulator/">Shannon Channel Simulator</a> works it out.
   </p>
 </section>
