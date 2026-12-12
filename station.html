@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="The radios, receivers and Raspberry Pis at G0LFT, and what each of them is for.">
 
-<title>My Station</title>
+<title>My station</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -154,7 +155,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">My Station</h1></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">My station</h1></header>
 
 <header id="title-block-header">
 
@@ -162,20 +163,138 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="station" class="level1">
-<h1>Station</h1>
-<p>I operate HF, VHF, and UHF using a mixture of fixed, mobile, and portable equipment, with a particular focus on digital modes and SDR-based systems.</p>
-<p>My current setup includes:</p>
+<section id="my-station" class="level1">
+<h1>My station</h1>
+<p>I spend more time finding out how things work than chasing contacts, and the shack shows it. There are ordinary radios, receivers that hand over the signal before any radio has turned it into sound, and a row of small computers that run all day.</p>
+<p>I was first licensed in 2025, so none of this is the work of a lifetime. GB7CAM started with a £20 Raspberry Pi and a £10 handheld.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/shack.jpg" class="img-fluid figure-img" alt="A two shelf radio bench with several transceivers, a large FlexRadio, a curved screen showing a waterfall, handhelds on chargers and a laptop"></p>
+<figcaption>The shack in 2026. On the middle shelf are the Icom IC-705 and IC-7100, a Yaesu mobile and the Yaesu FT-710. Below them, next to the FlexRadio 8400, is GB7CAM: the small blue NinoTNC on top of the Tait radio, with its power supply underneath. The white keyboard on the left is the Raspberry Pi 400 that runs it, and the Kenwood handheld on the top shelf is the £10 one it started with. The screen shows 20 metres.</figcaption>
+</figure>
+</div>
+<section id="what-runs-all-day" class="level2">
+<h2 class="anchored" data-anchor-id="what-runs-all-day">What runs all day</h2>
+<p>These are the parts other people connect to, or that carry on when I’m out.</p>
 <ul>
-<li>HF base and portable operation (including POTA)</li>
-<li>VHF/UHF FM and digital voice, in the shack and mobile</li>
-<li>Homebrew and commercial SDR receivers</li>
-<li>Raspberry Pi–based packet and digital voice infrastructure</li>
+<li><strong><a href="./projects/gb7cam.html">GB7CAM</a></strong>, a packet node on 144.950 MHz. People leave mail on it, chat on it, and watch its DX cluster, a live list of who is being heard where. It’s a Raspberry Pi 400, a NinoTNC, which turns packets into sound, a Tait 2000, a radio built for commercial use, and a Diamond X50 antenna.</li>
+<li><strong>Four computer networks run by amateurs.</strong> GB7CAM is on all of them, and <a href="./thinking-posts/2026-09-06-four-networks-one-prefix/2026-09-06-four-networks-one-prefix.html">Four networks, one prefix</a> explains how they fit together.</li>
+<li><strong><a href="./projects/mmdvm-hotspot.html">A digital voice hotspot</a></strong>, for DMR and Fusion.</li>
+<li><strong><a href="./signals/meshcore-lora/index.html">A MeshCore node</a></strong>, passing text messages over LoRa.</li>
+<li><strong><a href="./signals/satellites-tinygs/index.html">A TinyGS ground station</a></strong>, which listens for small satellites.</li>
+<li><strong>MQTT</strong>, a small message service that ties it together. One Pi collects what the radios and nodes are doing, and things like the <a href="./guides-posts/2026-12-05-on-air-sign/2026-12-05-on-air-sign.html">ON AIR sign</a> listen to it.</li>
 </ul>
-<p>Several of these have grown into projects in their own right: the <a href="./projects/gb7cam.html">GB7CAM packet node</a>, my <a href="./projects/mmdvm-hotspot.html">MMDVM digital voice hotspot</a>, a <a href="./projects/raspberry-pi-sdr.html">Raspberry Pi IQ visualiser</a>, and the <a href="./projects/radio-memory-builder.html">memory-channel builder</a> that programmes my Yaesu radios.</p>
-<p>I periodically update this page as my setup evolves.</p>
+<div class="quarto-layout-panel" data-layout="[34,66]">
+<div class="quarto-layout-row quarto-layout-valign-top">
+<div class="quarto-layout-cell" style="flex-basis: 34.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/hotspot-photo.jpg" class="img-fluid figure-img" alt="A Raspberry Pi in a clear case with a green radio board, two short antennas and a small screen that says Fusion"></p>
+<figcaption>The hotspot, waiting for a Fusion signal</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 66.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/tinygs-photo.jpg" class="img-fluid figure-img" alt="A small white circuit board whose screen reads Norby-2, LoRa at 436.5 megahertz"></p>
+<figcaption>The TinyGS board, listening for a satellite called Norby-2</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/onair-photo.jpg" class="img-fluid figure-img" alt="A black sign lit in blue with the G0LFT logo and the words ON AIR"></p>
+<figcaption>The ON AIR sign</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="radios" class="level2">
+<h2 class="anchored" data-anchor-id="radios">Radios</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Radio</th>
+<th style="text-align: left;">What I use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>FlexRadio 8400</strong></td>
+<td style="text-align: left;">HF. It samples the band directly and hands the raw data to my own software. It has its own tuner built in</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Yaesu FT-710</strong></td>
+<td style="text-align: left;">HF, with a mAT-30 tuner. It’s also the next step for GB7CAM, which I want to put on HF as well</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Icom IC-705 and IC-7100</strong></td>
+<td style="text-align: left;">Both cover HF to 70 cm, and both can hand their signal to a computer over USB, which makes them good for experiments</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Yaesu FTM-200DE</strong></td>
+<td style="text-align: left;">FM and Fusion in the shack</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Yaesu FTM-310</strong></td>
+<td style="text-align: left;">FM and Fusion in the car</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Yaesu FT5D</strong></td>
+<td style="text-align: left;">The handheld I use with the hotspot</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="receivers-and-test-gear" class="level2">
+<h2 class="anchored" data-anchor-id="receivers-and-test-gear">Receivers and test gear</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kit</th>
+<th style="text-align: left;">What I use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>SDRplay RSPdx-R2</strong></td>
+<td style="text-align: left;">Several of the <a href="./signals.html">signals on this site</a> were recorded on it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>RTL-SDR</strong></td>
+<td style="text-align: left;">Inside the <a href="./projects/raspberry-pi-sdr.html">Raspberry Pi SDR</a> I take to talks</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>LibreSDR</strong></td>
+<td style="text-align: left;">Making known signals on the bench and checking what comes back</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Raspberry Pi Pico 2</strong></td>
+<td style="text-align: left;">Generating I and Q, to see what a receiver’s faults look like</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-ive-written-to-go-with-it" class="level2">
+<h2 class="anchored" data-anchor-id="what-ive-written-to-go-with-it">What I’ve written to go with it</h2>
+<ul>
+<li><a href="./apps/signal-explorer/index.html">Signal Explorer</a>, a radio simulator in the browser</li>
+<li><a href="./projects/radio-memory-builder.html">A memory channel builder</a> for the Yaesus</li>
+<li><a href="./projects.html">The other projects</a></li>
+</ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

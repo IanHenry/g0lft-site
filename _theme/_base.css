@@ -395,3 +395,30 @@ main .quarto-post p, main .quarto-grid-item p { max-width: none; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Signal map (Projects page) ---------- */
+.signal-map { background: #0d0517; color: #fff; border-radius: 8px; padding: 0.6rem 1.25rem; margin: 1.75rem 0 0.9rem; }
+.sig { position: relative; display: grid; grid-template-columns: 7.2rem minmax(0, 17rem) minmax(0, 1fr); gap: 0.35rem 1.4rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid #33214a; }
+.sig:first-child { border-top: 0; }
+.sig-f { font-weight: 650; font-stretch: 84%; font-variation-settings: "wdth" 84; white-space: nowrap; }
+.sig-t strong { display: block; font-size: 1.1rem; line-height: 1.3; }
+.sig-t span { display: block; font-size: 0.92rem; line-height: 1.4; color: #cfc3dd; }
+.sig-t b { color: #ffc9a6; font-weight: 600; }
+.sig-t a { color: #fff; }
+.sig-t a::after { content: ""; position: absolute; inset: 0; }
+.sig:has(a):hover { background: #1a0c2b; }
+.sig-i { position: relative; }
+.sig-i img { display: block; width: 100%; height: 5.2rem; object-fit: fill; border-radius: 4px; }
+
+.sig-i em { position: absolute; right: 0.5rem; top: 0.4rem; font-style: normal; font-size: 0.85rem; line-height: 1.3; background: #0d0517; color: #fff; padding: 0.1rem 0.5rem; border-radius: 4px; }
+.signal-note { color: var(--ink-soft); font-size: 0.95rem; }
+@media (max-width: 760px) {
+  .sig { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .sig-f { color: #ffc9a6; }
+  .sig-i img { height: 3.8rem; margin-top: 0.4rem; }
+}
+
+/* ---------- Signal pages ---------- */
+.sig-clip { margin: 1.5rem 0 2rem; }
+.sig-clip video { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); background: #fff; }
+@media (min-width: 900px) { .sig-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
