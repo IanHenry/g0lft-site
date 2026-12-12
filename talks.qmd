@@ -18,25 +18,26 @@ before you decide. It runs for about 43 minutes.
 
 ::: {.tool-grid .sig-cards}
 ::: {.tool}
-### How FT8 reads what you can't hear
-
-FT8 pulls messages out of a band that sounds dead. DNA sequencing has the same
-problem, and the two fields found the same answers.
-
-**Length:** about 40 minutes, then questions \
-**For:** anybody. No biology and no maths \
-**Needs:** a screen
-:::
-
-::: {.tool}
 ### What your SDR really sees
 
 A wave is the shadow of something turning. Once you've seen that, you can look at a
-screen and name what's on it.
+screen and name what's on it. I gave it at the Convention as *Making the invisible
+visible*, and people have asked for it at their clubs since.
 
 **Length:** about 35 minutes, then questions \
 **For:** anybody curious about what's on an SDR screen \
 **Needs:** a screen. I bring signals off the air where I can
+:::
+
+::: {.tool}
+### How FT8 reads what you can't hear
+
+FT8 pulls messages out of a band that sounds dead. DNA sequencing has the same
+problem, and the two fields got to many of the same answers separately.
+
+**Length:** about 40 minutes, then questions \
+**For:** anybody. No biology and no maths \
+**Needs:** a screen
 :::
 
 ::: {.tool}
@@ -91,8 +92,7 @@ The Convention talks are listed in the
 FT8 routinely decodes stations at signal-to-noise ratios as low as −24 dB, on
 bands that sound completely dead. My day job is with DNA sequencing systems,
 which face a strikingly similar problem: reading billions of individually
-minute, noise-swamped molecular signals at better than 99.9% accuracy. The two
-fields arrived independently at the same engineering answers, namely structured
+minute, noise-swamped molecular signals at better than 99.9% accuracy. The two fields arrived independently at the same engineering answers, namely structured
 message formats, precise timing synchronisation, strong error correction, and
 quality metrics.
 

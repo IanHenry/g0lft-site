@@ -12,21 +12,22 @@ page-layout: full
 
 # Learn
 
-[Free material for anyone with a new licence, working towards one, or wanting to understand what their radio is really doing.]{.lede}
+[Free material for new licence holders, anyone working towards a licence, and anyone who wants to know what their radio is really doing.]{.lede}
 
-::: {.tool-grid}
+::: {.tool-grid .learn-cards}
 ::: {.tool}
 ### Just passed Foundation?
 
-[Find your local repeater](signals/fm-repeater/index.qmd) and see what it looks like.
-You can do it tonight in a web browser. Then carry on with the
-[Intermediate course](https://course.g0lft.org/book/intermediate).
+Read [making contacts on the air](https://course.g0lft.org/book/foundation/8-operating), then
+see [what a repeater looks like](signals/fm-repeater/index.qmd).
+
+[On to Intermediate](https://course.g0lft.org/book/intermediate)
 :::
 
 ::: {.tool}
 ### The licence course
 
-A free amateur radio training course, with the Bench Test pages alongside it.
+Foundation, Intermediate and Full, with live diagrams along the way.
 
 [course.g0lft.org](https://course.g0lft.org)
 :::
@@ -34,29 +35,35 @@ A free amateur radio training course, with the Bench Test pages alongside it.
 ::: {.tool}
 ### Bench Test
 
-Interactive pages for the technical part of the syllabus. Move a component
-value and the page solves the circuit again.
+Circuits from the syllabus. Move a component value and the page works them out again.
 
 [bench.g0lft.org](https://bench.g0lft.org)
 :::
 
 ::: {.tool}
+### Signals off the air
+
+Ten signals from my station, each on a waterfall and an I/Q plot, with how to try it yourself.
+
+[See the ten signals](signals.qmd)
+:::
+
+::: {.tool}
+### I and Q in pictures
+
+A wave is the shadow of something turning. Everything on an SDR screen follows from that.
+
+[Watch the shadows move](thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd)
+:::
+
+::: {.tool}
 ### Signal Explorer
 
-A radio simulator you can watch and hear, with nothing to install and no radio
-needed.
+Make a signal, add noise and hear it fall apart. Nothing to install and no radio needed.
 
 [Open Signal Explorer](apps/signal-explorer/index.qmd)
 :::
 :::
-
-## Signals off the air
-
-Ten signals from my station, from aircraft to Morse. Each one is shown on a
-waterfall and an I/Q plot together, with what you need to try it yourself. Most
-have something to look at with only a web browser.
-
-[See the ten signals](signals.qmd){.more-link}
 
 ## Guides
 

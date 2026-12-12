@@ -6,7 +6,10 @@ date-modified: 2026-12-05
 author: "Ian Henry, G0LFT"
 categories: [SDR, IQ, DSP, Teaching]
 description: "A wave is the shadow of something rotating. From that one picture: what I and Q are, why every modern radio uses them, and why each mode draws a shape of its own."
-image: ./images/shapes.svg
+image: ./images/shapes.png
+resources:
+  - images/film-*.mp4
+  - images/film-*.jpg
 format:
   html:
     toc: true
@@ -24,7 +27,7 @@ everything you see and hear is worked out from them: the waterfall, the audio,
 the decoded text. This post builds them up from one picture, with very little
 mathematics.
 
-The figures on this page are drawings and simulations I made for the post. For
+The moving shadows are from my Convention talk, and the other figures are drawings and simulations I made for the post. For
 real signals off the air, see
 [broadcast FM](../2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.qmd) and
 [an FM repeater](../2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.qmd),
@@ -40,17 +43,24 @@ shadow slides out, comes back through the middle, goes out the other side and
 comes back again. Plot where the shadow is as time passes and you have drawn a
 sine wave.
 
-![An arrow turning at a steady rate, and the shadow of its tip plotted against time.](images/shadow.svg)
+```{=html}
+<figure class="figure film" style="max-width:300px"><video src="images/film-shadow.mp4" poster="images/film-shadow.jpg" width="352" height="598" autoplay loop muted playsinline controls aria-label="An arrow turning, its shadow sliding from side to side, and the wave the shadow draws"></video><figcaption>An arrow turning at a steady rate. Its shadow slides from side to side, and draws a wave as time passes.</figcaption></figure>
+```
 
 So the wave is what you get when you look at a rotation from one side. The arrow
 has a name, a phasor, but the picture matters more than the word.
 
 ## One shadow is not enough
 
-Here is the catch. Turn the arrow the other way and the shadow does exactly the
-same thing.
+Here is the catch. I've hidden the arrow, so all you have is its shadow. Which way is
+it turning, clockwise or anticlockwise?
 
-![Two arrows turning opposite ways throw the same shadow.](images/ambiguity.svg)
+```{=html}
+<figure class="figure film" style="max-width:300px"><video src="images/film-guess.mp4" poster="images/film-guess.jpg" width="352" height="598" autoplay loop muted playsinline controls aria-label="The same moving shadow with the arrow hidden behind a question mark"></video><figcaption>Make your guess before you look.</figcaption><details><summary>Show me the arrow</summary><video src="images/film-both.mp4" poster="images/film-both.jpg" width="764" height="642" autoplay loop muted playsinline controls aria-label="Two arrows turning opposite ways above the same moving shadow"></video><p>It could be either. One arrow goes anticlockwise and the other clockwise, and the shadows never differ.</p></details></figure>
+```
+
+You may have seen this with a propeller, edge on. The tips go up and down, and you
+can't say which way it's spinning until you walk round to the front.
 
 From the shadow alone you cannot tell which way the arrow is turning. In radio
 that direction matters: it is the difference between upper and lower sideband. A
@@ -65,6 +75,10 @@ cannot tell you its direction because it contains both.
 
 The answer is to look from two directions, ninety degrees apart. Keep the first
 shadow and add a second one, on a wall at right angles to the floor.
+
+```{=html}
+<figure class="figure film" style="max-width:620px"><video src="images/film-second.mp4" poster="images/film-second.jpg" width="1200" height="674" autoplay loop muted playsinline controls aria-label="One turning arrow with a shadow below it and a second shadow beside it, each drawing its own wave"></video><figcaption>The same arrow with two shadows, one below and one at the side.</figcaption></figure>
+```
 
 ![One arrow with two shadows. Turning anticlockwise and clockwise, the first shadow is the same and the second is upside down.](images/second-shadow.svg)
 
@@ -198,6 +212,10 @@ To do it with your own receiver:
   an SDRconnect plug-in for IQ plots without the GNU Radio learning curve
 - [sdrplay-gnuradio-examples](https://github.com/IanHenry/sdrplay-gnuradio-examples),
   GNU Radio flow graphs for capturing IQ from an SDRplay
+
+Other people explain I and Q with two views of something turning, and they're worth reading
+too. Mikael Kuisma uses [a corkscrew](https://www.pe0sat.vgnet.nl/sdr/iq-data-explained/), and Walla Walla
+University uses [a propeller](https://fweb.wallawalla.edu/~frohro/ClassHandouts/Electronics/Notebooks/IQ_Signals.html).
 
 The same ground is covered in print in *Seeing signals: I and Q from first
 principles*, in RadCom for September 2026. The article and the talks are listed

@@ -88,6 +88,6 @@ So 97% is a real number, measured the way I should have measured the first one, 
 
 Collect the real data first. The model was never the hard part; a small network that trains in six minutes did this. The three weeks went on finding and labelling signals, and on the three faults above, each of which I found only because I looked at the examples instead of the accuracy. If there's one habit to take away it's that one. Before you trust a number, print a grid of what the model is being fed, and listen to one of them.
 
-I'm planning to release the recordings and labels, as IQ and mode labels only, because as far as I can find there isn't a labelled real-HF dataset in the open and everyone trying this is building their own from nothing. The code and a fuller write-up will follow. If you have a receiver that can produce IQ and fancy adding to it, get in touch.
+I'm planning to release the recordings and labels, as IQ and mode labels only, because I haven't found a labelled set of these modes, recorded on real HF, in the open. The closest published work I know of is [Stefan Scholl's](https://arxiv.org/abs/2504.05455), which was tested on hours of real shortwave recordings. The code and a fuller write-up will follow. If you have a receiver that can produce IQ and fancy adding to it, get in touch.
 
 {{< include ../../_includes/_comments.md >}}

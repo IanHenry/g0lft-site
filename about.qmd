@@ -18,8 +18,8 @@ went.
 
 What got me was the signals. I'd watch FT8 read a station I couldn't hear at all
 and think, I know this problem. I work with DNA sequencing data, where you're also
-trying to read something faint through a lot of noise. The two fields found the
-same answers without ever talking to each other, and
+trying to read something faint through a lot of noise. The two fields got to
+many of the same answers separately, and
 [that became my first RadCom article](talks.qmd#understanding-ft8-through-dna-sequencing-parallels).
 
 So that's what this site is. I try to work out what's really going on, build

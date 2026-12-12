@@ -12,5 +12,5 @@ page-layout: full
 
 # Blog
 
-Welcome to my blog! Posts appear below.
+Stories about things I tried, and how they went.
 

@@ -22,7 +22,7 @@
   --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, Menlo, monospace;
   --page: 1160px;
-  --measure: 64ch;        /* about 70 characters of Archivo to the line */
+  --measure: 78ch;        /* fills the 800px reading column, so text does not stop short of the pictures */
 }
 
 /* ---------- Base ---------- */
@@ -64,8 +64,12 @@ h4 { font-size: 1.05rem; font-weight: 650; margin: 1.5rem 0 0.4rem; }
 /* The reading column: prose is held to a comfortable line, figures,
    tables and code may run wider. */
 main p, main li, main blockquote, main dl, main h1, main h2, main h3, main h4 { max-width: var(--measure); }
-main pre, main div.sourceCode { max-width: 78ch; }
-main .callout { max-width: 66ch; }
+main pre, main div.sourceCode { max-width: 88ch; }
+main .callout { max-width: var(--measure); }
+/* Pages that use the whole width carry wide pictures and grids, so their text runs further too */
+.page-layout-full { --measure: 98ch; }
+.page-layout-full main .lede p, .page-layout-full main .standfirst p, .page-layout-full main .lede { max-width: 86ch; }
+main .video-js { max-width: 100%; }
 main .callout p, main .callout li { max-width: none; }
 main li p { max-width: none; }
 /* a figure may use the whole column; only its caption is held to the line */
@@ -178,9 +182,9 @@ table { font-size: 0.98rem; }
   font-size: 1.24rem;
   line-height: 1.55;
   color: var(--ink-soft);
-  max-width: 56ch;
+  max-width: 72ch;
 }
-main .standfirst p, main .lede p { max-width: 56ch; margin: 0; }
+main .standfirst p, main .lede p { max-width: 72ch; margin: 0; }
 .standfirst { margin: 0 0 2.25rem; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
 .post-meta p { margin: 0; }
 
@@ -290,6 +294,18 @@ main .tool h3 { margin: 0 0 0.4rem; font-size: 1.25rem; }
 main .tool p { margin: 0 0 0.6rem; max-width: none; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; }
 main .tool p:last-child { margin-bottom: 0; }
 main .tool a { font-weight: 650; }
+/* Learn: six cards in even rows, each with its link on the bottom line */
+.learn-cards { margin: 1.6rem 0 2.5rem; }
+@media (min-width: 600px) and (max-width: 799px) { .learn-cards { grid-template-columns: repeat(2, 1fr); } }
+.learn-cards .tool { display: flex; flex-direction: column; }
+main .learn-cards .tool p:last-child { margin-top: auto; padding-top: 0.3rem; }
+
+/* The moving shadows */
+.film { margin: 1.5rem 0; }
+.film video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
+.film details { margin-top: 0.8rem; }
+.film summary { cursor: pointer; font-weight: 650; color: var(--blue-deep); }
+.film details video { margin-top: 0.8rem; }
 
 .split { display: grid; grid-template-columns: 1fr; gap: 3rem; }
 @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 4rem; } }

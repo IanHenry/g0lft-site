@@ -2,12 +2,10 @@
 title: "A Year of Listening"
 date: 2025-12-26
 categories: [Reflections, Learning, Radio Education]
-description: "Finding Structure, Curiosity and Understanding Through Amateur Radio"
+description: "In January I'd never heard of amateur radio. By December I had a Full licence."
 ---
 
-## 2025 - A Year of Listening:
-
-### Finding Structure, Curiosity and Understanding Through Amateur Radio
+# A Year of Listening
 
 At the beginning of this year, I was completely unaware of amateur radio.  I was recovering from illness and work was already proving more challenging than usual. I needed something mentally stimulating but not demanding, something absorbing, technical and quietly constructive.
 

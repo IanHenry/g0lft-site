@@ -3,6 +3,8 @@ title: "Seeing an FM Repeater in IQ Space"
 date: 2026-01-06
 categories: [SDR, IQ, Frequency Modulation, Narrowband FM, Repeaters, Signal Processing, Visualisation]
 description: "Exploring narrowband FM repeater behaviour using IQ plots"
+resources:
+  - images/dynamic_iq.mp4
 format:
   html:
     toc: true
@@ -85,11 +87,9 @@ ani.save("dynamic_iq.gif", dpi=80)
 ```
 </details>
 
-![Fading IQ points over the full capture showing the true dynamic shifts before, during, and after transmission of a short hourly timecode](images/dynamic_iq.gif){
-#fig-dynamic
-fig-align="left"
-width=60%
-}
+```{=html}
+<figure class="figure"><video src="images/dynamic_iq.mp4" autoplay loop muted playsinline controls style="width:min(100%,560px);height:auto" aria-label="Fading I/Q points over the full capture, before, during and after a short hourly time announcement"></video><figcaption>Fading I/Q points over the full capture, before, during and after a short hourly time announcement</figcaption></figure>
+```
 
 Animating the IQ samples reveals the structure much more clearly.
 

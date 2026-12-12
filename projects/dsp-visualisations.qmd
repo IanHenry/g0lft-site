@@ -1,61 +1,28 @@
 ---
 title: "DSP Visualisations"
-description: "Tools and writing that make IQ data and digital signal processing visible and intuitive."
+order: 5
+description: "I wanted to see I and Q move, and nothing I had would show me. So I built things that do."
 image: /images/iq-analyser.png
 status: "Ongoing"
 categories: [DSP, IQ, SDR, Teaching]
 ---
 
-## What it is
-
-A running effort to make the digital signal processing behind SDR *visible*:
-IQ constellations, spectra, and the way real signals actually behave, through
-small tools and explanatory writing. It includes a simple IQ visualisation
-plugin for SDRconnect, for people who want a quick feel for IQ without the GNU
-Radio learning curve, alongside step-by-step setup notes.
-
-### Signal Explorer
-
-The newest piece, and the one to try first: a
-[**radio simulator that runs in a browser**](../apps/signal-explorer/index.qmd), currently in
-beta. Pick a
-mode and it generates the signal from the theory up, showing the audio going
-in, I and Q against time, the constellation, the spectrum and a waterfall, all
-from the same samples so every view is the same instant. Sliders for tuning
-error, noise, gain and fading, and you can turn the sound on to hear both the
-audio going in and what comes back out of the receiver.
-
-It covers the analogue modes (AM, FM, SSB in both sidebands, double sideband)
-and the digital ones (CW, RTTY, FT8, BPSK through 8PSK, 16-QAM and 64-QAM).
-Each mode carries the sample rate, tuning and filtering of the flowgraph that
-made the matching capture, and says on the page where each number came from.
-Where a parameter is a standard value rather than a measured one, it says that
-too.
-
-Nothing in it was fitted to make a picture look right. The modulators are
-checked against closed-form results instead: FM sideband amplitudes against the
-Bessel functions, with the carrier vanishing at the zeros of J₀ exactly as it
-does on a bench; AM sidebands at half the modulation index; single sideband
-suppression; and a round trip in which the audio put in comes back out of a
-detector as the same waveform.
-
 ## Why I built it
 
-I care as much about *why* things work as *how*, and IQ and DSP concepts click
-far faster when you can see them move. These pieces are aimed at demystifying
-the theory rather than just listing procedures.
+I wanted to see I and Q move, and nothing I had would show me. So I built things that do.
 
-## Where it's up to
+The first was a small plugin that draws the I/Q plot beside SDRconnect. Then came a
+[Raspberry Pi receiver](raspberry-pi-sdr.qmd) I could take to a club and put on the table.
+The one to try first is [**Signal Explorer**](../apps/signal-explorer/index.qmd). Pick a
+mode and it makes the signal from the theory up, in your browser, and lets you spoil it
+with noise and bad tuning while you listen.
 
-- Setup guide for IQ visualisation with an SDRplay, using GNU Radio and
-  Radioconda, plus a lightweight SDRconnect plugin as a quick-start path.
-- Explorations of FM and repeater IQ.
-- The material became a full talk, *Making the invisible visible*, given to
-  CDARC in May 2026 and at the RSGB Convention in October 2026, and a
-  RadCom article, *Seeing signals: I and Q from first principles*, in September
-  2026.
-- A [purpose-built Raspberry Pi device](raspberry-pi-sdr.qmd) plots live IQ and
-  demodulates the same signal to audio for demonstrations.
+Nothing in it was adjusted to make a picture look right. I check it against the textbook
+answers: the FM carrier vanishes where the Bessel functions say it should, and audio put
+in one end comes back out of the other as the same waveform.
+
+It all ended up in a talk, *Making the invisible visible*, and a RadCom article, *Seeing
+signals*. Both are on the [Talks](../talks.qmd) page.
 
 ## Key links
 

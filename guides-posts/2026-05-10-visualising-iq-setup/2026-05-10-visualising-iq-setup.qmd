@@ -139,6 +139,12 @@ You can still adjust settings directly in SDRconnect and see the changes reflect
 
 I built this simple tool to give newcomers an easy starting point—enjoy exploring the signals!
 
+## What next
+
+[I and Q in pictures](../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd) explains what the plots are showing you, and
+[ten signals off the air](../../signals.qmd) shows what to look for. With no radio to hand,
+[Signal Explorer](../../apps/signal-explorer/index.qmd) draws the same shapes in your browser.
+
 ## Reader questions
 
 - [Can you combine ASK, FSK and PSK?](../../thinking-posts/2026-08-16-combining-ask-fsk-psk/2026-08-16-combining-ask-fsk-psk.qmd),

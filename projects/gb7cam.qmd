@@ -1,8 +1,9 @@
 ---
 title: "GB7CAM Packet Node"
+order: 1
 pagetitle: "GB7CAM: a packet radio node on a Raspberry Pi, Cambridge UK"
-description: "A licensed packet radio node and supporting web infrastructure for the Cambridge area."
-image: /images/GB7CAM_square_cropped.png
+description: "A radio mailbox for the Cambridge area. It started with a £20 Raspberry Pi and a £10 handheld."
+image: /images/gb7cam-photo.jpg
 status: "Live"
 categories: [Packet Radio, AX.25, LinBPQ, Infrastructure]
 ---
@@ -16,8 +17,7 @@ Underneath, it's a licensed
 [LinBPQ](https://www.cantab.net/users/john.wiseman/Documents/) node running on a
 Raspberry Pi, peering with other nodes across the UK packet network. Around the
 node I've built a set of web services covering live status, a network topology
-graph, activity trends and a searchable bulletin archive, plus a self-hosted
-[WhatsPac](http://whatspac.oarc.uk/) chat gateway.
+graph, activity trends and a searchable bulletin archive.
 
 Other people connect to it and link their own nodes to it, so I look after it: it's
 monitored, backed up, and better protected than it was against the ways it has
@@ -56,7 +56,6 @@ service rather than reading about it. It started with a £20 Raspberry Pi and a
 - [Network graph](https://gb7cam.org.uk/graph.html)
 - [Activity trends](https://gb7cam.org.uk/trends.html)
 - [Bulletins archive](https://gb7cam.org.uk/bulletins.html)
-- [WhatsPac gateway](https://whatspac.gb7cam.org.uk/) *(password-gated)*
 
 ## Related posts
 

@@ -1,5 +1,6 @@
 ---
 title: "MMDVM Digital Voice Hotspot"
+order: 6
 pagetitle: "My MMDVM hotspot on a Raspberry Pi 5"
 description: "A Raspberry Pi and MMDVM hat running WPSD, giving low-power access to the digital voice networks from home."
 status: "In daily use"
@@ -12,7 +13,8 @@ This little box on my desk lets a handheld talk to people all over the world, wi
 repeater in range. It's a **Raspberry Pi 5** with a **duplex MMDVM hat**, running
 [**WPSD**](https://w0chp.radio/wpsd/).
 
-If you're building your first, get a simplex board. It's cheaper and simpler, and on a
+This page is about mine. To set one up, follow the
+[WPSD manual](https://manual.wpsd.radio/get_started/), which is very good. If you're building your first, get a simplex board. It's cheaper and simpler, and on a
 Foundation licence it's the safe choice, because a box that sends back out by radio
 what it hears by radio counts as a repeater.
 

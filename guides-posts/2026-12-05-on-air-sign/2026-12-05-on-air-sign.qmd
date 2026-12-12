@@ -1,5 +1,7 @@
 ---
 title: "An ON AIR sign that listens to the shack"
+order: 4
+status: "In daily use"
 description: "A 3D-printed, two-colour ON AIR sign with a XIAO ESP32-S3 inside, driven by the FLEX-8400 over MQTT."
 author: "Ian Henry, G0LFT"
 date: "2026-12-05"

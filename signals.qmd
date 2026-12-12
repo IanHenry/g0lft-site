@@ -18,9 +18,8 @@ A waterfall is a picture of signals over time, and brighter means stronger. An
 I/Q plot shows the same signal as a moving dot. Its distance from the middle is
 the strength, and how fast it goes round shows how far off tune it is.
 
-**For tonight:** aircraft, MeshCore, TinyGS, the repeater, packet, APRS, FT8 and
-Morse all have something to look at with only a web browser. Digital voice needs a
-handheld, and broadcast FM needs a car or kitchen radio.
+Eight of them have something to look at with only a web browser. Digital voice needs a
+handheld, and broadcast FM needs a car or kitchen radio. You need no licence to listen.
 
 ```{=html}
 <div class="signal-map">
@@ -42,3 +41,6 @@ published definition of the signal and checked by decoding them.]{.signal-note}
 
 [Signal Explorer](apps/signal-explorer/index.qmd) is the other half of this: the
 same kinds of signal built from the theory, with sliders for noise and tuning.
+
+If you've heard something that isn't here, the
+[Signal Identification Wiki](https://www.sigidwiki.com/wiki/Database) has hundreds more.

@@ -6,6 +6,22 @@ page-layout: full
 include-in-header:
   text: |
     <link rel="stylesheet" href="/apps/signal-explorer/css/style.css?v=cd7a8d01">
+    <style>
+    /* On a phone the plot stays at the top of the screen while you move the sliders under it */
+    @media (max-width: 700px) {
+      #sx main { display: flex; flex-direction: column; }
+      #sx .grid { display: contents; }
+      #sx .grid .panel { order: 4; margin-bottom: .8rem; }
+      #sx .grid .panel.tall { order: 1; position: sticky; top: var(--sx-top, 0px); z-index: 4; margin-bottom: 0; box-shadow: 0 6px 12px -8px rgba(0,0,0,.35); }
+      #sx .panel.tall canvas { height: 250px; }
+      #sx .controls { order: 2; border-top: 0; margin-top: 0; }
+      #sx .controls .ctl-group:nth-of-type(3) { order: -2; }
+      #sx .controls .ctl-group:nth-of-type(2) { order: -1; }
+      #sx main > .note { order: 5; }
+      #sx .readout { order: 6; }
+      #sx .colophon { order: 7; }
+    }
+    </style>
 ---
 
 ```{=html}

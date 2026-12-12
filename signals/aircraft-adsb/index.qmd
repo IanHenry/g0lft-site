@@ -56,7 +56,7 @@ Nothing for the map. To receive it yourself, a USB receiver, often called a dong
 
 ## More on this site
 
-- [Raspberry Pi SDR](../../projects/raspberry-pi-sdr.qmd), a receiver you can build that draws this
+- [Raspberry Pi SDR](../../projects/raspberry-pi-sdr.qmd), the small receiver I built that draws this
 - [My talks](../../talks.qmd), the I/Q talk includes this recording
 - [What your SDR sees: I and Q in pictures](../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd), if the ring and the dot are new to you
 - Next down the dial: [MeshCore and LoRa](../meshcore-lora/index.qmd), 869.618 MHz

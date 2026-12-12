@@ -2,12 +2,14 @@
 description: "A packet node, a signal classifier, a hotspot and other things I've built."
 title: "Projects"
 listing:
-  contents: projects
-  sort: false
+  contents:
+    - projects
+    - guides-posts/2026-12-05-on-air-sign
+  sort: "order"
   type: grid
   grid-columns: 2
-  categories: true
-  fields: [image, title, description, status, categories]
+  categories: false
+  fields: [image, title, description, status]
   field-display-names:
     status: "Status"
 page-layout: full

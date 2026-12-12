@@ -1,6 +1,7 @@
 ---
 title: "AI Signal Classifier"
-description: "A machine-learning system that identifies amateur-radio modes from IQ, trained on real off-air recordings from public receivers."
+order: 2
+description: "Teaching a computer to look at a band and say what's on it, using real recordings from public receivers."
 image: /images/constellation.png
 status: "In progress"
 categories: [Machine Learning, SDR, Digital Modes, DSP]
@@ -8,8 +9,10 @@ categories: [Machine Learning, SDR, Digital Modes, DSP]
 
 ## What it is
 
-A machine-learning system that classifies amateur-radio modes directly from RF
-(IQ) data. The long-term aim is a pipeline that can look at a stretch of
+I'm teaching a computer to look at a band and say what's on it. The first version scored
+99% and was no use at all. The second one works on receivers it had never met.
+
+It works directly from the I/Q data. The long-term aim is a pipeline that can look at a stretch of
 spectrum, find the signals in it, identify each mode, and decode what it can:
 **capture → detect → identify → decode → annotate**.
 

@@ -34,7 +34,7 @@ A repeater is a station on high ground that sends out again what it hears, so a 
 ::: {.tool}
 ### Start here
 
-Look up a repeater on [ukrepeater.net](https://ukrepeater.net/repeaterlist.html), tune to it on [Hack Green](http://hackgreensdr.org:8902/), and watch the line when somebody speaks.
+Open [Hack Green](http://hackgreensdr.org:8902/) and look for a repeater near Cheshire. Watch the line when somebody speaks. To hear one near you, find it on [ukrepeater.net](https://ukrepeater.net/repeaterlist.html) and use your handheld.
 :::
 
 ::: {.tool}

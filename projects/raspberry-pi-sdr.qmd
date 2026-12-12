@@ -1,5 +1,6 @@
 ---
 title: "Raspberry Pi SDR"
+order: 3
 description: "A self-contained, off-the-shelf device that shows IQ data live on a touchscreen and lets you listen to what you're looking at."
 image: /images/pi-sdr-build.jpg
 status: "Built and working"

@@ -30,7 +30,8 @@ page-layout: full
 ## What radio looks like
 
 Ten signals from my station, from aircraft to Morse. Pick one and watch it move.
-Most have something to try tonight with only a web browser.
+You need no licence to listen, and most of them have something to look at with only a web
+browser. If you'd like a licence, there's a [free course](https://course.g0lft.org).
 
 ```{=html}
 <div class="signal-map">
@@ -99,7 +100,7 @@ Getting a software-defined radio to hand over its raw samples.
 
 ### Decode
 
-Teaching a machine to name the signals on a waterfall.
+My signal classifier scored 99%, then failed on the first real receiver.
 
 [The signals were real this time](blog-posts/2026-10-14-the-signals-were-real-this-time/2026-10-14-the-signals-were-real-this-time.qmd)
 :::

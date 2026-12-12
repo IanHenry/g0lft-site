@@ -15,6 +15,8 @@ project:
     # the Error_correction repository by tools/deploy.py and copied in whole:
     # each is a standalone page with its own styling, not a Quarto page.
     - errors
+    - robots.txt
+    - errors-sitemap.xml
 
 website:
   draft-mode: gone
@@ -53,6 +55,7 @@ format:
     theme: cosmo
     toc: false
     sitemap: true
+    canonical-url: true
     title-block-style: none
     # Text pages are a centred reading column with the contents list beside it.
     # The home page and the listing pages ask for the full width themselves.
