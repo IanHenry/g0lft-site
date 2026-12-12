@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="How to reach Ian Henry, G0LFT.">
 
-<title>Contact</title>
+<title>Contact – G0LFT</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -78,12 +79,21 @@ ul.task-list li input[type="checkbox"] {
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
+  "@type": "WebSite",
   "name": "G0LFT",
-  "url": "https://g0lft.org"
+  "url": "https://g0lft.org",
+  "author": {
+    "@type": "Person",
+    "name": "Dr Ian Henry",
+    "alternateName": "G0LFT",
+    "url": "https://g0lft.org/about.html",
+    "image": "https://g0lft.org/images/ian-henry.jpg",
+    "knowsAbout": ["Amateur radio", "Software defined radio", "Digital signal processing", "Packet radio", "FT8"],
+    "memberOf": [{"@type": "Organization", "name": "Radio Society of Great Britain"}, {"@type": "Organization", "name": "Cambridge and District Amateur Radio Club"}],
+    "sameAs": ["https://drianhenry.co.uk", "https://www.qrz.com/db/G0LFT", "https://www.youtube.com/@G0LFT-AmateurRadio", "https://github.com/IanHenry"]
+  }
 }
 </script>
-
 <!-- intentionally empty — GA is handled by _cookie_consent.html -->
 
 <link rel="icon" type="image/svg+xml" href="./images/mark.svg">
@@ -97,6 +107,15 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="_theme/_base.css">
 <link rel="stylesheet" href="_theme/_colors.css">
+<meta property="og:title" content="Contact – G0LFT">
+<meta property="og:description" content="How to reach Ian Henry, G0LFT.">
+<meta property="og:image" content="https://g0lft.org/images/share.jpg">
+<meta property="og:site_name" content="G0LFT">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:title" content="Contact – G0LFT">
+<meta name="twitter:description" content="How to reach Ian Henry, G0LFT.">
+<meta name="twitter:image" content="https://g0lft.org/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -174,13 +193,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 </main> <!-- /main -->
-<!-- Cookie / Privacy Banner -->
-<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
-  <div style="flex:1; min-width:250px;">
-    We use Google Analytics to collect anonymous data on site usage. 
-    <a href="https://g0lft.org/privacy.html" style="color:#4fb3ea; text-decoration:underline;">Learn more</a>.
-  </div>
-  <button id="accept-cookies" style="background:#4fb3ea; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
+<!-- Cookie / Privacy Banner: nothing loads unless the reader says yes, and no is remembered -->
+<div id="cookie-banner" role="region" aria-label="Cookies" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:0.55rem 1rem; display:none; flex-wrap:wrap; justify-content:center; align-items:center; gap:0.4rem 1rem; z-index:9999; font-size:0.95rem; line-height:1.35;">
+  <span>May I count visits with Google Analytics? <a href="https://g0lft.org/privacy.html" style="color:#8fd0f5; text-decoration:underline;">What it collects</a></span>
+  <span style="display:flex; gap:0.6rem;">
+    <button id="refuse-cookies" style="background:transparent; color:#fff; border:1px solid #fff; border-radius:4px; padding:0.35rem 0.9rem; cursor:pointer;">No thanks</button>
+    <button id="accept-cookies" style="background:transparent; color:#fff; border:1px solid #fff; border-radius:4px; padding:0.35rem 0.9rem; cursor:pointer;">Yes, that's fine</button>
+  </span>
 </div>
 
 <script>
@@ -208,16 +227,17 @@ ul.task-list li input[type="checkbox"] {
   const banner = document.getElementById('cookie-banner');
   const hasConsent = document.cookie.split('; ').find(row => row.startsWith('cookies_accepted='));
 
-  if (hasConsent && hasConsent.split('=')[1] === 'true') {
+  const answer = hasConsent ? hasConsent.split('=')[1] : null;
+  function remember(value) {
+    document.cookie = "cookies_accepted=" + value + "; path=/; max-age=" + (60*60*24*365) + "; SameSite=Lax";
     banner.style.display = 'none';
-    loadGA(); // already accepted previously
-  } else {
+  }
+  if (answer === 'true') {
+    loadGA(); // said yes before
+  } else if (answer !== 'false') {
     banner.style.display = 'flex';
-    document.getElementById('accept-cookies').addEventListener('click', () => {
-      document.cookie = "cookies_accepted=true; path=/; max-age=" + (60*60*24*365);
-      banner.style.display = 'none';
-      loadGA();
-    });
+    document.getElementById('accept-cookies').addEventListener('click', () => { remember('true'); loadGA(); });
+    document.getElementById('refuse-cookies').addEventListener('click', () => remember('false'));
   }
 })();
 </script>
@@ -230,6 +250,7 @@ ul.task-list li input[type="checkbox"] {
    <a href="./about.html">About</a> |
    <a href="./station.html">Station</a> |
    <a href="./contact.html">Contact</a> |
+   <a href="./writing.xml">RSS feed</a> |
    <a href="https://www.qrz.com/db/G0LFT">QRZ</a> |
    <a href="https://www.youtube.com/@G0LFT-AmateurRadio">YouTube</a>
   </div>

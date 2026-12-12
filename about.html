@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Ian Henry, G0LFT. I found amateur radio by chance in 2025, and it turned out to have a lot in common with my day job.">
 
-<title>About</title>
+<title>About – G0LFT</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -78,12 +79,21 @@ ul.task-list li input[type="checkbox"] {
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
+  "@type": "WebSite",
   "name": "G0LFT",
-  "url": "https://g0lft.org"
+  "url": "https://g0lft.org",
+  "author": {
+    "@type": "Person",
+    "name": "Dr Ian Henry",
+    "alternateName": "G0LFT",
+    "url": "https://g0lft.org/about.html",
+    "image": "https://g0lft.org/images/ian-henry.jpg",
+    "knowsAbout": ["Amateur radio", "Software defined radio", "Digital signal processing", "Packet radio", "FT8"],
+    "memberOf": [{"@type": "Organization", "name": "Radio Society of Great Britain"}, {"@type": "Organization", "name": "Cambridge and District Amateur Radio Club"}],
+    "sameAs": ["https://drianhenry.co.uk", "https://www.qrz.com/db/G0LFT", "https://www.youtube.com/@G0LFT-AmateurRadio", "https://github.com/IanHenry"]
+  }
 }
 </script>
-
 <!-- intentionally empty — GA is handled by _cookie_consent.html -->
 
 <link rel="icon" type="image/svg+xml" href="./images/mark.svg">
@@ -97,6 +107,17 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="_theme/_base.css">
 <link rel="stylesheet" href="_theme/_colors.css">
+<meta property="og:title" content="About – G0LFT">
+<meta property="og:description" content="Ian Henry, G0LFT. I found amateur radio by chance in 2025, and it turned out to have a lot in common with my day job.">
+<meta property="og:image" content="https://g0lft.org/images/ian-henry.jpg">
+<meta property="og:site_name" content="G0LFT">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:height" content="800">
+<meta property="og:image:width" content="640">
+<meta name="twitter:title" content="About – G0LFT">
+<meta name="twitter:description" content="Ian Henry, G0LFT. I found amateur radio by chance in 2025, and it turned out to have a lot in common with my day job.">
+<meta name="twitter:image" content="https://g0lft.org/images/ian-henry.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -162,26 +183,45 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="about" class="level1">
-<h1>About</h1>
-<p>I’m Dr Ian Henry and I live in a village just south of Cambridge. I am a licensed UK radio amateur and a member of <a href="https://www.cdarc.org.uk/">Cambridge and District Amateur Radio Club (CDARC)</a>, a friendly club which has been serving the Cambridge area since 1919. I’m also a member of the <a href="https://rsgb.org/">Radio Society of Great Britain (RSGB)</a> and write for their magazine <a href="https://rsgb.org/main/publications-archives/radcom/">RadCom</a>; my articles and talks are listed on the <a href="./talks.html">Talks &amp; Publications</a> page. I sit on the RSGB Technical Forum, and I contribute to the <a href="https://ukmeteorbeacon.org/">UK Radio Meteor Beacon project</a>, which runs the GB3MBA beacon on 50.408MHz for detecting meteor trails.</p>
-<p>I discovered amateur radio by chance in April 2025 and progressed through the Foundation, Intermediate, and Full licences within the same year, achieving my Full licence with distinction in December 2025. The pace of that journey reflects what I enjoy most about the hobby: learning, experimentation, and deepening understanding.</p>
-<p>My interests centre on digital modes, SDR, and the theory that sits behind modern amateur radio practice. I spend a lot of time working with modes such as FT8 and JS8, <a href="./projects/gb7cam.html">experimenting with packet radio</a>, and <a href="./projects.html">building or configuring SDR-based systems</a>. I’m equally interested in how people learn these technologies and how we explain complex ideas clearly.</p>
-<p>Alongside operating, I’m passionate about teaching, training, and helping others enjoy the hobby, particularly by demystifying the underlying concepts rather than focusing only on procedures or equipment. I’m happy to give talks or run tutorials for clubs and groups; the <a href="./talks.html">Talks &amp; Publications</a> page has the details.</p>
-<p>That runs through everything here: writing that explains <em>why</em> things work rather than only how, and <a href="./projects.html">projects</a> that try to make the invisible parts of radio visible. Everything I have written here is on the <a href="./writing.html">Writing</a> page, and the equipment is on the <a href="./station.html">Station</a> page.</p>
-<p>If you’d like to get in touch, collaborate, or talk radio, you can find contact details in the footer.</p>
+<section id="about-me" class="level1">
+<h1>About me</h1>
+<div class="portrait">
+<p><img src="images/ian-henry.jpg" class="img-fluid" alt="Dr Ian Henry"></p>
+</div>
+<p>I’m Ian Henry, G0LFT, and I live in a village just south of Cambridge. At the start of 2025 I’d never heard of amateur radio. I came across it by chance that April, and by December I had a Full licence, with distinction. <a href="./blog-posts/2025-12-26-a_year_of_listening.html">A Year of Listening</a> is how that went.</p>
+<p>What got me was the signals. I’d watch FT8 read a station I couldn’t hear at all and think, I know this problem. I work with DNA sequencing data, where you’re also trying to read something faint through a lot of noise. The two fields found the same answers without ever talking to each other, and <a href="./talks.html#understanding-ft8-through-dna-sequencing-parallels">that became my first RadCom article</a>.</p>
+<p>So that’s what this site is. I try to work out what’s really going on, build something that shows it, and write down where I went wrong.</p>
+<section id="what-i-do-in-radio" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-do-in-radio">What I do in radio</h2>
+<ul>
+<li>I write for <a href="https://rsgb.org/main/publications-archives/radcom/">RadCom</a>, the magazine of the <a href="https://rsgb.org/">Radio Society of Great Britain</a>, and gave two talks at its 2026 Convention. They’re on the <a href="./talks.html">Talks</a> page.</li>
+<li>I run <a href="./projects/gb7cam.html">GB7CAM</a>, a packet radio node for the Cambridge area.</li>
+<li>I make free tools, such as <a href="./apps/signal-explorer/index.html">Signal Explorer</a>, and a free <a href="https://course.g0lft.org">licence course</a>.</li>
+<li>I sit on the RSGB Technical Forum, and I help with the <a href="https://ukmeteorbeacon.org/">UK Radio Meteor Beacon project</a>, which runs the GB3MBA beacon on 50.408 MHz.</li>
+<li>I’m a member of the <a href="https://www.cdarc.org.uk/">Cambridge and District Amateur Radio Club</a>, which has been going since 1919 and is a friendly place to start.</li>
+</ul>
+</section>
+<section id="the-day-job" class="level2">
+<h2 class="anchored" data-anchor-id="the-day-job">The day job</h2>
+<p>I’m a computational biologist who now leads data science and AI teams in early drug development. Before that I spent thirteen years at the Max Planck Institute in Dresden, where I built up its scientific computing group. There’s more about that at <a href="https://drianhenry.co.uk">drianhenry.co.uk</a>.</p>
+<p>This site is my own time and my own views.</p>
+</section>
+<section id="say-hello" class="level2">
+<h2 class="anchored" data-anchor-id="say-hello">Say hello</h2>
+<p>If you’d like a talk, spot a mistake, or just want to talk radio, email <a href="mailto:ian@g0lft.org">ian@g0lft.org</a>. I’d like to hear from you.</p>
 
 
 </section>
+</section>
 
 </main> <!-- /main -->
-<!-- Cookie / Privacy Banner -->
-<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
-  <div style="flex:1; min-width:250px;">
-    We use Google Analytics to collect anonymous data on site usage. 
-    <a href="https://g0lft.org/privacy.html" style="color:#4fb3ea; text-decoration:underline;">Learn more</a>.
-  </div>
-  <button id="accept-cookies" style="background:#4fb3ea; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
+<!-- Cookie / Privacy Banner: nothing loads unless the reader says yes, and no is remembered -->
+<div id="cookie-banner" role="region" aria-label="Cookies" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:0.55rem 1rem; display:none; flex-wrap:wrap; justify-content:center; align-items:center; gap:0.4rem 1rem; z-index:9999; font-size:0.95rem; line-height:1.35;">
+  <span>May I count visits with Google Analytics? <a href="https://g0lft.org/privacy.html" style="color:#8fd0f5; text-decoration:underline;">What it collects</a></span>
+  <span style="display:flex; gap:0.6rem;">
+    <button id="refuse-cookies" style="background:transparent; color:#fff; border:1px solid #fff; border-radius:4px; padding:0.35rem 0.9rem; cursor:pointer;">No thanks</button>
+    <button id="accept-cookies" style="background:transparent; color:#fff; border:1px solid #fff; border-radius:4px; padding:0.35rem 0.9rem; cursor:pointer;">Yes, that's fine</button>
+  </span>
 </div>
 
 <script>
@@ -209,16 +249,17 @@ ul.task-list li input[type="checkbox"] {
   const banner = document.getElementById('cookie-banner');
   const hasConsent = document.cookie.split('; ').find(row => row.startsWith('cookies_accepted='));
 
-  if (hasConsent && hasConsent.split('=')[1] === 'true') {
+  const answer = hasConsent ? hasConsent.split('=')[1] : null;
+  function remember(value) {
+    document.cookie = "cookies_accepted=" + value + "; path=/; max-age=" + (60*60*24*365) + "; SameSite=Lax";
     banner.style.display = 'none';
-    loadGA(); // already accepted previously
-  } else {
+  }
+  if (answer === 'true') {
+    loadGA(); // said yes before
+  } else if (answer !== 'false') {
     banner.style.display = 'flex';
-    document.getElementById('accept-cookies').addEventListener('click', () => {
-      document.cookie = "cookies_accepted=true; path=/; max-age=" + (60*60*24*365);
-      banner.style.display = 'none';
-      loadGA();
-    });
+    document.getElementById('accept-cookies').addEventListener('click', () => { remember('true'); loadGA(); });
+    document.getElementById('refuse-cookies').addEventListener('click', () => remember('false'));
   }
 })();
 </script>
@@ -231,6 +272,7 @@ ul.task-list li input[type="checkbox"] {
    <a href="./about.html">About</a> |
    <a href="./station.html">Station</a> |
    <a href="./contact.html">Contact</a> |
+   <a href="./writing.xml">RSS feed</a> |
    <a href="https://www.qrz.com/db/G0LFT">QRZ</a> |
    <a href="https://www.youtube.com/@G0LFT-AmateurRadio">YouTube</a>
   </div>

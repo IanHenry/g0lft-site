@@ -114,6 +114,9 @@ blockquote {
 figure { margin: 2rem 0; }
 figcaption, .figure-caption { font-size: 0.95rem; color: var(--ink-soft); margin-top: 0.6rem; }
 main img { max-width: 100%; height: auto; }
+/* long addresses and code wrap, so a page never slides sideways on a phone */
+main a, main :not(pre) > code { overflow-wrap: anywhere; }
+main :not(pre) > code { white-space: pre-wrap !important; }
 
 table { font-size: 0.98rem; }
 .table > :not(caption) > * > * { padding: 0.5rem 0.75rem; }
@@ -181,7 +184,13 @@ main .standfirst p, main .lede p { max-width: 56ch; margin: 0; }
 .standfirst { margin: 0 0 2.25rem; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
 .post-meta p { margin: 0; }
 
-/* ---------- Home: the signal chain ---------- */
+/* ---------- About: the photograph ---------- */
+.portrait { float: right; width: min(15rem, 42%); margin: 0.3rem 0 1.25rem 2rem; }
+.portrait img { border-radius: 6px; display: block; }
+.portrait p, .portrait figure { margin: 0; }
+
+/* ---------- Home: three signals, then the signal chain ---------- */
+.home-signals .signal-map { margin: 1.5rem 0 1.1rem; }
 .chain-wrap {
   margin: 0 0 4rem;
   padding: 1.5rem 0 2.5rem;

@@ -8,7 +8,7 @@
 
 <meta name="description" content="A self-contained, off-the-shelf device that shows IQ data live on a touchscreen and lets you listen to what you’re looking at.">
 
-<title>Raspberry Pi SDR</title>
+<title>Raspberry Pi SDR – G0LFT</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -79,12 +79,21 @@ ul.task-list li input[type="checkbox"] {
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
+  "@type": "WebSite",
   "name": "G0LFT",
-  "url": "https://g0lft.org"
+  "url": "https://g0lft.org",
+  "author": {
+    "@type": "Person",
+    "name": "Dr Ian Henry",
+    "alternateName": "G0LFT",
+    "url": "https://g0lft.org/about.html",
+    "image": "https://g0lft.org/images/ian-henry.jpg",
+    "knowsAbout": ["Amateur radio", "Software defined radio", "Digital signal processing", "Packet radio", "FT8"],
+    "memberOf": [{"@type": "Organization", "name": "Radio Society of Great Britain"}, {"@type": "Organization", "name": "Cambridge and District Amateur Radio Club"}],
+    "sameAs": ["https://drianhenry.co.uk", "https://www.qrz.com/db/G0LFT", "https://www.youtube.com/@G0LFT-AmateurRadio", "https://github.com/IanHenry"]
+  }
 }
 </script>
-
 <!-- intentionally empty — GA is handled by _cookie_consent.html -->
 
 <link rel="icon" type="image/svg+xml" href="../images/mark.svg">
@@ -98,6 +107,17 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="../_theme/_base.css">
 <link rel="stylesheet" href="../_theme/_colors.css">
+<meta property="og:title" content="Raspberry Pi SDR – G0LFT">
+<meta property="og:description" content="A self-contained, off-the-shelf device that shows IQ data live on a touchscreen and lets you listen to what you’re looking at.">
+<meta property="og:image" content="https://g0lft.org/images/pi-sdr-build.jpg">
+<meta property="og:site_name" content="G0LFT">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:height" content="900">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Raspberry Pi SDR – G0LFT">
+<meta name="twitter:description" content="A self-contained, off-the-shelf device that shows IQ data live on a touchscreen and lets you listen to what you’re looking at.">
+<meta name="twitter:image" content="https://g0lft.org/images/pi-sdr-build.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -192,8 +212,8 @@ ul.task-list li input[type="checkbox"] {
 <p>IQ is the foundation of every modern software-defined radio, but it’s usually buried inside the software and never seen. I wanted a physical object I could put on a table in front of people, tune to a real signal, and let them watch the constellation move while hearing the audio at the same time. Seeing an AM carrier trace a line, an FM signal ride a circle, and FT8 hop between eight tones does far more than a slide ever will.</p>
 <p>It’s a demonstration tool for the IQ talk more than an instrument, which is why it’s deliberately built from cheap, easily sourced components that anyone could copy.</p>
 </section>
-<section id="current-status-goals" class="level2">
-<h2 class="anchored" data-anchor-id="current-status-goals">Current status &amp; goals</h2>
+<section id="where-its-up-to" class="level2">
+<h2 class="anchored" data-anchor-id="where-its-up-to">Where it’s up to</h2>
 <ul>
 <li><strong>Built and working</strong>, and used live as part of the <em>Making the invisible visible</em> talk.</li>
 <li>Plots IQ and demodulates to audio simultaneously from a single RTL-SDR.</li>
@@ -224,13 +244,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 </main> <!-- /main -->
-<!-- Cookie / Privacy Banner -->
-<div id="cookie-banner" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; z-index:9999;">
-  <div style="flex:1; min-width:250px;">
-    We use Google Analytics to collect anonymous data on site usage. 
-    <a href="https://g0lft.org/privacy.html" style="color:#4fb3ea; text-decoration:underline;">Learn more</a>.
-  </div>
-  <button id="accept-cookies" style="background:#4fb3ea; color:#000; border:none; padding:0.5rem 1rem; cursor:pointer; margin-left:1rem;">Accept</button>
+<!-- Cookie / Privacy Banner: nothing loads unless the reader says yes, and no is remembered -->
+<div id="cookie-banner" role="region" aria-label="Cookies" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:0.55rem 1rem; display:none; flex-wrap:wrap; justify-content:center; align-items:center; gap:0.4rem 1rem; z-index:9999; font-size:0.95rem; line-height:1.35;">
+  <span>May I count visits with Google Analytics? <a href="https://g0lft.org/privacy.html" style="color:#8fd0f5; text-decoration:underline;">What it collects</a></span>
+  <span style="display:flex; gap:0.6rem;">
+    <button id="refuse-cookies" style="background:transparent; color:#fff; border:1px solid #fff; border-radius:4px; padding:0.35rem 0.9rem; cursor:pointer;">No thanks</button>
+    <button id="accept-cookies" style="background:transparent; color:#fff; border:1px solid #fff; border-radius:4px; padding:0.35rem 0.9rem; cursor:pointer;">Yes, that's fine</button>
+  </span>
 </div>
 
 <script>
@@ -258,16 +278,17 @@ ul.task-list li input[type="checkbox"] {
   const banner = document.getElementById('cookie-banner');
   const hasConsent = document.cookie.split('; ').find(row => row.startsWith('cookies_accepted='));
 
-  if (hasConsent && hasConsent.split('=')[1] === 'true') {
+  const answer = hasConsent ? hasConsent.split('=')[1] : null;
+  function remember(value) {
+    document.cookie = "cookies_accepted=" + value + "; path=/; max-age=" + (60*60*24*365) + "; SameSite=Lax";
     banner.style.display = 'none';
-    loadGA(); // already accepted previously
-  } else {
+  }
+  if (answer === 'true') {
+    loadGA(); // said yes before
+  } else if (answer !== 'false') {
     banner.style.display = 'flex';
-    document.getElementById('accept-cookies').addEventListener('click', () => {
-      document.cookie = "cookies_accepted=true; path=/; max-age=" + (60*60*24*365);
-      banner.style.display = 'none';
-      loadGA();
-    });
+    document.getElementById('accept-cookies').addEventListener('click', () => { remember('true'); loadGA(); });
+    document.getElementById('refuse-cookies').addEventListener('click', () => remember('false'));
   }
 })();
 </script>
@@ -280,6 +301,7 @@ ul.task-list li input[type="checkbox"] {
    <a href="../about.html">About</a> |
    <a href="../station.html">Station</a> |
    <a href="../contact.html">Contact</a> |
+   <a href="../writing.xml">RSS feed</a> |
    <a href="https://www.qrz.com/db/G0LFT">QRZ</a> |
    <a href="https://www.youtube.com/@G0LFT-AmateurRadio">YouTube</a>
   </div>
