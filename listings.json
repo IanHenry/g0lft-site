@@ -73,12 +73,13 @@
   {
     "listing": "/projects.html",
     "items": [
-      "/projects/radio-memory-builder.html",
-      "/projects/raspberry-pi-sdr.html",
-      "/projects/mmdvm-hotspot.html",
-      "/projects/dsp-visualisations.html",
       "/projects/gb7cam.html",
-      "/projects/ai-signal-classifier.html"
+      "/projects/ai-signal-classifier.html",
+      "/projects/raspberry-pi-sdr.html",
+      "/guides-posts/2026-12-05-on-air-sign/2026-12-05-on-air-sign.html",
+      "/projects/dsp-visualisations.html",
+      "/projects/mmdvm-hotspot.html",
+      "/projects/radio-memory-builder.html"
     ]
   },
   {

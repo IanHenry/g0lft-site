@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-01-05">
-<meta name="description" content="This post is the first in a short series exploring what different radio signals look like in IQ space. It begins with broadcast FM.">
+<meta name="description" content="I recorded ten seconds of BBC Radio Cambridgeshire and plotted the raw samples. I got a circle.">
 
 <title>Seeing Broadcast FM in IQ Space – G0LFT</title>
 <style>
@@ -146,16 +146,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../_theme/_base.css">
 <link rel="stylesheet" href="../../_theme/_colors.css">
 <meta property="og:title" content="Seeing Broadcast FM in IQ Space – G0LFT">
-<meta property="og:description" content="This post is the first in a short series exploring what different radio signals look like in IQ space. It begins with broadcast FM.">
+<meta property="og:description" content="I recorded ten seconds of BBC Radio Cambridgeshire and plotted the raw samples. I got a circle.">
 <meta property="og:image" content="https://g0lft.org/thinking-posts/2026-01-05-exploring-fm-iq/images/constellation.png">
 <meta property="og:site_name" content="G0LFT">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image:height" content="1800">
 <meta property="og:image:width" content="1800">
 <meta name="twitter:title" content="Seeing Broadcast FM in IQ Space – G0LFT">
-<meta name="twitter:description" content="This post is the first in a short series exploring what different radio signals look like in IQ space. It begins with broadcast FM.">
+<meta name="twitter:description" content="I recorded ten seconds of BBC Radio Cambridgeshire and plotted the raw samples. I got a circle.">
 <meta name="twitter:image" content="https://g0lft.org/thinking-posts/2026-01-05-exploring-fm-iq/images/constellation.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://g0lft.org/thinking-posts/2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.html">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -252,11 +253,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="seeing-broadcast-fm-in-iq-space" class="level1">
 <h1>Seeing Broadcast FM in IQ Space</h1>
 <div class="standfirst">
-<p>This post is the first in a short series exploring what different radio signals look like in IQ space. It begins with broadcast FM.</p>
+<p>I recorded ten seconds of BBC Radio Cambridgeshire and plotted the raw samples. I got a circle.</p>
 </div>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Modern software-defined radios (SDRs) do not deliver audio directly. Instead, they provide a stream of complex samples known as I and Q, which together describe the radio signal at baseband. This representation preserves both amplitude and phase, allowing software to examine, demodulate, or decode a wide range of signals long after they have been captured. In this series of posts, I’ll use raw IQ data to look at what familiar radio signals actually look like before demodulation.</p>
+<p>I recorded ten seconds of BBC Radio Cambridgeshire and plotted the raw samples. I got a circle. Here’s why.</p>
+<p>A software-defined radio (SDR) doesn’t hand you audio. It gives you a stream of complex samples known as I and Q, which together describe the radio signal at baseband. This representation preserves both amplitude and phase, allowing software to examine, demodulate, or decode a wide range of signals long after they have been captured. In this series of posts, I’ll use raw IQ data to look at what familiar radio signals actually look like before demodulation.</p>
 <p>Representing a signal as IQ turns the radio waveform into a rotating vector in the complex plane. For signals with a carrier, this rotation is not an error but a fundamental part of the signal’s structure. By plotting these IQ samples directly, we can build visual intuition for how different modulations work, what changes, what stays the same, and where the information really lives.</p>
 <p>This post is the first of two worked examples from real captures. If I and Q are new to you, start with <a href="../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.html">What your SDR sees: I and Q in pictures</a>, which builds the idea up from scratch. The second example is <a href="../../thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.html">an FM repeater</a>. You can also build a simulated version of the picture below in <a href="../../apps/signal-explorer/index.html#5a">Signal Explorer</a> and push it around with the noise and tuning sliders.</p>
 </section>
@@ -342,17 +344,8 @@ Animate IQ (GIF)
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>ani <span class="op">=</span> FuncAnimation(fig, update, frames<span class="op">=</span><span class="dv">500</span>, blit<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>ani.save(<span class="st">"dynamic_iq.gif"</span>, dpi<span class="op">=</span><span class="dv">80</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="fig-anim" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-anim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/dynamic_iq.gif" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:60.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-anim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Fading IQ points over the full capture
-</figcaption>
-</figure>
-</div>
-<p>Animating the IQ samples (<a href="#fig-anim" class="quarto-xref">Figure&nbsp;2</a>) makes the underlying motion much clearer. The points trace out a rotating path, with the rotation rate continuously changing as the audio varies. Silence, speech, and music all appear as subtle changes in rotational behaviour rather than changes in size.</p>
+<figure class="figure"><video src="images/dynamic_iq.mp4" autoplay="" loop="" muted="" playsinline="" controls="" style="width:min(100%,560px);height:auto" aria-label="Fading I/Q points over the full capture"></video><figcaption>Fading I/Q points over the full capture</figcaption></figure>
+<p>Animating the IQ samples makes the underlying motion much clearer. The points trace out a rotating path, with the rotation rate continuously changing as the audio varies. Silence, speech, and music all appear as subtle changes in rotational behaviour rather than changes in size.</p>
 <p>This animation does more than any single static plot to build intuition for what FM “is doing”.</p>
 </section>
 <section id="magnitude-vs-time-what-fm-does-not-use" class="level2">
@@ -380,11 +373,11 @@ Plot magnitude vs time
 <img src="images/mag_vs_time.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Magnitude of IQ vs Time
+Figure&nbsp;2: Magnitude of IQ vs Time
 </figcaption>
 </figure>
 </div>
-<p>Plotting the magnitude of the IQ samples over time (<a href="#fig-mag" class="quarto-xref">Figure&nbsp;3</a>) shows a nearly constant level. This confirms that the amplitude of the signal is not being used to carry information. Any small variations are due to noise, multipath, or receiver effects rather than the modulation itself.</p>
+<p>Plotting the magnitude of the IQ samples over time (<a href="#fig-mag" class="quarto-xref">Figure&nbsp;2</a>) shows a nearly constant level. This confirms that the amplitude of the signal is not being used to carry information. Any small variations are due to noise, multipath, or receiver effects rather than the modulation itself.</p>
 <p>This plot is a useful contrast with AM, where the magnitude directly follows the audio waveform.</p>
 </section>
 <section id="phase-and-instantaneous-frequency" class="level2">
@@ -415,11 +408,11 @@ Phase and instantaneous frequency
 <img src="images/unwrapped_phase_vs_time.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Unwrapped phase vs Time
+Figure&nbsp;3: Unwrapped phase vs Time
 </figcaption>
 </figure>
 </div>
-<p>If the phase of the IQ samples is unwrapped and plotted against time (<a href="#fig-phase" class="quarto-xref">Figure&nbsp;4</a>), it appears as a steadily increasing line. The slope of this line corresponds to frequency. When audio is present, the slope changes continuously, this is frequency modulation made visible.</p>
+<p>If the phase of the IQ samples is unwrapped and plotted against time (<a href="#fig-phase" class="quarto-xref">Figure&nbsp;3</a>), it appears as a steadily increasing line. The slope of this line corresponds to frequency. When audio is present, the slope changes continuously, this is frequency modulation made visible.</p>
 <p>While this plot is mathematically important, it is not always easy to interpret visually. For that reason, it is often more intuitive to plot instantaneous frequency, derived from the difference between successive phase samples.</p>
 <section id="instantaneous-frequency-audio-revealed" class="level3">
 <h3 class="anchored" data-anchor-id="instantaneous-frequency-audio-revealed">Instantaneous frequency: audio revealed</h3>
@@ -429,11 +422,11 @@ Figure&nbsp;4: Unwrapped phase vs Time
 <img src="images/inst_freq_vs_time.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inst-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Instantaneous frequency
+Figure&nbsp;4: Instantaneous frequency
 </figcaption>
 </figure>
 </div>
-<p>When instantaneous frequency is plotted (<a href="#fig-inst" class="quarto-xref">Figure&nbsp;5</a>), the audio content becomes immediately visible. Speech and music appear directly as deviations around the centre frequency. This plot makes explicit what FM is doing: audio is mapped onto frequency deviation.</p>
+<p>When instantaneous frequency is plotted (<a href="#fig-inst" class="quarto-xref">Figure&nbsp;4</a>), the audio content becomes immediately visible. Speech and music appear directly as deviations around the centre frequency. This plot makes explicit what FM is doing: audio is mapped onto frequency deviation.</p>
 <p>Although this step already involves a small amount of processing, it remains very close to the raw signal and provides a clear bridge between the abstract idea of phase and the familiar concept of audio.</p>
 </section>
 </section>
@@ -467,11 +460,11 @@ FM demodulated audio
 <img src="images/demod_fm_audio.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-demod-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Demodulated audio waveform
+Figure&nbsp;5: Demodulated audio waveform
 </figcaption>
 </figure>
 </div>
-<p>For completeness, the FM signal can of course be demodulated into audio (<a href="#fig-demod" class="quarto-xref">Figure&nbsp;6</a>). The resulting waveform confirms what we have already inferred from the instantaneous frequency plot.</p>
+<p>For completeness, the FM signal can of course be demodulated into audio (<a href="#fig-demod" class="quarto-xref">Figure&nbsp;5</a>). The resulting waveform confirms what we have already inferred from the instantaneous frequency plot.</p>
 <p>In this series, demodulated audio is included only as a reference. The focus is on understanding the signal before demodulation, using the structure already present in the IQ data.</p>
 </section>
 <section id="audio-synchronised-animation" class="level2">
@@ -482,11 +475,11 @@ Figure&nbsp;6: Demodulated audio waveform
 <div class="quarto-video"><video id="video_shortcode_videojs_video1" width="500" class="video-js vjs-default-skin vjs-big-play-centered " controls="" preload="auto" data-setup="{}" title="Animated IQ plot with audio overlay"><source src="images/dynamic_iq_audio.mp4"></video></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-video-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: Animated IQ plot with audio overlay
+Figure&nbsp;6: Animated IQ plot with audio overlay
 </figcaption>
 </figure>
 </div>
-<p>As a final illustration, the IQ animation can be synchronised with the recovered audio (<a href="#fig-video" class="quarto-xref">Figure&nbsp;7</a>). Hearing the audio while watching the rotation speed change reinforces the connection between sound and frequency deviation.</p>
+<p>As a final illustration, the IQ animation can be synchronised with the recovered audio (<a href="#fig-video" class="quarto-xref">Figure&nbsp;6</a>). Hearing the audio while watching the rotation speed change reinforces the connection between sound and frequency deviation.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

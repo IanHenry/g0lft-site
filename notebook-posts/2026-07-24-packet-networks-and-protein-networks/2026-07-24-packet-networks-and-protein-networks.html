@@ -120,6 +120,7 @@ ul.task-list li input[type="checkbox"] {
 <meta name="twitter:description" content="I built a map of the nodes GB7CAM can reach because the table it came from was long and told me nothing. The map told me more, then it told me it would not hold still, and most of what moved turned out to be me">
 <meta name="twitter:image" content="https://g0lft.org/notebook-posts/2026-07-24-packet-networks-and-protein-networks/images/gb7cam-graph-spoke-white.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://g0lft.org/notebook-posts/2026-07-24-packet-networks-and-protein-networks/2026-07-24-packet-networks-and-protein-networks.html">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -204,6 +205,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="what-i-built" class="level2">
 <h2 class="anchored" data-anchor-id="what-i-built">What I built</h2>
 <p>A FastAPI service parses LinBPQ’s output, DuckDB stores it, and vis-network draws it in the browser. The result is a picture of the reachable network as seen from a village outside Cambridge, laid out by a force simulation rather than by geography. The <a href="https://gb7cam.org.uk/graph.html">graph</a> is live, and it sits alongside the <a href="https://gb7cam.org.uk">node’s own site</a>. How the node itself came to exist, and the “packet desert” it sits in, I wrote about <a href="../../blog-posts/2026-07-24-why-i-built-gb7cam/2026-07-24-why-i-built-gb7cam.html">separately</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/gb7cam-graph-spoke-white.png" class="img-fluid figure-img" alt="A network graph of about sixty packet nodes, most of them fanned out around three hubs"></p>
+<figcaption>The network as GB7CAM saw it in July. GB7CAM is the red dot. Almost everything hangs off three nodes, and those three are my own links.</figcaption>
+</figure>
+</div>
 <p>The first time I rendered it properly I stopped, because I had seen the shape before. Not in radio.</p>
 <p>A protein-protein interaction network is a graph where each node is a protein and each edge means two proteins have been observed to touch. They are a standard object where I work and you develop a feel for them: mostly sparse, a few heavily connected proteins, a long tail with one or two partners each, tight clusters where a group all interact because they form a complex. My packet map had that flavour. That resemblance is where the title comes from, and it is also the first thing that did not survive contact with the numbers, so hold it loosely.</p>
 </section>

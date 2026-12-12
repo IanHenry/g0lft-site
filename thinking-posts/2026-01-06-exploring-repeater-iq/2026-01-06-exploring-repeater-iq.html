@@ -156,6 +156,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="twitter:description" content="Exploring narrowband FM repeater behaviour using IQ plots">
 <meta name="twitter:image" content="https://g0lft.org/thinking-posts/2026-01-06-exploring-repeater-iq/images/constellation.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://g0lft.org/thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.html">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -334,16 +335,7 @@ Animated IQ (GIF, no audio)
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># GIF-only animation derived from full animation script</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ani.save(<span class="st">"dynamic_iq.gif"</span>, dpi<span class="op">=</span><span class="dv">80</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="fig-dynamic" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-dynamic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/dynamic_iq.gif" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:60.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dynamic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Fading IQ points over the full capture showing the true dynamic shifts before, during, and after transmission of a short hourly timecode
-</figcaption>
-</figure>
-</div>
+<figure class="figure"><video src="images/dynamic_iq.mp4" autoplay="" loop="" muted="" playsinline="" controls="" style="width:min(100%,560px);height:auto" aria-label="Fading I/Q points over the full capture, before, during and after a short hourly time announcement"></video><figcaption>Fading I/Q points over the full capture, before, during and after a short hourly time announcement</figcaption></figure>
 <p>Animating the IQ samples reveals the structure much more clearly.</p>
 <p>The sequence is easy to follow:</p>
 <ul>
@@ -386,7 +378,7 @@ Plot magnitude vs time
 <img src="images/mag_vs_time.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Magnitude of IQ vs Time
+Figure&nbsp;2: Magnitude of IQ vs Time
 </figcaption>
 </figure>
 </div>
@@ -412,7 +404,7 @@ Unwrapped phase and instantaneous frequency
 <img src="images/unwrapped_phase_vs_time.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Unwrapped phase vs Time
+Figure&nbsp;3: Unwrapped phase vs Time
 </figcaption>
 </figure>
 </div>
@@ -428,7 +420,7 @@ Figure&nbsp;4: Unwrapped phase vs Time
 <img src="images/inst_freq_vs_time.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inst-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Instantaneous frequency
+Figure&nbsp;4: Instantaneous frequency
 </figcaption>
 </figure>
 </div>
@@ -478,7 +470,7 @@ FM demodulation using active IQ only
 <img src="images/demod_fm_audio_active.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-demod-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Demodulated audio waveform
+Figure&nbsp;5: Demodulated audio waveform
 </figcaption>
 </figure>
 </div>
@@ -494,7 +486,7 @@ Figure&nbsp;6: Demodulated audio waveform
 <div class="quarto-video"><video id="video_shortcode_videojs_video1" width="500" class="video-js vjs-default-skin vjs-big-play-centered " controls="" preload="auto" data-setup="{}" title="Animated IQ plot with audio overlay"><source src="images/dynamic_iq_audio.mp4"></video></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-video-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: Animated IQ plot with audio overlay
+Figure&nbsp;6: Animated IQ plot with audio overlay
 </figcaption>
 </figure>
 </div>

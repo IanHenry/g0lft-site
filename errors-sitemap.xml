@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://g0lft.org/errors/</loc></url>
+  <url><loc>https://g0lft.org/errors/consensus-explorer/</loc></url>
+  <url><loc>https://g0lft.org/errors/crc-explorer/</loc></url>
+  <url><loc>https://g0lft.org/errors/energy-per-bit/</loc></url>
+  <url><loc>https://g0lft.org/errors/ft8-explorer/</loc></url>
+  <url><loc>https://g0lft.org/errors/hamming-playground/</loc></url>
+  <url><loc>https://g0lft.org/errors/parity-checksum/</loc></url>
+  <url><loc>https://g0lft.org/errors/reed-solomon/</loc></url>
+  <url><loc>https://g0lft.org/errors/shannon-simulator/</loc></url>
+  <url><loc>https://g0lft.org/errors/soft-decision/</loc></url>
+</urlset>

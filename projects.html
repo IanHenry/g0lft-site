@@ -88,9 +88,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-image','listing-title','listing-description','listing-status','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-title','listing-description','listing-status',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-title","listing-author","listing-image","listing-description","listing-categories"],
+      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -163,15 +163,16 @@ window.Quarto = {
 <link rel="stylesheet" href="_theme/_colors.css">
 <meta property="og:title" content="Projects – G0LFT">
 <meta property="og:description" content="A packet node, a signal classifier, a hotspot and other things I’ve built.">
-<meta property="og:image" content="https://g0lft.org/images/memory-builder.png">
+<meta property="og:image" content="https://g0lft.org/images/gb7cam-photo.jpg">
 <meta property="og:site_name" content="G0LFT">
 <meta property="og:locale" content="en_GB">
-<meta property="og:image:height" content="790">
-<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1136">
+<meta property="og:image:width" content="1152">
 <meta name="twitter:title" content="Projects – G0LFT">
 <meta name="twitter:description" content="A packet node, a signal classifier, a hotspot and other things I’ve built.">
-<meta name="twitter:image" content="https://g0lft.org/images/memory-builder.png">
+<meta name="twitter:image" content="https://g0lft.org/images/gb7cam-photo.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://g0lft.org/projects.html">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -227,10 +228,9 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(6)</span></div><div class="category" data-category="QXV0b21hdGlvbg==">Automation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QVguMjU=">AX.25 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QzRGTQ==">C4FM <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RGlnaXRhbCUyME1vZGVz">Digital Modes <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGlnaXRhbCUyMFZvaWNl">Digital Voice <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RFNQ">DSP <span class="quarto-category-count">(3)</span></div><div class="category" data-category="R05VJTIwUmFkaW8=">GNU Radio <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SW5mcmFzdHJ1Y3R1cmU=">Infrastructure <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SVE=">IQ <span class="quarto-category-count">(2)</span></div><div class="category" data-category="TGluQlBR">LinBPQ <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWFjaGluZSUyMExlYXJuaW5n">Machine Learning <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TU1EVk0=">MMDVM <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGFja2V0JTIwUmFkaW8=">Packet Radio <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UmFzcGJlcnJ5JTIwUGk=">Raspberry Pi <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UmVwZWF0ZXJz">Repeaters <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U0RS">SDR <span class="quarto-category-count">(3)</span></div><div class="category" data-category="VGVhY2hpbmc=">Teaching <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V1BTRA==">WPSD <span class="quarto-category-count">(1)</span></div><div class="category" data-category="WWFlc3U=">Yaesu <span class="quarto-category-count">(1)</span></div></div></div>
+    
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Projects</h1></header>
+<main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Projects</h1></header>
 
 <header id="title-block-header">
 
@@ -248,29 +248,18 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
 <div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="WWFlc3UlMkNSZXBlYXRlcnMlMkNBdXRvbWF0aW9uJTJDQzRGTQ==" data-listing-file-modified-sort="1797114435706" data-listing-reading-time-sort="4" data-listing-word-count-sort="705">
-<a href="./projects/radio-memory-builder.html" class="quarto-grid-link no-external-icon">
+<div class="g-col-1" data-index="0" data-categories="UGFja2V0JTIwUmFkaW8lMkNBWC4yNSUyQ0xpbkJQUSUyQ0luZnJhc3RydWN0dXJl" data-listing-file-modified-sort="1797116098906" data-listing-reading-time-sort="2" data-listing-word-count-sort="351">
+<a href="./projects/gb7cam.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./images/memory-builder.png" class="thumbnail-image card-img" style="height: 150px;">
+<img loading="lazy" src="./images/gb7cam-photo.jpg" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-Radio Memory Builder
+GB7CAM Packet Node
 </h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('WWFlc3U='); return false;">Yaesu</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UmVwZWF0ZXJz'); return false;">Repeaters</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QXV0b21hdGlvbg=='); return false;">Automation</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QzRGTQ=='); return false;">C4FM</div>
-
-</div>
 <div class="card-text listing-description">
-<p>Generating organised memory-channel files for Yaesu FT5D and FTM-310 radios from the RSGB repeater list.</p>
+<p>A radio mailbox for the Cambridge area. It started with a £20 Raspberry Pi and a £10 handheld.</p>
 </div>
 <table class="card-other-values">
 
@@ -279,7 +268,7 @@ Radio Memory Builder
 Status
 </td>
 <td class="status">
-Working
+Live
 </td>
 </tr>
 
@@ -287,7 +276,35 @@ Working
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="U0RSJTJDUmFzcGJlcnJ5JTIwUGklMkNJUSUyQ0dOVSUyMFJhZGlvJTJDRFNQ" data-listing-file-modified-sort="1797114435706" data-listing-reading-time-sort="2" data-listing-word-count-sort="388">
+<div class="g-col-1" data-index="1" data-categories="TWFjaGluZSUyMExlYXJuaW5nJTJDU0RSJTJDRGlnaXRhbCUyME1vZGVzJTJDRFNQ" data-listing-file-modified-sort="1797116098905" data-listing-reading-time-sort="3" data-listing-word-count-sort="486">
+<a href="./projects/ai-signal-classifier.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./images/constellation.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+AI Signal Classifier
+</h5>
+<div class="card-text listing-description">
+<p>Teaching a computer to look at a band and say what’s on it, using real recordings from public receivers.</p>
+</div>
+<table class="card-other-values">
+
+<tbody><tr>
+<td>
+Status
+</td>
+<td class="status">
+In progress
+</td>
+</tr>
+
+</tbody></table>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="2" data-categories="U0RSJTJDUmFzcGJlcnJ5JTIwUGklMkNJUSUyQ0dOVSUyMFJhZGlvJTJDRFNQ" data-listing-file-modified-sort="1797116098906" data-listing-reading-time-sort="2" data-listing-word-count-sort="388">
 <a href="./projects/raspberry-pi-sdr.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -297,19 +314,6 @@ Working
 <h5 class="no-anchor card-title listing-title">
 Raspberry Pi SDR
 </h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('U0RS'); return false;">SDR</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UmFzcGJlcnJ5JTIwUGk='); return false;">Raspberry Pi</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('SVE='); return false;">IQ</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('R05VJTIwUmFkaW8='); return false;">GNU Radio</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RFNQ'); return false;">DSP</div>
-
-</div>
 <div class="card-text listing-description">
 <p>A self-contained, off-the-shelf device that shows IQ data live on a touchscreen and lets you listen to what you’re looking at.</p>
 </div>
@@ -328,7 +332,63 @@ Built and working
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="RGlnaXRhbCUyMFZvaWNlJTJDQzRGTSUyQ01NRFZNJTJDUmFzcGJlcnJ5JTIwUGklMkNXUFNE" data-listing-file-modified-sort="1797114435706" data-listing-reading-time-sort="2" data-listing-word-count-sort="375">
+<div class="g-col-1" data-index="3" data-categories="QnVpbGRzJTJDM0QlMjBQcmludGluZyUyQ0VTUDMyJTJDTVFUVCUyQ0ZsZXhSYWRpbw==" data-listing-date-sort="1796428800000" data-listing-file-modified-sort="1797116098890" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1550">
+<a href="./guides-posts/2026-12-05-on-air-sign/2026-12-05-on-air-sign.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./guides-posts/2026-12-05-on-air-sign/images/sign-photo.jpg" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+An ON AIR sign that listens to the shack
+</h5>
+<div class="card-text listing-description">
+<p>A 3D-printed, two-colour ON AIR sign with a XIAO ESP32-S3 inside, driven by the FLEX-8400 over MQTT.</p>
+</div>
+<table class="card-other-values">
+
+<tbody><tr>
+<td>
+Status
+</td>
+<td class="status">
+In daily use
+</td>
+</tr>
+
+</tbody></table>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="4" data-categories="RFNQJTJDSVElMkNTRFIlMkNUZWFjaGluZw==" data-listing-file-modified-sort="1797116098906" data-listing-reading-time-sort="2" data-listing-word-count-sort="236">
+<a href="./projects/dsp-visualisations.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./images/iq-analyser.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+DSP Visualisations
+</h5>
+<div class="card-text listing-description">
+<p>I wanted to see I and Q move, and nothing I had would show me. So I built things that do.</p>
+</div>
+<table class="card-other-values">
+
+<tbody><tr>
+<td>
+Status
+</td>
+<td class="status">
+Ongoing
+</td>
+</tr>
+
+</tbody></table>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="5" data-categories="RGlnaXRhbCUyMFZvaWNlJTJDQzRGTSUyQ01NRFZNJTJDUmFzcGJlcnJ5JTIwUGklMkNXUFNE" data-listing-file-modified-sort="1797116098906" data-listing-reading-time-sort="2" data-listing-word-count-sort="391">
 <a href="./projects/mmdvm-hotspot.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top"><img loading='lazy' src="images/hotspot-photo.jpg" alt="A Raspberry Pi in a clear case with a green duplex MMDVM board, two short antennas and a small screen that says Fusion" style="height: 150px;"  class="thumbnail-image card-img"/></p>
@@ -336,19 +396,6 @@ Built and working
 <h5 class="no-anchor card-title listing-title">
 MMDVM Digital Voice Hotspot
 </h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('RGlnaXRhbCUyMFZvaWNl'); return false;">Digital Voice</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QzRGTQ=='); return false;">C4FM</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TU1EVk0='); return false;">MMDVM</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UmFzcGJlcnJ5JTIwUGk='); return false;">Raspberry Pi</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('V1BTRA=='); return false;">WPSD</div>
-
-</div>
 <div class="card-text listing-description">
 <p>A Raspberry Pi and MMDVM hat running WPSD, giving low-power access to the digital voice networks from home.</p>
 </div>
@@ -367,29 +414,18 @@ In daily use
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="RFNQJTJDSVElMkNTRFIlMkNUZWFjaGluZw==" data-listing-file-modified-sort="1797114435706" data-listing-reading-time-sort="3" data-listing-word-count-sort="488">
-<a href="./projects/dsp-visualisations.html" class="quarto-grid-link no-external-icon">
+<div class="g-col-1" data-index="6" data-categories="WWFlc3UlMkNSZXBlYXRlcnMlMkNBdXRvbWF0aW9uJTJDQzRGTQ==" data-listing-file-modified-sort="1797116098906" data-listing-reading-time-sort="4" data-listing-word-count-sort="705">
+<a href="./projects/radio-memory-builder.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./images/iq-analyser.png" class="thumbnail-image card-img" style="height: 150px;">
+<img loading="lazy" src="./images/memory-builder.png" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-DSP Visualisations
+Radio Memory Builder
 </h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('RFNQ'); return false;">DSP</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('SVE='); return false;">IQ</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U0RS'); return false;">SDR</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('VGVhY2hpbmc='); return false;">Teaching</div>
-
-</div>
 <div class="card-text listing-description">
-<p>Tools and writing that make IQ data and digital signal processing visible and intuitive.</p>
+<p>Generating organised memory-channel files for Yaesu FT5D and FTM-310 radios from the RSGB repeater list.</p>
 </div>
 <table class="card-other-values">
 
@@ -398,85 +434,7 @@ DSP Visualisations
 Status
 </td>
 <td class="status">
-Ongoing
-</td>
-</tr>
-
-</tbody></table>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="4" data-categories="UGFja2V0JTIwUmFkaW8lMkNBWC4yNSUyQ0xpbkJQUSUyQ0luZnJhc3RydWN0dXJl" data-listing-file-modified-sort="1797114435706" data-listing-reading-time-sort="2" data-listing-word-count-sort="359">
-<a href="./projects/gb7cam.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./images/GB7CAM_square_cropped.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-GB7CAM Packet Node
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('UGFja2V0JTIwUmFkaW8='); return false;">Packet Radio</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QVguMjU='); return false;">AX.25</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TGluQlBR'); return false;">LinBPQ</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('SW5mcmFzdHJ1Y3R1cmU='); return false;">Infrastructure</div>
-
-</div>
-<div class="card-text listing-description">
-<p>A licensed packet radio node and supporting web infrastructure for the Cambridge area.</p>
-</div>
-<table class="card-other-values">
-
-<tbody><tr>
-<td>
-Status
-</td>
-<td class="status">
-Live
-</td>
-</tr>
-
-</tbody></table>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="5" data-categories="TWFjaGluZSUyMExlYXJuaW5nJTJDU0RSJTJDRGlnaXRhbCUyME1vZGVzJTJDRFNQ" data-listing-file-modified-sort="1797114435705" data-listing-reading-time-sort="3" data-listing-word-count-sort="457">
-<a href="./projects/ai-signal-classifier.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./images/constellation.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-AI Signal Classifier
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('TWFjaGluZSUyMExlYXJuaW5n'); return false;">Machine Learning</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U0RS'); return false;">SDR</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RGlnaXRhbCUyME1vZGVz'); return false;">Digital Modes</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RFNQ'); return false;">DSP</div>
-
-</div>
-<div class="card-text listing-description">
-<p>A machine-learning system that identifies amateur-radio modes from IQ, trained on real off-air recordings from public receivers.</p>
-</div>
-<table class="card-other-values">
-
-<tbody><tr>
-<td>
-Status
-</td>
-<td class="status">
-In progress
+Working
 </td>
 </tr>
 

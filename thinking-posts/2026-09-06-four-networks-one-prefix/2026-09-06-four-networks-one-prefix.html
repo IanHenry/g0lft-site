@@ -120,6 +120,7 @@ ul.task-list li input[type="checkbox"] {
 <meta name="twitter:description" content="Amateur radio has twelve million IP addresses, shared by several separate networks that look alike and cannot reach each other. Why getting started is confusing, and what the pieces actually are.">
 <meta name="twitter:image" content="https://g0lft.org/thinking-posts/2026-09-06-four-networks-one-prefix/images/block-split.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://g0lft.org/thinking-posts/2026-09-06-four-networks-one-prefix/2026-09-06-four-networks-one-prefix.html">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -224,9 +225,16 @@ ul.task-list li input[type="checkbox"] {
 <div class="standfirst">
 <p>Amateur radio has twelve million IP addresses, shared by several separate networks that look alike and cannot reach each other. Why getting started is confusing, and what the pieces actually are.</p>
 </div>
+<p><strong>If you only want an address that works, use 44Net Connect and stop there.</strong> The rest of this page is for when you wonder what the other networks are.</p>
 <p>Amateur radio has about twelve million IP addresses of its own, held on the hobby’s behalf by a foundation called ARDC. They are shared by several separate networks which look alike, sit in the same address block, and cannot reach each other directly. A single node can hold an address in four of them at once, and which one a distant station sees depends entirely on the path its traffic took.</p>
 <p>That is the fact which makes 44 space confusing to enter. The documentation for each network is good. What is missing is the map showing how they relate, because each one reasonably assumes you arrived through its own front door.</p>
 <p>This is that map: what the pieces are, how they differ, and the places where the differences bite. The figures come from GB7CAM, a packet node in a village outside Cambridge, measured in September 2026.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/block-split.png" class="img-fluid figure-img" alt="The 44.0.0.0/8 block split into 44.0.0.0/9 for the IPIP mesh and 44Net Connect, 44.128.0.0/10 for HAMNET and others, and 44.192.0.0/10, which was sold in 2019"></p>
+<figcaption>How the address block is divided.</figcaption>
+</figure>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

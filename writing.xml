@@ -450,7 +450,7 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <section id="what-id-tell-myself-in-june" class="level2">
 <h2 class="anchored" data-anchor-id="what-id-tell-myself-in-june">What I’d tell myself in June</h2>
 <p>Collect the real data first. The model was never the hard part; a small network that trains in six minutes did this. The three weeks went on finding and labelling signals, and on the three faults above, each of which I found only because I looked at the examples instead of the accuracy. If there’s one habit to take away it’s that one. Before you trust a number, print a grid of what the model is being fed, and listen to one of them.</p>
-<p>I’m planning to release the recordings and labels, as IQ and mode labels only, because as far as I can find there isn’t a labelled real-HF dataset in the open and everyone trying this is building their own from nothing. The code and a fuller write-up will follow. If you have a receiver that can produce IQ and fancy adding to it, get in touch.</p>
+<p>I’m planning to release the recordings and labels, as IQ and mode labels only, because I haven’t found a labelled set of these modes, recorded on real HF, in the open. The closest published work I know of is <a href="https://arxiv.org/abs/2504.05455">Stefan Scholl’s</a>, which was tested on hours of real shortwave recordings. The code and a fuller write-up will follow. If you have a receiver that can produce IQ and fancy adding to it, get in touch.</p>
 <style>
   /* The Cusdis iframe defaults to 150px, and its resize message does not always
      arrive, which leaves the form scrolling inside a small box. min-height sets
@@ -542,9 +542,16 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <div class="standfirst">
 <p>Amateur radio has twelve million IP addresses, shared by several separate networks that look alike and cannot reach each other. Why getting started is confusing, and what the pieces actually are.</p>
 </div>
+<p><strong>If you only want an address that works, use 44Net Connect and stop there.</strong> The rest of this page is for when you wonder what the other networks are.</p>
 <p>Amateur radio has about twelve million IP addresses of its own, held on the hobby’s behalf by a foundation called ARDC. They are shared by several separate networks which look alike, sit in the same address block, and cannot reach each other directly. A single node can hold an address in four of them at once, and which one a distant station sees depends entirely on the path its traffic took.</p>
 <p>That is the fact which makes 44 space confusing to enter. The documentation for each network is good. What is missing is the map showing how they relate, because each one reasonably assumes you arrived through its own front door.</p>
 <p>This is that map: what the pieces are, how they differ, and the places where the differences bite. The figures come from GB7CAM, a packet node in a village outside Cambridge, measured in September 2026.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://g0lft.org/thinking-posts/2026-09-06-four-networks-one-prefix/images/block-split.png" class="img-fluid figure-img" alt="The 44.0.0.0/8 block split into 44.0.0.0/9 for the IPIP mesh and 44Net Connect, 44.128.0.0/10 for HAMNET and others, and 44.192.0.0/10, which was sold in 2019"></p>
+<figcaption>How the address block is divided.</figcaption>
+</figure>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1698,6 +1705,12 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <section id="what-i-built" class="level2">
 <h2 class="anchored" data-anchor-id="what-i-built">What I built</h2>
 <p>A FastAPI service parses LinBPQ’s output, DuckDB stores it, and vis-network draws it in the browser. The result is a picture of the reachable network as seen from a village outside Cambridge, laid out by a force simulation rather than by geography. The <a href="https://gb7cam.org.uk/graph.html">graph</a> is live, and it sits alongside the <a href="https://gb7cam.org.uk">node’s own site</a>. How the node itself came to exist, and the “packet desert” it sits in, I wrote about <a href="../../blog-posts/2026-07-24-why-i-built-gb7cam/2026-07-24-why-i-built-gb7cam.html">separately</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://g0lft.org/notebook-posts/2026-07-24-packet-networks-and-protein-networks/images/gb7cam-graph-spoke-white.png" class="img-fluid figure-img" alt="A network graph of about sixty packet nodes, most of them fanned out around three hubs"></p>
+<figcaption>The network as GB7CAM saw it in July. GB7CAM is the red dot. Almost everything hangs off three nodes, and those three are my own links.</figcaption>
+</figure>
+</div>
 <p>The first time I rendered it properly I stopped, because I had seen the shape before. Not in radio.</p>
 <p>A protein-protein interaction network is a graph where each node is a protein and each edge means two proteins have been observed to touch. They are a standard object where I work and you develop a feel for them: mostly sparse, a few heavily connected proteins, a long tail with one or two partners each, tight clusters where a group all interact because they form a complex. My packet map had that flavour. That resemblance is where the title comes from, and it is also the first thing that did not survive contact with the numbers, so hold it loosely.</p>
 </section>
@@ -1973,6 +1986,10 @@ Found device 16
 <p>I built this simple tool to give newcomers an easy starting point—enjoy exploring the signals!</p>
 </section>
 </section>
+<section id="what-next" class="level2">
+<h2 class="anchored" data-anchor-id="what-next">What next</h2>
+<p><a href="../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.html">I and Q in pictures</a> explains what the plots are showing you, and <a href="../../signals.html">ten signals off the air</a> shows what to look for. With no radio to hand, <a href="../../apps/signal-explorer/index.html">Signal Explorer</a> draws the same shapes in your browser.</p>
+</section>
 <section id="reader-questions" class="level2">
 <h2 class="anchored" data-anchor-id="reader-questions">Reader questions</h2>
 <ul>
@@ -2064,11 +2081,12 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <section id="my-ft8-article-is-published-and-i-want-to-hear-from-you" class="level1">
 <h1>My FT8 Article is Published and I Want to Hear From You</h1>
 <div class="standfirst">
-<p>Reflections on writing about FT8 through the lens of computational biology, plus what’s coming next</p>
+<p>What writing about FT8 and DNA sequencing taught me about both, and what I’d like to ask you.</p>
 </div>
 <p><em>December 2026: the I and Q article is out now as well, and I’ve given the FT8 talk. You can <a href="https://www.youtube.com/watch?v=eiUs-aSVTBU&amp;t=6225s">watch it here</a>.</em></p>
+<p><em>A footnote: the two grew up separately, but they share some of the same mathematics underneath. People have since designed DNA barcodes with <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4619643/">LDPC codes</a>, the family FT8 uses.</em></p>
 <p>My article “Understanding FT8 Through DNA Sequencing Parallels” is now out in RadCom (May 2026). It explores something I noticed one Saturday morning while watching FT8 decode stations I couldn’t hear: the engineering looked remarkably similar to what I work with every day in DNA sequencing.</p>
-<p>Both systems face the same challenge: extracting reliable information from incredibly weak signals surrounded by noise. Both use structured message formats, precise timing synchronisation, sophisticated error correction, and quality metrics. The solutions emerged completely independently, yet they’re strikingly parallel.</p>
+<p>Both systems face the same challenge: extracting reliable information from incredibly weak signals surrounded by noise. Both use structured message formats, precise timing synchronisation, sophisticated error correction, and quality metrics. The solutions emerged independently, yet they’re strikingly parallel.</p>
 <p>Writing it was fascinating. I learned as much about my own field as I did about FT8.</p>
 <section id="what-surprised-me-most" class="level2">
 <h2 class="anchored" data-anchor-id="what-surprised-me-most">What surprised me most</h2>
@@ -2082,18 +2100,7 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <p>What resonated? What didn’t make sense? Did the DNA sequencing parallel work for you, or was it too much detail for radio operators?</p>
 <p><strong>For everyone:</strong></p>
 <p>Have you noticed parallels between amateur radio and your professional work? I suspect there are connections everywhere in topics such as antenna design and optimisation theory, propagation prediction and chaos modelling, contesting strategy and game theory. What have you seen?</p>
-</section>
-<section id="whats-coming-next" class="level2">
-<h2 class="anchored" data-anchor-id="whats-coming-next">What’s coming next</h2>
-<p>I’m working on an <strong>IQ visualisation series</strong> right now. It’s about understanding what SDRs actually see and how to interpret those waterfall displays and constellation diagrams we all stare at. The first post should be up soon.</p>
-<p>The FT8 article and the IQ series connect more than I initially realised. Both are about making invisible signals visible. Both are about bridging theory and practice. Understanding IQ data helps you appreciate what FT8’s decoder is working with.</p>
-<p>I’m also presenting this material at the <strong>RSGB Convention</strong> in October. That’s both exciting and terrifying. Turning a written article into a 45-minute talk is a different challenge. If you’re planning to attend, I’d love to meet you.</p>
-</section>
-<section id="the-longer-reflection-i-want-to-write" class="level2">
-<h2 class="anchored" data-anchor-id="the-longer-reflection-i-want-to-write">The longer reflection I want to write</h2>
-<p>Once I finish the IQ series, I want to write a proper reflection on the research process. The mistakes I made. The rabbit holes I went down (why 8-FSK specifically? what’s the history of error correction codes?). The questions I’m still pondering.</p>
-<p>But I don’t want to rush it. I’d rather write it when I have the mental space to do it properly and the energy to engage with the conversations it might start.</p>
-<p>For now, I’m curious what you think. Leave a comment, send me an email (ian@g0lft.org), or catch me on 20m FT8 most evenings.</p>
+<p>I’m curious what you think. Leave a comment, send me an email (ian@g0lft.org), or catch me on 20m FT8 most evenings.</p>
 <p>What questions should I be asking?</p>
 <style>
   /* The Cusdis iframe defaults to 150px, and its resize message does not always
@@ -2324,16 +2331,7 @@ font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">80</span>)</span></code></pre></div></div>
 </details>
-<div id="fig-dynamic" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-dynamic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://g0lft.org/thinking-posts/2026-01-06-exploring-repeater-iq/images/dynamic_iq.gif" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:60.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dynamic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Fading IQ points over the full capture showing the true dynamic shifts before, during, and after transmission of a short hourly timecode
-</figcaption>
-</figure>
-</div>
+<figure class="figure"><video src="images/dynamic_iq.mp4" autoplay="" loop="" muted="" playsinline="" controls="" style="width:min(100%,560px);height:auto" aria-label="Fading I/Q points over the full capture, before, during and after a short hourly time announcement"></video><figcaption>Fading I/Q points over the full capture, before, during and after a short hourly time announcement</figcaption></figure>
 <p>Animating the IQ samples reveals the structure much more clearly.</p>
 <p>The sequence is easy to follow:</p>
 <ul>
@@ -2384,7 +2382,7 @@ font-style: inherit;">"|IQ|"</span>)</span>
 <img src="https://g0lft.org/thinking-posts/2026-01-06-exploring-repeater-iq/images/mag_vs_time.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Magnitude of IQ vs Time
+Figure&nbsp;2: Magnitude of IQ vs Time
 </figcaption>
 </figure>
 </div>
@@ -2424,7 +2422,7 @@ font-style: inherit;">*</span>np.pi)</span></code></pre></div></div>
 <img src="https://g0lft.org/thinking-posts/2026-01-06-exploring-repeater-iq/images/unwrapped_phase_vs_time.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Unwrapped phase vs Time
+Figure&nbsp;3: Unwrapped phase vs Time
 </figcaption>
 </figure>
 </div>
@@ -2440,7 +2438,7 @@ Figure&nbsp;4: Unwrapped phase vs Time
 <img src="https://g0lft.org/thinking-posts/2026-01-06-exploring-repeater-iq/images/inst_freq_vs_time.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inst-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Instantaneous frequency
+Figure&nbsp;4: Instantaneous frequency
 </figcaption>
 </figure>
 </div>
@@ -2516,7 +2514,7 @@ font-style: inherit;">abs</span>(audio))</span></code></pre></div></div>
 <img src="https://g0lft.org/thinking-posts/2026-01-06-exploring-repeater-iq/images/demod_fm_audio_active.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-demod-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Demodulated audio waveform
+Figure&nbsp;5: Demodulated audio waveform
 </figcaption>
 </figure>
 </div>
@@ -2532,7 +2530,7 @@ Figure&nbsp;6: Demodulated audio waveform
 <div class="quarto-video"><video id="video_shortcode_videojs_video1" width="500" class="video-js vjs-default-skin vjs-big-play-centered " controls="" preload="auto" data-setup="{}" title="Animated IQ plot with audio overlay"><source src="images/dynamic_iq_audio.mp4"></video></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-video-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: Animated IQ plot with audio overlay
+Figure&nbsp;6: Animated IQ plot with audio overlay
 </figcaption>
 </figure>
 </div>
@@ -2649,11 +2647,12 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <section id="seeing-broadcast-fm-in-iq-space" class="level1">
 <h1>Seeing Broadcast FM in IQ Space</h1>
 <div class="standfirst">
-<p>This post is the first in a short series exploring what different radio signals look like in IQ space. It begins with broadcast FM.</p>
+<p>I recorded ten seconds of BBC Radio Cambridgeshire and plotted the raw samples. I got a circle.</p>
 </div>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Modern software-defined radios (SDRs) do not deliver audio directly. Instead, they provide a stream of complex samples known as I and Q, which together describe the radio signal at baseband. This representation preserves both amplitude and phase, allowing software to examine, demodulate, or decode a wide range of signals long after they have been captured. In this series of posts, I’ll use raw IQ data to look at what familiar radio signals actually look like before demodulation.</p>
+<p>I recorded ten seconds of BBC Radio Cambridgeshire and plotted the raw samples. I got a circle. Here’s why.</p>
+<p>A software-defined radio (SDR) doesn’t hand you audio. It gives you a stream of complex samples known as I and Q, which together describe the radio signal at baseband. This representation preserves both amplitude and phase, allowing software to examine, demodulate, or decode a wide range of signals long after they have been captured. In this series of posts, I’ll use raw IQ data to look at what familiar radio signals actually look like before demodulation.</p>
 <p>Representing a signal as IQ turns the radio waveform into a rotating vector in the complex plane. For signals with a carrier, this rotation is not an error but a fundamental part of the signal’s structure. By plotting these IQ samples directly, we can build visual intuition for how different modulations work, what changes, what stays the same, and where the information really lives.</p>
 <p>This post is the first of two worked examples from real captures. If I and Q are new to you, start with <a href="../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.html">What your SDR sees: I and Q in pictures</a>, which builds the idea up from scratch. The second example is <a href="../../thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.html">an FM repeater</a>. You can also build a simulated version of the picture below in <a href="../../apps/signal-explorer/index.html#5a">Signal Explorer</a> and push it around with the noise and tuning sliders.</p>
 </section>
@@ -2867,17 +2866,8 @@ font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">80</span>)</span></code></pre></div></div>
 </details>
-<div id="fig-anim" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-anim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://g0lft.org/thinking-posts/2026-01-05-exploring-fm-iq/images/dynamic_iq.gif" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:60.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-anim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Fading IQ points over the full capture
-</figcaption>
-</figure>
-</div>
-<p>Animating the IQ samples (Figure&nbsp;2) makes the underlying motion much clearer. The points trace out a rotating path, with the rotation rate continuously changing as the audio varies. Silence, speech, and music all appear as subtle changes in rotational behaviour rather than changes in size.</p>
+<figure class="figure"><video src="images/dynamic_iq.mp4" autoplay="" loop="" muted="" playsinline="" controls="" style="width:min(100%,560px);height:auto" aria-label="Fading I/Q points over the full capture"></video><figcaption>Fading I/Q points over the full capture</figcaption></figure>
+<p>Animating the IQ samples makes the underlying motion much clearer. The points trace out a rotating path, with the rotation rate continuously changing as the audio varies. Silence, speech, and music all appear as subtle changes in rotational behaviour rather than changes in size.</p>
 <p>This animation does more than any single static plot to build intuition for what FM “is doing”.</p>
 </section>
 <section id="magnitude-vs-time-what-fm-does-not-use" class="level2">
@@ -2937,11 +2927,11 @@ font-style: inherit;">True</span>)</span>
 <img src="https://g0lft.org/thinking-posts/2026-01-05-exploring-fm-iq/images/mag_vs_time.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Magnitude of IQ vs Time
+Figure&nbsp;2: Magnitude of IQ vs Time
 </figcaption>
 </figure>
 </div>
-<p>Plotting the magnitude of the IQ samples over time (Figure&nbsp;3) shows a nearly constant level. This confirms that the amplitude of the signal is not being used to carry information. Any small variations are due to noise, multipath, or receiver effects rather than the modulation itself.</p>
+<p>Plotting the magnitude of the IQ samples over time (Figure&nbsp;2) shows a nearly constant level. This confirms that the amplitude of the signal is not being used to carry information. Any small variations are due to noise, multipath, or receiver effects rather than the modulation itself.</p>
 <p>This plot is a useful contrast with AM, where the magnitude directly follows the audio waveform.</p>
 </section>
 <section id="phase-and-instantaneous-frequency" class="level2">
@@ -3008,11 +2998,11 @@ font-style: inherit;">True</span>)</span>
 <img src="https://g0lft.org/thinking-posts/2026-01-05-exploring-fm-iq/images/unwrapped_phase_vs_time.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Unwrapped phase vs Time
+Figure&nbsp;3: Unwrapped phase vs Time
 </figcaption>
 </figure>
 </div>
-<p>If the phase of the IQ samples is unwrapped and plotted against time (Figure&nbsp;4), it appears as a steadily increasing line. The slope of this line corresponds to frequency. When audio is present, the slope changes continuously, this is frequency modulation made visible.</p>
+<p>If the phase of the IQ samples is unwrapped and plotted against time (Figure&nbsp;3), it appears as a steadily increasing line. The slope of this line corresponds to frequency. When audio is present, the slope changes continuously, this is frequency modulation made visible.</p>
 <p>While this plot is mathematically important, it is not always easy to interpret visually. For that reason, it is often more intuitive to plot instantaneous frequency, derived from the difference between successive phase samples.</p>
 <section id="instantaneous-frequency-audio-revealed" class="level3">
 <h3 class="anchored" data-anchor-id="instantaneous-frequency-audio-revealed">Instantaneous frequency: audio revealed</h3>
@@ -3022,11 +3012,11 @@ Figure&nbsp;4: Unwrapped phase vs Time
 <img src="https://g0lft.org/thinking-posts/2026-01-05-exploring-fm-iq/images/inst_freq_vs_time.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inst-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Instantaneous frequency
+Figure&nbsp;4: Instantaneous frequency
 </figcaption>
 </figure>
 </div>
-<p>When instantaneous frequency is plotted (Figure&nbsp;5), the audio content becomes immediately visible. Speech and music appear directly as deviations around the centre frequency. This plot makes explicit what FM is doing: audio is mapped onto frequency deviation.</p>
+<p>When instantaneous frequency is plotted (Figure&nbsp;4), the audio content becomes immediately visible. Speech and music appear directly as deviations around the centre frequency. This plot makes explicit what FM is doing: audio is mapped onto frequency deviation.</p>
 <p>Although this step already involves a small amount of processing, it remains very close to the raw signal and provides a clear bridge between the abstract idea of phase and the familiar concept of audio.</p>
 </section>
 </section>
@@ -3114,11 +3104,11 @@ font-style: inherit;">True</span>)</span>
 <img src="https://g0lft.org/thinking-posts/2026-01-05-exploring-fm-iq/images/demod_fm_audio.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-demod-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Demodulated audio waveform
+Figure&nbsp;5: Demodulated audio waveform
 </figcaption>
 </figure>
 </div>
-<p>For completeness, the FM signal can of course be demodulated into audio (Figure&nbsp;6). The resulting waveform confirms what we have already inferred from the instantaneous frequency plot.</p>
+<p>For completeness, the FM signal can of course be demodulated into audio (Figure&nbsp;5). The resulting waveform confirms what we have already inferred from the instantaneous frequency plot.</p>
 <p>In this series, demodulated audio is included only as a reference. The focus is on understanding the signal before demodulation, using the structure already present in the IQ data.</p>
 </section>
 <section id="audio-synchronised-animation" class="level2">
@@ -3129,11 +3119,11 @@ Figure&nbsp;6: Demodulated audio waveform
 <div class="quarto-video"><video id="video_shortcode_videojs_video1" width="500" class="video-js vjs-default-skin vjs-big-play-centered " controls="" preload="auto" data-setup="{}" title="Animated IQ plot with audio overlay"><source src="images/dynamic_iq_audio.mp4"></video></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-video-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: Animated IQ plot with audio overlay
+Figure&nbsp;6: Animated IQ plot with audio overlay
 </figcaption>
 </figure>
 </div>
-<p>As a final illustration, the IQ animation can be synchronised with the recovered audio (Figure&nbsp;7). Hearing the audio while watching the rotation speed change reinforces the connection between sound and frequency deviation.</p>
+<p>As a final illustration, the IQ animation can be synchronised with the recovered audio (Figure&nbsp;6). Hearing the audio while watching the rotation speed change reinforces the connection between sound and frequency deviation.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3255,10 +3245,11 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <div class="post-meta">
 <p>Blog · 26 December 2025</p>
 </div>
-<section id="a-year-of-listening" class="level2">
-<h2 class="anchored" data-anchor-id="a-year-of-listening">2025 - A Year of Listening:</h2>
-<section id="finding-structure-curiosity-and-understanding-through-amateur-radio" class="level3">
-<h3 class="anchored">Finding Structure, Curiosity and Understanding Through Amateur Radio</h3>
+<section id="a-year-of-listening" class="level1">
+<h1>A Year of Listening</h1>
+<div class="standfirst">
+<p>In January I’d never heard of amateur radio. By December I had a Full licence.</p>
+</div>
 <p>At the beginning of this year, I was completely unaware of amateur radio. I was recovering from illness and work was already proving more challenging than usual. I needed something mentally stimulating but not demanding, something absorbing, technical and quietly constructive.</p>
 <p>In April, I stumbled upon amateur radio almost by chance. Initially, it wasn’t about licences or operating privileges; it was simply fascinating. Signals emerged from noise, antennas behaved in unexpected ways and the concept of meaningful communication with minimal power captivated me.</p>
 <p>My curiosity quickly turned into momentum. I sat the Foundation exam in May and shortly afterwards the Intermediate. Looking back, this pace reflects more on circumstance than ability. Radio provided a concrete focus during a time when many other aspects of my life felt fragmented.</p>
@@ -3292,7 +3283,7 @@ read before they appear, so there may be a short delay before yours shows up.</p
   }
 </style>
 <section id="comments-section">
-<h2 class="anchored" data-anchor-id="finding-structure-curiosity-and-understanding-through-amateur-radio">Comments</h2>
+<h2 class="anchored" data-anchor-id="a-year-of-listening">Comments</h2>
 <p>Tried this, or spotted a mistake? Email me at <a href="mailto:ian@g0lft.org">ian@g0lft.org</a>.
 I'd like to hear about it.</p>
 <p id="comments-form-note" hidden="">Or leave a comment here. You don't need an account, just a name. Comments are
@@ -3329,7 +3320,6 @@ read before they appear, so there may be a short delay before yours shows up.</p
 
 
 </section>
-</section>
 
  ]]></description>
   <category>Reflections</category>
@@ -3362,33 +3352,25 @@ read before they appear, so there may be a short delay before yours shows up.</p
 </div>
 <p><em>Rewritten in December 2026. This page started as a short note on why SDRs are good teaching tools. It now holds the argument of my talk, Making the invisible visible, which I gave at CDARC and at the RSGB Convention in 2026.</em></p>
 <p>Your radio thinks in I and Q and will not show you. Almost every modern receiver turns what arrives at the aerial into two streams of numbers, called I and Q, and everything you see and hear is worked out from them: the waterfall, the audio, the decoded text. This post builds them up from one picture, with very little mathematics.</p>
-<p>The figures on this page are drawings and simulations I made for the post. For real signals off the air, see <a href="../../thinking-posts/2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.html">broadcast FM</a> and <a href="../../thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.html">an FM repeater</a>, or open <a href="../../apps/signal-explorer/index.html">Signal Explorer</a> and move the controls yourself.</p>
+<p>The moving shadows are from my Convention talk, and the other figures are drawings and simulations I made for the post. For real signals off the air, see <a href="../../thinking-posts/2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.html">broadcast FM</a> and <a href="../../thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.html">an FM repeater</a>, or open <a href="../../apps/signal-explorer/index.html">Signal Explorer</a> and move the controls yourself.</p>
 <section id="a-wave-is-a-shadow" class="level2">
 <h2 class="anchored" data-anchor-id="a-wave-is-a-shadow">A wave is a shadow</h2>
 <p>When you think of a radio wave you probably picture a sine wave going up and down. Try another picture. An arrow turns steadily, like the valve on a car wheel. Put a light above it and watch the shadow of its tip on the ground. The shadow slides out, comes back through the middle, goes out the other side and comes back again. Plot where the shadow is as time passes and you have drawn a sine wave.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://g0lft.org/thinking-posts/2025-12-19-sdr_theory/images/shadow.svg" class="img-fluid figure-img"></p>
-<figcaption>An arrow turning at a steady rate, and the shadow of its tip plotted against time.</figcaption>
-</figure>
-</div>
+<figure class="figure film" style="max-width:300px"><video src="images/film-shadow.mp4" poster="images/film-shadow.jpg" width="352" height="598" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="An arrow turning, its shadow sliding from side to side, and the wave the shadow draws"></video><figcaption>An arrow turning at a steady rate. Its shadow slides from side to side, and draws a wave as time passes.</figcaption></figure>
 <p>So the wave is what you get when you look at a rotation from one side. The arrow has a name, a phasor, but the picture matters more than the word.</p>
 </section>
 <section id="one-shadow-is-not-enough" class="level2">
 <h2 class="anchored" data-anchor-id="one-shadow-is-not-enough">One shadow is not enough</h2>
-<p>Here is the catch. Turn the arrow the other way and the shadow does exactly the same thing.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://g0lft.org/thinking-posts/2025-12-19-sdr_theory/images/ambiguity.svg" class="img-fluid figure-img"></p>
-<figcaption>Two arrows turning opposite ways throw the same shadow.</figcaption>
-</figure>
-</div>
+<p>Here is the catch. I’ve hidden the arrow, so all you have is its shadow. Which way is it turning, clockwise or anticlockwise?</p>
+<figure class="figure film" style="max-width:300px"><video src="images/film-guess.mp4" poster="images/film-guess.jpg" width="352" height="598" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="The same moving shadow with the arrow hidden behind a question mark"></video><figcaption>Make your guess before you look.</figcaption><details><summary>Show me the arrow</summary><video src="images/film-both.mp4" poster="images/film-both.jpg" width="764" height="642" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="Two arrows turning opposite ways above the same moving shadow"></video><p>It could be either. One arrow goes anticlockwise and the other clockwise, and the shadows never differ.</p></details></figure>
+<p>You may have seen this with a propeller, edge on. The tips go up and down, and you can’t say which way it’s spinning until you walk round to the front.</p>
 <p>From the shadow alone you cannot tell which way the arrow is turning. In radio that direction matters: it is the difference between upper and lower sideband. A single measurement of a wave has lost it.</p>
 <p>There is another way to say the same thing. An ordinary wave, the kind you see on an oscilloscope, behaves like two arrows turning opposite ways at once. Their up and down parts cancel, and you only ever see the sum along one line. It cannot tell you its direction because it contains both.</p>
 </section>
 <section id="a-second-shadow-settles-it" class="level2">
 <h2 class="anchored" data-anchor-id="a-second-shadow-settles-it">A second shadow settles it</h2>
 <p>The answer is to look from two directions, ninety degrees apart. Keep the first shadow and add a second one, on a wall at right angles to the floor.</p>
+<figure class="figure film" style="max-width:620px"><video src="images/film-second.mp4" poster="images/film-second.jpg" width="1200" height="674" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="One turning arrow with a shadow below it and a second shadow beside it, each drawing its own wave"></video><figcaption>The same arrow with two shadows, one below and one at the side.</figcaption></figure>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="https://g0lft.org/thinking-posts/2025-12-19-sdr_theory/images/second-shadow.svg" class="img-fluid figure-img"></p>
@@ -3471,6 +3453,7 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <li><a href="https://github.com/IanHenry/sdrconnect-iq-visualiser">sdrconnect-iq-visualiser</a>, an SDRconnect plug-in for IQ plots without the GNU Radio learning curve</li>
 <li><a href="https://github.com/IanHenry/sdrplay-gnuradio-examples">sdrplay-gnuradio-examples</a>, GNU Radio flow graphs for capturing IQ from an SDRplay</li>
 </ul>
+<p>Other people explain I and Q with two views of something turning, and they’re worth reading too. Mikael Kuisma uses <a href="https://www.pe0sat.vgnet.nl/sdr/iq-data-explained/">a corkscrew</a>, and Walla Walla University uses <a href="https://fweb.wallawalla.edu/~frohro/ClassHandouts/Electronics/Notebooks/IQ_Signals.html">a propeller</a>.</p>
 <p>The same ground is covered in print in <em>Seeing signals: I and Q from first principles</em>, in RadCom for September 2026. The article and the talks are listed on the <a href="../../talks.html">Talks</a> page.</p>
 <style>
   /* The Cusdis iframe defaults to 150px, and its resize message does not always
@@ -3538,7 +3521,7 @@ read before they appear, so there may be a short delay before yours shows up.</p
   <category>Teaching</category>
   <guid>https://g0lft.org/thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.html</guid>
   <pubDate>Fri, 19 Dec 2025 00:00:00 GMT</pubDate>
-  <media:content url="https://g0lft.org/thinking-posts/2025-12-19-sdr_theory/images/shapes.svg" medium="image" type="image/svg+xml"/>
+  <media:content url="https://g0lft.org/thinking-posts/2025-12-19-sdr_theory/images/shapes.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>

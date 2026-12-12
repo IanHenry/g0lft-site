@@ -88,9 +88,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-project','listing-website','listing-filters','listing-format','listing-engines','listing-language','listing-draft-mode','listing-title','listing-date','listing-categories','listing-description','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-image','listing-pagetitle','listing-aliases',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      valueNames: ['listing-project','listing-website','listing-filters','listing-format','listing-engines','listing-language','listing-draft-mode','listing-title','listing-date','listing-categories','listing-description','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-image','listing-resources','listing-pagetitle','listing-aliases','listing-order','listing-status',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-website","listing-filters","listing-format","listing-engines","listing-language","listing-draft-mode","listing-title","listing-date","listing-categories","listing-description","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image","listing-pagetitle","listing-aliases"],
+      searchColumns: ["listing-project","listing-website","listing-filters","listing-format","listing-engines","listing-language","listing-draft-mode","listing-title","listing-date","listing-categories","listing-description","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image","listing-resources","listing-pagetitle","listing-aliases","listing-order","listing-status"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -174,6 +174,7 @@ window.Quarto = {
 <meta name="twitter:image" content="https://g0lft.org/images/share.jpg">
 <meta name="twitter:image:alt" content="Waterfalls of aircraft, a voice, LoRa and FT8, with the G0LFT logo">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://g0lft.org/">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -248,7 +249,7 @@ window.Quarto = {
 </div>
 <section id="what-radio-looks-like" class="level2 block home-signals">
 <h2 class="anchored" data-anchor-id="what-radio-looks-like">What radio looks like</h2>
-<p>Ten signals from my station, from aircraft to Morse. Pick one and watch it move. Most have something to try tonight with only a web browser.</p>
+<p>Ten signals from my station, from aircraft to Morse. Pick one and watch it move. You need no licence to listen, and most of them have something to look at with only a web browser. If you’d like a licence, there’s a <a href="https://course.g0lft.org">free course</a>.</p>
 <div class="signal-map">
 <div class="sig"><div class="sig-f">1090 MHz</div><div class="sig-t"><strong><a href="./signals/aircraft-adsb/index.html">Aircraft</a></strong><span><b>Track aircraft.</b> Each thin line is a message from a plane.</span></div><div class="sig-i"><img src="images/signal-map/adsb.jpg" alt="A sixteenth of a second of aircraft messages on 1090 MHz" width="1400" height="150"></div></div>
 <div class="sig"><div class="sig-f">145.750 MHz</div><div class="sig-t"><strong><a href="./signals/fm-repeater/index.html">An FM repeater</a></strong><span><b>See somebody talking.</b> The line widens with the voice.</span></div><div class="sig-i"><img src="images/signal-map/gb3pi.jpg" alt="Ten seconds of an FM repeater, a thin line that widens with speech" width="1400" height="150"></div></div>
@@ -298,7 +299,7 @@ window.Quarto = {
 <p><span class="stage-n">Stage 5</span></p>
 <section id="decode" class="level3">
 <h3 class="anchored" data-anchor-id="decode">Decode</h3>
-<p>Teaching a machine to name the signals on a waterfall.</p>
+<p>My signal classifier scored 99%, then failed on the first real receiver.</p>
 <p><a href="./blog-posts/2026-10-14-the-signals-were-real-this-time/2026-10-14-the-signals-were-real-this-time.html">The signals were real this time</a></p>
 </section>
 </div>
@@ -310,16 +311,16 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="latest-writing">Latest writing</h2>
 <div id="listing-latest" class="quarto-listing quarto-listing-container-custom">
 <ul class="post-rows compact list">
-<li data-index="0" data-categories="QnVpbGRzJTJDM0QlMjBQcmludGluZyUyQ0VTUDMyJTJDTVFUVCUyQ0ZsZXhSYWRpbw==" data-listing-date-sort="1796428800000" data-listing-file-modified-sort="1797114435690" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1550">
+<li data-index="0" data-categories="QnVpbGRzJTJDM0QlMjBQcmludGluZyUyQ0VTUDMyJTJDTVFUVCUyQ0ZsZXhSYWRpbw==" data-listing-date-sort="1796428800000" data-listing-file-modified-sort="1797116098890" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1550">
 <span class="post-when listing-date">5 Dec 2026</span> <span class="post-what"><a class="post-title listing-title" href="./guides-posts/2026-12-05-on-air-sign/2026-12-05-on-air-sign.html">An ON AIR sign that listens to the shack</a></span>
 </li>
-<li data-index="1" data-categories="TWFjaGluZSUyMExlYXJuaW5nJTJDU0RSJTJDRGlnaXRhbCUyME1vZGVzJTJDS2l3aVNEUiUyQ1JlZmxlY3Rpb25z" data-listing-date-sort="1791936000000" data-listing-file-modified-sort="1797114435674" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1721">
+<li data-index="1" data-categories="TWFjaGluZSUyMExlYXJuaW5nJTJDU0RSJTJDRGlnaXRhbCUyME1vZGVzJTJDS2l3aVNEUiUyQ1JlZmxlY3Rpb25z" data-listing-date-sort="1791936000000" data-listing-file-modified-sort="1797116098873" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1731">
 <span class="post-when listing-date">14 Oct 2026</span> <span class="post-what"><a class="post-title listing-title" href="./blog-posts/2026-10-14-the-signals-were-real-this-time/2026-10-14-the-signals-were-real-this-time.html">The Signals Were Real This Time</a></span>
 </li>
-<li data-index="2" data-categories="UGFja2V0JTIwUmFkaW8lMkNOZXR3b3JraW5nJTJDQU1QUk5ldCUyQ0hBTU5FVCUyQ0FSRURO" data-listing-date-sort="1788652800000" data-listing-file-modified-sort="1797114435779" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4082">
+<li data-index="2" data-categories="UGFja2V0JTIwUmFkaW8lMkNOZXR3b3JraW5nJTJDQU1QUk5ldCUyQ0hBTU5FVCUyQ0FSRURO" data-listing-date-sort="1788652800000" data-listing-file-modified-sort="1797116098951" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4138">
 <span class="post-when listing-date">6 Sep 2026</span> <span class="post-what"><a class="post-title listing-title" href="./thinking-posts/2026-09-06-four-networks-one-prefix/2026-09-06-four-networks-one-prefix.html">Four networks, one prefix</a></span>
 </li>
-<li data-index="3" data-categories="SVElMkNNb2R1bGF0aW9uJTJDRGlnaXRhbCUyME1vZGVzJTJDUHVibGljYXRpb25z" data-listing-date-sort="1786838400000" data-listing-file-modified-sort="1797114435779" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1026">
+<li data-index="3" data-categories="SVElMkNNb2R1bGF0aW9uJTJDRGlnaXRhbCUyME1vZGVzJTJDUHVibGljYXRpb25z" data-listing-date-sort="1786838400000" data-listing-file-modified-sort="1797116098950" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1026">
 <span class="post-when listing-date">16 Aug 2026</span> <span class="post-what"><a class="post-title listing-title" href="./thinking-posts/2026-08-16-combining-ask-fsk-psk/2026-08-16-combining-ask-fsk-psk.html">Can you combine ASK, FSK and PSK?</a></span>
 </li>
 </ul>

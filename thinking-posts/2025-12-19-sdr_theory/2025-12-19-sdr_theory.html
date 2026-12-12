@@ -111,13 +111,16 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../_theme/_colors.css">
 <meta property="og:title" content="I and Q explained in pictures: what your SDR sees">
 <meta property="og:description" content="A wave is the shadow of something rotating. From that one picture: what I and Q are, why every modern radio uses them, and why each mode draws a shape of its own.">
-<meta property="og:image" content="https://g0lft.org/thinking-posts/2025-12-19-sdr_theory/images/shapes.svg">
+<meta property="og:image" content="https://g0lft.org/thinking-posts/2025-12-19-sdr_theory/images/shapes.png">
 <meta property="og:site_name" content="G0LFT">
 <meta property="og:locale" content="en_GB">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="I and Q explained in pictures: what your SDR sees">
 <meta name="twitter:description" content="A wave is the shadow of something rotating. From that one picture: what I and Q are, why every modern radio uses them, and why each mode draws a shape of its own.">
-<meta name="twitter:image" content="https://g0lft.org/thinking-posts/2025-12-19-sdr_theory/images/shapes.svg">
+<meta name="twitter:image" content="https://g0lft.org/thinking-posts/2025-12-19-sdr_theory/images/shapes.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://g0lft.org/thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.html">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -213,33 +216,25 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p><em>Rewritten in December 2026. This page started as a short note on why SDRs are good teaching tools. It now holds the argument of my talk, Making the invisible visible, which I gave at CDARC and at the RSGB Convention in 2026.</em></p>
 <p>Your radio thinks in I and Q and will not show you. Almost every modern receiver turns what arrives at the aerial into two streams of numbers, called I and Q, and everything you see and hear is worked out from them: the waterfall, the audio, the decoded text. This post builds them up from one picture, with very little mathematics.</p>
-<p>The figures on this page are drawings and simulations I made for the post. For real signals off the air, see <a href="../../thinking-posts/2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.html">broadcast FM</a> and <a href="../../thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.html">an FM repeater</a>, or open <a href="../../apps/signal-explorer/index.html">Signal Explorer</a> and move the controls yourself.</p>
+<p>The moving shadows are from my Convention talk, and the other figures are drawings and simulations I made for the post. For real signals off the air, see <a href="../../thinking-posts/2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.html">broadcast FM</a> and <a href="../../thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.html">an FM repeater</a>, or open <a href="../../apps/signal-explorer/index.html">Signal Explorer</a> and move the controls yourself.</p>
 <section id="a-wave-is-a-shadow" class="level2">
 <h2 class="anchored" data-anchor-id="a-wave-is-a-shadow">A wave is a shadow</h2>
 <p>When you think of a radio wave you probably picture a sine wave going up and down. Try another picture. An arrow turns steadily, like the valve on a car wheel. Put a light above it and watch the shadow of its tip on the ground. The shadow slides out, comes back through the middle, goes out the other side and comes back again. Plot where the shadow is as time passes and you have drawn a sine wave.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="images/shadow.svg" class="img-fluid figure-img"></p>
-<figcaption>An arrow turning at a steady rate, and the shadow of its tip plotted against time.</figcaption>
-</figure>
-</div>
+<figure class="figure film" style="max-width:300px"><video src="images/film-shadow.mp4" poster="images/film-shadow.jpg" width="352" height="598" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="An arrow turning, its shadow sliding from side to side, and the wave the shadow draws"></video><figcaption>An arrow turning at a steady rate. Its shadow slides from side to side, and draws a wave as time passes.</figcaption></figure>
 <p>So the wave is what you get when you look at a rotation from one side. The arrow has a name, a phasor, but the picture matters more than the word.</p>
 </section>
 <section id="one-shadow-is-not-enough" class="level2">
 <h2 class="anchored" data-anchor-id="one-shadow-is-not-enough">One shadow is not enough</h2>
-<p>Here is the catch. Turn the arrow the other way and the shadow does exactly the same thing.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="images/ambiguity.svg" class="img-fluid figure-img"></p>
-<figcaption>Two arrows turning opposite ways throw the same shadow.</figcaption>
-</figure>
-</div>
+<p>Here is the catch. I’ve hidden the arrow, so all you have is its shadow. Which way is it turning, clockwise or anticlockwise?</p>
+<figure class="figure film" style="max-width:300px"><video src="images/film-guess.mp4" poster="images/film-guess.jpg" width="352" height="598" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="The same moving shadow with the arrow hidden behind a question mark"></video><figcaption>Make your guess before you look.</figcaption><details><summary>Show me the arrow</summary><video src="images/film-both.mp4" poster="images/film-both.jpg" width="764" height="642" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="Two arrows turning opposite ways above the same moving shadow"></video><p>It could be either. One arrow goes anticlockwise and the other clockwise, and the shadows never differ.</p></details></figure>
+<p>You may have seen this with a propeller, edge on. The tips go up and down, and you can’t say which way it’s spinning until you walk round to the front.</p>
 <p>From the shadow alone you cannot tell which way the arrow is turning. In radio that direction matters: it is the difference between upper and lower sideband. A single measurement of a wave has lost it.</p>
 <p>There is another way to say the same thing. An ordinary wave, the kind you see on an oscilloscope, behaves like two arrows turning opposite ways at once. Their up and down parts cancel, and you only ever see the sum along one line. It cannot tell you its direction because it contains both.</p>
 </section>
 <section id="a-second-shadow-settles-it" class="level2">
 <h2 class="anchored" data-anchor-id="a-second-shadow-settles-it">A second shadow settles it</h2>
 <p>The answer is to look from two directions, ninety degrees apart. Keep the first shadow and add a second one, on a wall at right angles to the floor.</p>
+<figure class="figure film" style="max-width:620px"><video src="images/film-second.mp4" poster="images/film-second.jpg" width="1200" height="674" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="One turning arrow with a shadow below it and a second shadow beside it, each drawing its own wave"></video><figcaption>The same arrow with two shadows, one below and one at the side.</figcaption></figure>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/second-shadow.svg" class="img-fluid figure-img"></p>
@@ -322,6 +317,7 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="https://github.com/IanHenry/sdrconnect-iq-visualiser">sdrconnect-iq-visualiser</a>, an SDRconnect plug-in for IQ plots without the GNU Radio learning curve</li>
 <li><a href="https://github.com/IanHenry/sdrplay-gnuradio-examples">sdrplay-gnuradio-examples</a>, GNU Radio flow graphs for capturing IQ from an SDRplay</li>
 </ul>
+<p>Other people explain I and Q with two views of something turning, and they’re worth reading too. Mikael Kuisma uses <a href="https://www.pe0sat.vgnet.nl/sdr/iq-data-explained/">a corkscrew</a>, and Walla Walla University uses <a href="https://fweb.wallawalla.edu/~frohro/ClassHandouts/Electronics/Notebooks/IQ_Signals.html">a propeller</a>.</p>
 <p>The same ground is covered in print in <em>Seeing signals: I and Q from first principles</em>, in RadCom for September 2026. The article and the talks are listed on the <a href="../../talks.html">Talks</a> page.</p>
 <style>
   /* The Cusdis iframe defaults to 150px, and its resize message does not always
