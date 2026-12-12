@@ -18,10 +18,12 @@
     margin-bottom: 1rem;
   }
 </style>
-<section id="comments-section" hidden>
+<section id="comments-section">
 <h2>Comments</h2>
-<p>You don't need an account, just a name. Comments are read before they appear,
-so there may be a short delay before yours shows up.</p>
+<p>Tried this, or spotted a mistake? Email me at <a href="mailto:ian@g0lft.org">ian@g0lft.org</a>.
+I'd like to hear about it.</p>
+<p id="comments-form-note" hidden>Or leave a comment here. You don't need an account, just a name. Comments are
+read before they appear, so there may be a short delay before yours shows up.</p>
 <div id="cusdis_thread"
      data-host="https://cusdis.com"
      data-app-id="dea1e098-1427-480b-8085-9974093665c4"></div>
@@ -30,8 +32,8 @@ so there may be a short delay before yours shows up.</p>
 (function () {
   var el = document.getElementById('cusdis_thread');
   if (!el) return;
-  // Stay invisible until a real Cusdis app id has been filled in, so the
-  // section never appears half-working on the live site.
+  // The comment box comes from another company's server. If it doesn't answer,
+  // the email line above is all a reader sees, with no empty space under it.
   var appId = el.getAttribute('data-app-id');
   if (!appId || appId.indexOf('REPLACE_WITH') === 0) return;
 
@@ -42,11 +44,14 @@ so there may be a short delay before yours shows up.</p>
   el.setAttribute('data-page-url', window.location.origin + path);
   el.setAttribute('data-page-title', document.title);
 
-  document.getElementById('comments-section').removeAttribute('hidden');
-
+  el.hidden = true;
   var s = document.createElement('script');
   s.src = 'https://cusdis.com/js/cusdis.es.js';
   s.defer = true;
+  s.onload = function () {
+    el.hidden = false;
+    document.getElementById('comments-form-note').removeAttribute('hidden');
+  };
   document.body.appendChild(s);
 })();
 </script>

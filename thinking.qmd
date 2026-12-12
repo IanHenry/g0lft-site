@@ -1,4 +1,5 @@
 ---
+description: "How radio and signals work, worked out in pictures."
 title: "Thinking"
 listing:
   contents: thinking-posts

@@ -1,5 +1,6 @@
 ---
 title: "GB7CAM Packet Node"
+pagetitle: "GB7CAM: a packet radio node on a Raspberry Pi, Cambridge UK"
 description: "A licensed packet radio node and supporting web infrastructure for the Cambridge area."
 image: /images/GB7CAM_square_cropped.png
 status: "Live"
@@ -8,16 +9,19 @@ categories: [Packet Radio, AX.25, LinBPQ, Infrastructure]
 
 ## What it is
 
-GB7CAM is my packet radio infrastructure project: a licensed
+GB7CAM is a radio mailbox for the Cambridge area. People leave messages on it, chat,
+and hop from it to other nodes.
+
+Underneath, it's a licensed
 [LinBPQ](https://www.cantab.net/users/john.wiseman/Documents/) node running on a
 Raspberry Pi, peering with other nodes across the UK packet network. Around the
 node I've built a set of web services covering live status, a network topology
 graph, activity trends and a searchable bulletin archive, plus a self-hosted
 [WhatsPac](http://whatspac.oarc.uk/) chat gateway.
 
-It runs as a production service that other operators connect to and peer with,
-so it's treated accordingly: monitored, backed up, and hardened against the
-failure modes I've run into along the way.
+Other people connect to it and link their own nodes to it, so I look after it: it's
+monitored, backed up, and better protected than it was against the ways it has
+broken so far.
 
 > GB7CAM has its own dedicated site aimed at operators who want to *use* the
 > node, with connection details, frequencies, status and documentation. This
@@ -32,7 +36,7 @@ the area, and to learn the AX.25 and NET/ROM stack properly by running a real
 service rather than reading about it. It started with a £20 Raspberry Pi and a
 £10 handheld, which turned out to be enough to get a node on the air.
 
-## Current status & goals
+## Where it's up to
 
 - **Live and in production.** The node, its API and the direwolf/TNC stack all
   run as managed services that survive reboots and self-recover from crashes.
@@ -41,8 +45,9 @@ service rather than reading about it. It started with a £20 Raspberry Pi and a
   so the node repairs itself instead of going down.
 - **Network analysis.** Logging routes and node tables over time to study the
   real topology of the surrounding packet network.
-- **Next:** a "real-edges" topology graph showing true peer-to-peer adjacency,
-  built from the peer-route snapshots now being collected.
+- **The graph of real links.** I built it in August, and most of what it showed
+  wasn't radio. I wrote about that in
+  [The Edges I Could Not See](../notebook-posts/2026-08-08-the-edges-i-could-not-see/2026-08-08-the-edges-i-could-not-see.qmd).
 
 ## Key links
 

@@ -45,7 +45,7 @@ the car is the bank I reach for on the handheld.
 It also turned into a small exercise in reverse-engineering an undocumented file
 format, which was more interesting than it had any right to be.
 
-## Current status & goals
+## Where it's up to
 
 - **FT5D (ADMS-14): working.** The full 54-field CSV, 900 channels across 16
   geographic banks, imported and running on the radio.

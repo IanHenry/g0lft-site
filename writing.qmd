@@ -12,20 +12,22 @@ listing:
   template: _templates/post-rows.ejs
   date-format: "D MMM YYYY"
   page-size: 60
+  feed:
+    title: "G0LFT: writing"
+    description: "New posts from Dr Ian Henry, G0LFT"
 page-layout: full
 ---
 
 # Writing
 
-[Everything written on this site, newest first. Each piece is one of four kinds, and each kind has a page of its own.]{.lede}
+[Things I built, things I worked out, and things I got wrong. Newest first.]{.lede}
 
 ::: {.type-links}
 [Blog](blog.qmd) [Thinking](thinking.qmd) [Guides](guides.qmd) [Notebook](notebook.qmd)
 :::
 
-**Blog** posts explore ideas and experiences. **Thinking** is theory-focused
-writing on learning and SDR. **Guides** are practical, for applying those ideas.
-The **Notebook** holds working notes, speculative and self-correcting.
+**Blog** is the stories. **Thinking** explains how something works. **Guides** show you how
+to do it. **Notebook** is working notes, wrong turns included.
 
 My RadCom articles and my talks are listed on the [Talks](talks.qmd) page.
 

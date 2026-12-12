@@ -29,7 +29,7 @@ long-term goal is a live assistant that can scan a band, tell you what's on it
 and decode what it finds, eventually as an overlay for an SDR such as a
 FlexRadio.
 
-## Current status & goals
+## Where it's up to
 
 - **The synthetic approach failed.** The first version, trained on validated
   synthetic generators and measured on a synthetic benchmark, scored 99% and

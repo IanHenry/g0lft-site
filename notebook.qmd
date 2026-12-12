@@ -1,4 +1,5 @@
 ---
+description: "Working notes, including the wrong turns."
 title: "Notebook"
 listing:
   contents: notebook-posts

@@ -1,5 +1,6 @@
 ---
 title: "Digital voice"
+pagetitle: "What digital voice looks and sounds like: Fusion, DMR and D-STAR"
 description: "What the harsh buzz on 70 cm is, measured from my own hotspot."
 image: clip.jpg
 resources:

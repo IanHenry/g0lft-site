@@ -1,5 +1,6 @@
 ---
 title: "Packet radio"
+pagetitle: "What packet radio looks and sounds like"
 description: "What packets from my node GB7CAM look and sound like, and how to connect to it."
 image: clip.jpg
 resources:

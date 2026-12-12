@@ -1,17 +1,54 @@
 ---
 title: About
+description: "Ian Henry, G0LFT. I found amateur radio by chance in 2025, and it turned out to have a lot in common with my day job."
+image: images/ian-henry.jpg
 ---
 
-# About
+# About me
 
-I’m Dr Ian Henry and I live in a village just south of Cambridge. I am a licensed UK radio amateur and a member of [Cambridge and District Amateur Radio Club (CDARC)](https://www.cdarc.org.uk/), a friendly club which has been serving the Cambridge area since 1919.  I’m also a member of the [Radio Society of Great Britain (RSGB)](https://rsgb.org/) and write for their magazine [RadCom](https://rsgb.org/main/publications-archives/radcom/); my articles and talks are listed on the [Talks & Publications](talks.qmd) page. I sit on the RSGB Technical Forum, and I contribute to the [UK Radio Meteor Beacon project](https://ukmeteorbeacon.org/), which runs the GB3MBA beacon on 50.408MHz for detecting meteor trails.
+::: {.portrait}
+![](images/ian-henry.jpg){fig-alt="Dr Ian Henry"}
+:::
 
-I discovered amateur radio by chance in April 2025 and progressed through the Foundation, Intermediate, and Full licences within the same year, achieving my Full licence with distinction in December 2025. The pace of that journey reflects what I enjoy most about the hobby: learning, experimentation, and deepening understanding.
+I'm Ian Henry, G0LFT, and I live in a village just south of Cambridge. At the
+start of 2025 I'd never heard of amateur radio. I came across it by chance that
+April, and by December I had a Full licence, with distinction.
+[A Year of Listening](blog-posts/2025-12-26-a_year_of_listening.qmd) is how that
+went.
 
-My interests centre on digital modes, SDR, and the theory that sits behind modern amateur radio practice. I spend a lot of time working with modes such as FT8 and JS8, [experimenting with packet radio](projects/gb7cam.qmd), and [building or configuring SDR-based systems](projects.qmd). I’m equally interested in how people learn these technologies and how we explain complex ideas clearly.
+What got me was the signals. I'd watch FT8 read a station I couldn't hear at all
+and think, I know this problem. I work with DNA sequencing data, where you're also
+trying to read something faint through a lot of noise. The two fields found the
+same answers without ever talking to each other, and
+[that became my first RadCom article](talks.qmd#understanding-ft8-through-dna-sequencing-parallels).
 
-Alongside operating, I’m passionate about teaching, training, and helping others enjoy the hobby, particularly by demystifying the underlying concepts rather than focusing only on procedures or equipment. I’m happy to give talks or run tutorials for clubs and groups; the [Talks & Publications](talks.qmd) page has the details.
+So that's what this site is. I try to work out what's really going on, build
+something that shows it, and write down where I went wrong.
 
-That runs through everything here: writing that explains *why* things work rather than only how, and [projects](projects.qmd) that try to make the invisible parts of radio visible. Everything I have written here is on the [Writing](writing.qmd) page, and the equipment is on the [Station](station.qmd) page.
+## What I do in radio
 
-If you’d like to get in touch, collaborate, or talk radio, you can find contact details in the footer.
+- I write for [RadCom](https://rsgb.org/main/publications-archives/radcom/), the
+  magazine of the [Radio Society of Great Britain](https://rsgb.org/), and gave two
+  talks at its 2026 Convention. They're on the [Talks](talks.qmd) page.
+- I run [GB7CAM](projects/gb7cam.qmd), a packet radio node for the Cambridge area.
+- I make free tools, such as [Signal Explorer](apps/signal-explorer/index.qmd), and
+  a free [licence course](https://course.g0lft.org).
+- I sit on the RSGB Technical Forum, and I help with the
+  [UK Radio Meteor Beacon project](https://ukmeteorbeacon.org/), which runs the
+  GB3MBA beacon on 50.408 MHz.
+- I'm a member of the [Cambridge and District Amateur Radio Club](https://www.cdarc.org.uk/),
+  which has been going since 1919 and is a friendly place to start.
+
+## The day job
+
+I'm a computational biologist who now leads data science and AI teams in early
+drug development. Before that I spent thirteen years at the Max Planck Institute
+in Dresden, where I built up its scientific computing group. There's more about
+that at [drianhenry.co.uk](https://drianhenry.co.uk).
+
+This site is my own time and my own views.
+
+## Say hello
+
+If you'd like a talk, spot a mistake, or just want to talk radio, email
+[ian@g0lft.org](mailto:ian@g0lft.org). I'd like to hear from you.

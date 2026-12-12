@@ -10,6 +10,9 @@ format:
 
 # My FT8 Article is Published and I Want to Hear From You
 
+*December 2026: the I and Q article is out now as well, and I've given the FT8 talk. You can
+[watch it here](https://www.youtube.com/watch?v=eiUs-aSVTBU&t=6225s).*
+
 My article "Understanding FT8 Through DNA Sequencing Parallels" is now out in RadCom (May 2026). It explores something I noticed one Saturday morning while watching FT8 decode stations I couldn't hear: the engineering looked remarkably similar to what I work with every day in DNA sequencing.
 
 Both systems face the same challenge: extracting reliable information from incredibly weak signals surrounded by noise. Both use structured message formats, precise timing synchronisation, sophisticated error correction, and quality metrics. The solutions emerged completely independently, yet they're strikingly parallel.

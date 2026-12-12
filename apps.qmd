@@ -57,5 +57,4 @@ the schematic changes speed to match the current in each branch.
 
 The pages work offline once loaded. They sit alongside the free
 [amateur radio training course](https://course.g0lft.org) and the books rather than
-replacing them. Pages so far: tuned circuits (2H), semiconductors (2I) and sampling
-(2F), with further syllabus groups to come.
+replacing them. There are ten pages so far, across all three licence levels, with more to come.

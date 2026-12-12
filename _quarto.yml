@@ -18,7 +18,12 @@ project:
 
 website:
   draft-mode: gone
-  title: ""
+  title: "G0LFT"
+  description: "Radio signals you can watch, and the tools, talks and stories behind them. By Dr Ian Henry, G0LFT."
+  image: https://g0lft.org/images/share.jpg
+  open-graph:
+    locale: en_GB
+  twitter-card: true
   site-url: "https://g0lft.org"
   favicon: images/favicon.ico
   navbar:

@@ -1,4 +1,5 @@
 ---
+description: "What this site collects, and what it doesn't."
 title: Privacy & Disclaimer
 ---
 
@@ -6,7 +7,7 @@ title: Privacy & Disclaimer
 
 ## Privacy & Cookies
 
-We use Google Analytics 4 (GA4) to collect anonymous site usage data.  
+If you say yes to the question at the bottom of the page, this site uses Google Analytics 4 (GA4) to collect anonymous site usage data. If you say no, or say nothing, it never loads.  
 This may involve cookies to track sessions, page views, and returning visitors.
 
 - **Cookies used:** `_ga`, `_gid`

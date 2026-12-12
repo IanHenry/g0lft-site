@@ -45,13 +45,13 @@ I care as much about *why* things work as *how*, and IQ and DSP concepts click
 far faster when you can see them move. These pieces are aimed at demystifying
 the theory rather than just listing procedures.
 
-## Current status & goals
+## Where it's up to
 
 - Setup guide for IQ visualisation with an SDRplay, using GNU Radio and
   Radioconda, plus a lightweight SDRconnect plugin as a quick-start path.
 - Explorations of FM and repeater IQ.
 - The material became a full talk, *Making the invisible visible*, given to
-  CDARC in May 2026 and invited to the RSGB Convention in October 2026, and a
+  CDARC in May 2026 and at the RSGB Convention in October 2026, and a
   RadCom article, *Seeing signals: I and Q from first principles*, in September
   2026.
 - A [purpose-built Raspberry Pi device](raspberry-pi-sdr.qmd) plots live IQ and

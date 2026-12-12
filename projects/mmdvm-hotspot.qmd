@@ -1,5 +1,6 @@
 ---
 title: "MMDVM Digital Voice Hotspot"
+pagetitle: "My MMDVM hotspot on a Raspberry Pi 5"
 description: "A Raspberry Pi and MMDVM hat running WPSD, giving low-power access to the digital voice networks from home."
 status: "In daily use"
 categories: [Digital Voice, C4FM, MMDVM, Raspberry Pi, WPSD]
@@ -7,10 +8,13 @@ categories: [Digital Voice, C4FM, MMDVM, Raspberry Pi, WPSD]
 
 ## What it is
 
-A personal digital voice hotspot: a **Raspberry Pi 5** with a **duplex MMDVM
-hat**, running [**WPSD**](https://w0chp.radio/wpsd/). It puts a low-power
-digital voice access point on my desk, so a handheld can reach the digital voice
-networks without needing to be in range of a repeater.
+This little box on my desk lets a handheld talk to people all over the world, with no
+repeater in range. It's a **Raspberry Pi 5** with a **duplex MMDVM hat**, running
+[**WPSD**](https://w0chp.radio/wpsd/).
+
+If you're building your first, get a simplex board. It's cheaper and simpler, and on a
+Foundation licence it's the safe choice, because a box that sends back out by radio
+what it hears by radio counts as a repeater.
 
 Being duplex, it transmits and receives simultaneously on separate frequencies,
 so it behaves like a miniature repeater rather than imposing the turn-taking a
@@ -37,7 +41,7 @@ It's the piece of infrastructure that made the digital side of the hobby
 practical for me day to day, which is why the wide-IF discovery it prompted
 ended up baked into my [memory-channel builder](radio-memory-builder.qmd).
 
-## Current status & goals
+## Where it's up to
 
 - **Built and in daily use**, running WPSD on a Pi 5 with a duplex MMDVM hat.
 - Gives access to the **DMR** and **YSF** networks.

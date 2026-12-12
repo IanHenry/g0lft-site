@@ -1,17 +1,11 @@
 ---
+description: "Where the pictures on this site come from."
 title: Credits & Attributions
 ---
 
 # Image Credits & Attributions
 
 Some images on this site are sourced from **Creative Commons**, free stock image providers, or generated via AI tools. Transparency and proper attribution are provided where applicable.
-
-## Hero Images
-
-| Image | Source / Method | License / Notes |
-|-------|----------------|----------------|
-
-## Other Images
 
 - Any additional images are either created by Dr Ian Henry or sourced from free-to-use libraries.  
 

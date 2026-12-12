@@ -1,6 +1,6 @@
 ---
 title: "Learn"
-description: "Free material for anyone working towards an amateur radio licence, or wanting to understand what their radio is doing."
+description: "Free material for new radio amateurs, anyone working towards a licence, and anyone who wants to understand what their radio is doing."
 listing:
   id: guides
   contents: guides-posts
@@ -12,9 +12,17 @@ page-layout: full
 
 # Learn
 
-[Free material for anyone working towards a licence, or wanting to understand what their radio is really doing.]{.lede}
+[Free material for anyone with a new licence, working towards one, or wanting to understand what their radio is really doing.]{.lede}
 
 ::: {.tool-grid}
+::: {.tool}
+### Just passed Foundation?
+
+[Find your local repeater](signals/fm-repeater/index.qmd) and see what it looks like.
+You can do it tonight in a web browser. Then carry on with the
+[Intermediate course](https://course.g0lft.org/book/intermediate).
+:::
+
 ::: {.tool}
 ### The licence course
 

@@ -1,31 +1,86 @@
 ---
 title: "Talks & Publications"
+description: "Talks on FT8, I and Q and software defined radio for radio clubs, online or near Cambridge, and my RadCom articles."
+image: images/ian-henry.jpg
 ---
 
 # Talks & Publications
 
-Writing and speaking on amateur radio, digital modes, and the theory behind
-them. I'm particularly interested in explaining *why* things work rather than
-only how, and in finding the parallels between radio and other technical fields.
+[Want a speaker? I give talks to radio clubs, online or in person within reach of Cambridge. They're about why things work, with real signals and very little maths.]{.lede}
 
 ## Invite me
 
-I'm happy to give talks, run tutorials and help with training, online or in
-person within reach of Cambridge. Recent subjects include FT8 and weak-signal
-decoding, I and Q and how an SDR sees a signal, and the free
-[licence course](https://course.g0lft.org) and [Bench Test](https://bench.g0lft.org)
-pages on this site.
+Email [ian@g0lft.org](mailto:ian@g0lft.org) with a rough date and what your club is
+like. You can [watch the FT8 talk](https://www.youtube.com/watch?v=eiUs-aSVTBU&t=6225s)
+before you decide. It runs for about 43 minutes.
 
-For a club or group, that might be:
+## Talks I can give
 
-- a talk for a club evening or a convention;
-- exam tutorials or revision sessions for Foundation, Intermediate or Full
-  candidates;
-- help running a licence course with the material at
-  [course.g0lft.org](https://course.g0lft.org).
+::: {.tool-grid .sig-cards}
+::: {.tool}
+### How FT8 reads what you can't hear
 
-Email [ian@g0lft.org](mailto:ian@g0lft.org) with what you have in mind and a
-rough date.
+FT8 pulls messages out of a band that sounds dead. DNA sequencing has the same
+problem, and the two fields found the same answers.
+
+**Length:** about 40 minutes, then questions \
+**For:** anybody. No biology and no maths \
+**Needs:** a screen
+:::
+
+::: {.tool}
+### What your SDR really sees
+
+A wave is the shadow of something turning. Once you've seen that, you can look at a
+screen and name what's on it.
+
+**Length:** about 35 minutes, then questions \
+**For:** anybody curious about what's on an SDR screen \
+**Needs:** a screen. I bring signals off the air where I can
+:::
+
+::: {.tool}
+### Help with training
+
+Exam tutorials or revision for Foundation, Intermediate or Full, or help running a
+licence course with the free material at [course.g0lft.org](https://course.g0lft.org).
+
+**Length:** up to you \
+**For:** clubs and small groups
+:::
+:::
+
+### A few lines for your newsletter
+
+> Dr Ian Henry, G0LFT, was first licensed in 2025 and held a Full licence by the end
+> of that year. He writes for RadCom, gave two talks at the RSGB Convention in 2026,
+> and runs GB7CAM, a packet radio node near Cambridge. By day he leads data science
+> teams in drug development, which is where his interest in finding messages in noise
+> comes from. His free tools for seeing what radio signals do are at g0lft.org.
+
+There's a [photograph](images/ian-henry.jpg) you're welcome to use with it.
+
+## Upcoming talks
+
+**Thursday 18 February 2027.** Sutton and Cheam Radio Society. *Making the invisible
+visible: understanding your SDR through IQ visualisation.*
+
+## Past talks
+
+- **11 October 2026.** RSGB Convention, Milton Keynes. *Making the invisible visible:
+  understanding your SDR through IQ visualisation.* A recording should appear on the
+  RSGB's YouTube channel in due course. [Signal Explorer](apps/signal-explorer/index.qmd)
+  carries the same material.
+- **10 October 2026.** RSGB Convention, Milton Keynes. *Understanding FT8 through
+  DNA-sequencing parallels.*
+  [Watch it](https://www.youtube.com/watch?v=eiUs-aSVTBU&t=6225s), from 1:43:45 to
+  2:26:30 in the Saturday livestream.
+- **8 May 2026.** [Cambridge and District Amateur Radio Club](https://www.cdarc.org.uk/).
+  *Making the invisible visible: understanding SDR through IQ visualisation.* The first
+  outing, with a [Raspberry Pi SDR](projects/raspberry-pi-sdr.qmd) showing real signals.
+
+The Convention talks are listed in the
+[RSGB's programme](https://rsgb.org/main/about-us/rsgb-convention/rsgb-2026-convention-programme-and-speakers/).
 
 ## Publications
 
@@ -76,94 +131,4 @@ Resources referenced in the article:
   [GNU Radio](https://www.gnuradio.org/about/) ·
   [Radioconda](https://github.com/radioconda/radioconda-installer)
 
-## Upcoming talks
-
-### Making the invisible visible: understanding your SDR through IQ visualisation
-
-**Sutton and Cheam Radio Society**, Thursday 18 February 2027
-
-The IQ talk given again, building I and Q up visually and with minimal
-mathematics, and working through what real signals look like on an IQ plot.
-
-- [Signal Explorer](apps/signal-explorer/index.qmd), which carries the same
-  material
-
-## Past talks
-
-### Understanding FT8 through DNA-sequencing parallels
-
-**RSGB Convention 2026**, Saturday 10 October 2026
-Kents Hill Conference Centre, Milton Keynes
-
-FT8 routinely decodes stations at around −20 dB SNR on bands that sound
-completely dead. DNA sequencing faces the same problem in a different domain:
-reading billions of tiny, noise-swamped molecular signals at better than 99.9%
-accuracy. Both fields arrived independently at the same engineering answers,
-namely structured messages, precise timing, strong error correction, and quality
-metrics. This session uses those parallels to explain how FT8 achieves its
-weak-signal performance. No biology or advanced mathematics required. Based on
-the May 2026 RadCom article of the same title.
-
-The session was livestreamed, and the recording is online: it starts at
-1:43:45 in the
-[Saturday livestream](https://www.youtube.com/watch?v=eiUs-aSVTBU&t=6225s)
-and runs to 2:26:30.
-
-- [RSGB Convention programme and speakers](https://rsgb.org/main/about-us/rsgb-convention/rsgb-2026-convention-programme-and-speakers/)
-
-### Making the invisible visible: understanding your SDR through IQ visualisation
-
-**RSGB Convention 2026**, Sunday 11 October 2026
-Kents Hill Conference Centre, Milton Keynes
-
-IQ data sits at the heart of every modern SDR, yet it's usually presented as an
-equation rather than something you can picture. This session builds I and Q up
-visually and with minimal mathematics: why a single measurement of a wave is
-ambiguous, how quadrature resolves it, and what real signals look like on an IQ
-plot. Examples run from a bare carrier through CW, AM, FM and SSB to digital
-modes like RTTY, FT8, PSK and QAM.
-
-A recording is expected to appear on the RSGB's YouTube channel in due course.
-
-- [RSGB Convention programme and speakers](https://rsgb.org/main/about-us/rsgb-convention/rsgb-2026-convention-programme-and-speakers/)
-- [Signal Explorer](apps/signal-explorer/index.qmd), which carries the same
-  material
-
-### Making the invisible visible: understanding SDR through IQ visualisation
-
-[**Cambridge and District Amateur Radio Club (CDARC)**](https://www.cdarc.org.uk/),
-8 May 2026
-
-The first outing of the IQ talk, given to my home club. Starting from the idea
-that a wave is the shadow of something rotating, it builds up to I and Q, then
-works through what noise, carriers, CW, AM, FM, SSB and the digital modes each
-look like on an IQ plot, with a live Raspberry Pi and RTL-SDR showing real
-signals off air.
-
-- [Raspberry Pi SDR](projects/raspberry-pi-sdr.qmd), the demonstration device
-
-## Tools
-
-Two interactive tools that go alongside the writing and the talks. Both are
-free, run entirely in your browser, and are written and maintained by me.
-
-### Signal Explorer
-
-A radio simulator you can watch and hear. It covers the analogue and digital
-modes, and carries every panel of Figures 4, 5 and 6 from *Seeing signals: I and
-Q from first principles* under its own number. Currently in beta.
-
-- [Signal Explorer](apps/signal-explorer/index.qmd)
-
-### Bench Test
-
-Interactive pages for the technical part of the amateur radio syllabus. Each
-page turns the circuits from a syllabus group into working instruments: move a
-component value and the browser solves the circuit again, so the readings, the
-waveforms and the working underneath all update together. The pages are free,
-run entirely in the browser, and work offline once loaded. They are meant to sit
-alongside a course and the books rather than replace them.
-
-A work in progress, with further syllabus groups still to come.
-
-- [Bench Test](https://bench.g0lft.org), at bench.g0lft.org
+The tools that go with the articles are on the [Tools](apps.qmd) page.

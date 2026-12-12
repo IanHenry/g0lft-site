@@ -45,7 +45,7 @@ These are the parts other people connect to, or that carry on when I'm out.
 ![The hotspot, waiting for a Fusion signal](images/hotspot-photo.jpg){fig-alt="A Raspberry Pi in a clear case with a green radio board, two short antennas and a small screen that says Fusion"}
 
 ::: {}
-![The TinyGS board, listening for a satellite called Norby-2](images/tinygs-photo.jpg){fig-alt="A small white circuit board whose screen reads Norby-2, LoRa at 436.5 megahertz"}
+![The TinyGS board. The ring on the map is the satellite it's following](images/tinygs-photo.jpg){fig-alt="A small white circuit board whose screen shows a map of the world with a ring marking a satellite"}
 
 ![The ON AIR sign](images/onair-photo.jpg){fig-alt="A black sign lit in blue with the G0LFT logo and the words ON AIR"}
 :::

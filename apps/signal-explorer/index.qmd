@@ -1,7 +1,7 @@
 ---
 title: "Signal Explorer"
 pagetitle: "Signal Explorer: seeing I and Q move"
-description: "A radio simulator you can hear."
+description: "Pick a radio mode, then see and hear it in your browser. Add noise and watch it fall apart."
 page-layout: full
 include-in-header:
   text: |
@@ -10,7 +10,7 @@ include-in-header:
 
 ```{=html}
 <h1>Signal Explorer <span class="beta-badge">beta</span></h1>
-<p class="app-beta"><strong>This is a beta.</strong> It is new and still being worked on, so you may find rough edges, and it is not guaranteed to behave on every browser or device. If something looks wrong or does not work, please <a href="/contact.html">tell me</a> or leave a comment at the bottom of the page. That feedback is exactly what I need at this stage.</p>
+<p class="app-beta"><strong>This is a beta.</strong> If something looks wrong, please <a href="/contact.html">tell me</a>.</p>
 <p class="app-lead">A radio simulator you can hear. Pick a mode, push it around with the controls, and watch every view change together. Turn the sound on to hear the audio going in and what comes back out of the receiver.</p>
 <p class="app-lead">Arrived from <em>Seeing signals: I and Q from first principles</em>? Every panel of Figures 4, 5 and 6 is here, marked with its number. Each one has its own link, so <code>#5d</code> opens the airband panel directly.</p>
 <div id="sx">
@@ -55,6 +55,8 @@ include-in-header:
     </figure>
 
   </div>
+
+  <p class="note">When you've had a play: <a href="/thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.html">I and Q in pictures</a>, <a href="/signals.html">ten real signals off the air</a>, or <a href="/errors/">nine tools on how radio corrects errors</a>.</p>
 
   <section class="controls">
 

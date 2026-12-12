@@ -1,5 +1,6 @@
 ---
 title: "Satellites on TinyGS"
+pagetitle: "Hearing satellites with TinyGS: what the signals look like"
 description: "The two kinds of signal my small ground station hears from satellites, and how to set one up."
 image: clip.jpg
 resources:
@@ -27,7 +28,7 @@ First LoRa, as rows of sloping lines. Then a narrow band of FSK, which switches 
 
 TinyGS is a network of small home ground stations. Its server tells mine which satellite to listen for. Mine has logged over a thousand packets since October 2026, and nearly all the LoRa ones were weaker than the noise. That's why this clip is modelled: a real recording would look empty.
 
-![My board, listening for a satellite called Norby-2 on 436.5 MHz.](board.jpg){fig-alt="A small white circuit board whose screen reads Norby-2, LoRa at 436.5 megahertz"}
+![My board. The ring on the map is the satellite it's following.](board.jpg){fig-alt="A small white circuit board whose screen shows a map of the world with a ring marking a satellite"}
 
 ## Try it yourself
 

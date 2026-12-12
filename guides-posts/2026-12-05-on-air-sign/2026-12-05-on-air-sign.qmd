@@ -3,7 +3,7 @@ title: "An ON AIR sign that listens to the shack"
 description: "A 3D-printed, two-colour ON AIR sign with a XIAO ESP32-S3 inside, driven by the FLEX-8400 over MQTT."
 author: "Ian Henry, G0LFT"
 date: "2026-12-05"
-image: ./images/sign-white.png
+image: ./images/sign-photo.jpg
 categories:
   - Builds
   - 3D Printing
@@ -17,7 +17,7 @@ format:
 
 # An ON AIR sign that listens to the shack
 
-![The bar sign lit white, its usual state. This is a drawing made from the sign's own artwork, not a photograph: photos will replace it.](images/sign-white.png)
+![The finished sign in the shack.](images/sign-photo.jpg){fig-alt="A black sign lit in blue and white with the G0LFT logo and the words ON AIR"}
 
 Whenever I key up, the family needs to know not to wander in and start a conversation. A
 switch on the wall gets forgotten, so this sign doesn't have one. It listens to the same MQTT
@@ -34,7 +34,9 @@ I went through a phase of giving it more colours (amber for TUNE, purple while F
 running, cyan for the DMR hotspot, green blinks for PSK Reporter spots) and took them all out
 again. A sign is most useful when you can read it from the doorway without a key.
 
-::: {layout-ncol=3}
+::: {layout-ncol=2}
+![White: its usual state.](images/sign-white.png)
+
 ![Green: SmartSDR is connected.](images/sign-green.png)
 
 ![Red: on air.](images/sign-red.png)
@@ -42,7 +44,7 @@ again. A sign is most useful when you can read it from the doorway without a key
 ![Blue, pulsing slowly: the sign cannot hear the shack.](images/sign-blue.png)
 :::
 
-The same drawing in the other three colours.
+These four are drawings made from the sign's own artwork.
 
 ## The enclosure
 

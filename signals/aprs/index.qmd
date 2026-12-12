@@ -1,5 +1,6 @@
 ---
 title: "APRS"
+pagetitle: "What APRS looks and sounds like on 144.800 MHz"
 description: "The short harsh bursts on 144.800 MHz, and how to read them."
 image: clip.jpg
 resources:

@@ -1,5 +1,6 @@
 ---
 title: "Morse"
+pagetitle: "Reading Morse by eye on a waterfall"
 description: "Three Morse stations in a contest, side by side, with every dot and dash in view."
 image: clip.jpg
 resources:

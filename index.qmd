@@ -1,6 +1,9 @@
 ---
 title: "G0LFT"
-description: "Dr Ian Henry, G0LFT: writing, talks and tools that follow a radio signal from the antenna to the decoded message."
+pagetitle: "What radio signals look like, and how they work"
+image: images/share.jpg
+image-alt: "Waterfalls of aircraft, a voice, LoRa and FT8, with the G0LFT logo"
+description: "Ten radio signals you can watch move, with the tools, talks and stories behind them. By Dr Ian Henry, G0LFT."
 listing:
   id: latest
   contents:
@@ -20,8 +23,30 @@ page-layout: full
 
 # Follow the signal
 
-[From the antenna to the decoded message, every stage has a story. I write about it in RadCom, talk about it at clubs and conventions, and build tools so you can see it for yourself.]{.lede}
+[By day I lead data science teams in drug development, and a lot of that starts with DNA sequencing. In the evenings I play with radio. Both are about getting a message out of noise. Here's what I've built, what I got wrong, and what the signals look like.]{.lede}
 :::
+
+::: {.block .home-signals}
+## What radio looks like
+
+Ten signals from my station, from aircraft to Morse. Pick one and watch it move.
+Most have something to try tonight with only a web browser.
+
+```{=html}
+<div class="signal-map">
+<div class="sig"><div class="sig-f">1090 MHz</div><div class="sig-t"><strong><a href="signals/aircraft-adsb/index.qmd">Aircraft</a></strong><span><b>Track aircraft.</b> Each thin line is a message from a plane.</span></div><div class="sig-i"><img src="images/signal-map/adsb.jpg" alt="A sixteenth of a second of aircraft messages on 1090 MHz" width="1400" height="150"></div></div>
+<div class="sig"><div class="sig-f">145.750 MHz</div><div class="sig-t"><strong><a href="signals/fm-repeater/index.qmd">An FM repeater</a></strong><span><b>See somebody talking.</b> The line widens with the voice.</span></div><div class="sig-i"><img src="images/signal-map/gb3pi.jpg" alt="Ten seconds of an FM repeater, a thin line that widens with speech" width="1400" height="150"></div></div>
+<div class="sig"><div class="sig-f">14.074 MHz</div><div class="sig-t"><strong><a href="signals/ft8/index.qmd">FT8</a></strong><span><b>Copy signals too weak to hear.</b> One minute of stations, all keeping time.</span></div><div class="sig-i"><img src="images/signal-map/ft8.jpg" alt="One minute of FT8, many parallel wavering lines in 15 second blocks" width="1400" height="150"></div></div>
+</div>
+```
+
+[See all ten signals](signals.qmd){.more-link}
+:::
+
+::: {.block}
+## From the antenna to the message
+
+Every stage has a story. These are the ones I've written about.
 
 ::: {.chain-wrap}
 ```{=html}
@@ -56,7 +81,7 @@ Getting a software-defined radio to hand over its raw samples.
 
 *Seeing signals*, RadCom, September 2026. What an SDR actually sees.
 
-[The article](talks.qmd#seeing-signals-i-and-q-from-first-principles) · [In pictures](thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd) · [Signal Explorer](apps/signal-explorer/index.qmd)
+[About the article](talks.qmd#seeing-signals-i-and-q-from-first-principles) · [In pictures](thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd) · [Signal Explorer](apps/signal-explorer/index.qmd)
 :::
 
 ::: {.stage}
@@ -66,7 +91,7 @@ Getting a software-defined radio to hand over its raw samples.
 
 *Understanding FT8*, RadCom, May 2026. How a message survives the noise.
 
-[The article](talks.qmd#understanding-ft8-through-dna-sequencing-parallels)
+[About the article](talks.qmd#understanding-ft8-through-dna-sequencing-parallels) · [Watch the talk](https://www.youtube.com/watch?v=eiUs-aSVTBU&t=6225s) · [Nine tools to try](errors/index.html)
 :::
 
 ::: {.stage}
@@ -80,17 +105,6 @@ Teaching a machine to name the signals on a waterfall.
 :::
 :::
 :::
-
-::: {.block .work-list}
-## Selected work
-
-- [Seeing signals: I and Q from first principles](talks.qmd#seeing-signals-i-and-q-from-first-principles) [RadCom, September 2026]{.kind}
-- [Understanding FT8 through DNA-sequencing parallels](talks.qmd#understanding-ft8-through-dna-sequencing-parallels) [RadCom, May 2026]{.kind}
-- [Signal Explorer](apps/signal-explorer/index.qmd) [Browser tool]{.kind}
-- [Bench Test](https://bench.g0lft.org) [Interactive syllabus circuits]{.kind}
-- [GB7CAM](projects/gb7cam.qmd) [Packet node, Cambridge]{.kind}
-- [Two talks at the RSGB Convention](talks.qmd#past-talks) [October 2026]{.kind}
-- [The licence course](https://course.g0lft.org) [Free training course]{.kind}
 :::
 
 ::: {.block .split}
@@ -111,7 +125,7 @@ person within reach of Cambridge.
 
 - Two talks at the RSGB Convention, Milton Keynes, October 2026
 - Next: Sutton and Cheam Radio Society, 18 February 2027
-- A free licence course, with Bench Test alongside it
+- A [free licence course](https://course.g0lft.org), with [Bench Test](https://bench.g0lft.org) alongside it
 
 [Talks, publications and how to invite me](talks.qmd){.more-link}
 :::

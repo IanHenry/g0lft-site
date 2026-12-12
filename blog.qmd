@@ -1,4 +1,5 @@
 ---
+description: "Stories about radio, learning and the things I've tried."
 title: "Blog"
 listing:
   contents: blog-posts

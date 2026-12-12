@@ -1,5 +1,6 @@
 ---
 title: "FT8"
+pagetitle: "What FT8 looks like on a waterfall"
 description: "Dozens of FT8 stations at once on 20 metres, all keeping time."
 image: clip.jpg
 resources:

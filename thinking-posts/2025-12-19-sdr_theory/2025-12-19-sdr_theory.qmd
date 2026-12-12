@@ -1,5 +1,6 @@
 ---
 title: "What your SDR sees: I and Q in pictures"
+pagetitle: "I and Q explained in pictures: what your SDR sees"
 date: 2025-12-19
 date-modified: 2026-12-05
 author: "Ian Henry, G0LFT"

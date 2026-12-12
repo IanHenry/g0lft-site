@@ -1,5 +1,6 @@
 ---
 title: "An FM repeater"
+pagetitle: "What an FM repeater looks like on a waterfall and an I/Q plot"
 description: "GB3PI on a waterfall and an I/Q plot at the same moment, and why one is a line and the other a ring."
 image: clip.jpg
 resources:
@@ -39,7 +40,7 @@ Look up a repeater on [ukrepeater.net](https://ukrepeater.net/repeaterlist.html)
 ::: {.tool}
 ### Hardware
 
-None to start with. Later, a USB receiver, often called a dongle. It plugs into a computer and costs far less than a radio.
+Your handheld, if you have one, to hear it while you watch. If not, a web browser is enough. Later, a USB receiver, often called a dongle. It plugs into a computer and costs far less than a radio.
 :::
 
 ::: {.tool}

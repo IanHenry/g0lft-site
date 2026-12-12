@@ -1,5 +1,6 @@
 ---
 title: "MeshCore and LoRa"
+pagetitle: "What a LoRa signal looks like on a waterfall: MeshCore"
 description: "What a LoRa message from my own MeshCore node looks like, and how to join in."
 image: clip.jpg
 resources:

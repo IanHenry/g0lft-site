@@ -1,5 +1,6 @@
 ---
 title: "Broadcast FM"
+pagetitle: "What broadcast FM and RDS look like on a waterfall"
 description: "An ordinary radio station, with its name tucked inside the signal."
 image: clip.jpg
 resources:

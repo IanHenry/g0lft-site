@@ -38,7 +38,7 @@ It's a demonstration tool for the IQ talk more than an instrument, which is why
 it's deliberately built from cheap, easily sourced components that anyone could
 copy.
 
-## Current status & goals
+## Where it's up to
 
 - **Built and working**, and used live as part of the
   *Making the invisible visible* talk.

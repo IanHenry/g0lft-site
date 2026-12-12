@@ -1,4 +1,5 @@
 ---
+description: "A packet node, a signal classifier, a hotspot and other things I've built."
 title: "Projects"
 listing:
   contents: projects
@@ -14,10 +15,5 @@ page-layout: full
 
 # Projects
 
-A home for the things I'm building around amateur radio: packet infrastructure,
-machine learning for signal identification, SDR experiments, and tools that make
-the underlying DSP visible.
-
-Each project has its own page describing what it is, why I built it, where it's
-at now, and links to related writing. Some are live services, others are ongoing
-experiments and works in progress.
+Things I've built, and what each one taught me. Some run all day and other people use
+them. Others are experiments that aren't finished.
