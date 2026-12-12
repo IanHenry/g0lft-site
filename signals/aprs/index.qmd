@@ -1,0 +1,58 @@
+---
+title: "APRS"
+description: "The short harsh bursts on 144.800 MHz, and how to read them."
+image: clip.jpg
+resources:
+  - clip.jpg
+---
+
+# APRS
+
+[144.800 MHz · See who is nearby]{.eyebrow}
+
+```{=html}
+<figure class="sig-clip">
+<video controls preload="none" playsinline poster="clip.jpg" width="1280" height="624" aria-label="Waterfall and I/Q plot of APRS bursts on 144.800 MHz, thirteen seconds"><source src="clip.mp4" type="video/mp4"></video>
+<figcaption>Recorded at my station, with sound. On the left is the waterfall: brighter is stronger, and the newest is at the top. On the right is the I/Q plot of the same moment: how far out the dot is shows the strength, and how fast it turns shows how far it is from where I tuned.</figcaption>
+</figure>
+```
+
+## What you see
+
+Single short bursts, and a ring while each one lasts. It's quiet in between, so wait for the next one.
+
+[The same two tones as packet radio. Each burst is about a second long.]{.signal-note}
+
+## What it is
+
+APRS stands for Automatic Packet Reporting System. It's packet radio used for positions and short messages. The first burst here is a digipeater in Chelmsford saying where it is. A digipeater is a station that repeats other people's packets. If you've heard a rough noise on this frequency and wondered what it was, this is it.
+
+## Try it yourself
+
+::: {.tool-grid .sig-cards}
+::: {.tool}
+### Start here
+
+Find your own town on [aprs.fi](https://aprs.fi), then listen on 144.800 MHz.
+:::
+
+::: {.tool}
+### Hardware
+
+The handheld you have and an audio lead, or a USB receiver, often called a dongle. It plugs into a computer and costs far less than a radio.
+:::
+
+::: {.tool}
+### Software
+
+[Dire Wolf](https://github.com/wb2osz/direwolf), which is free.
+:::
+:::
+
+## More on this site
+
+- [Packet radio](../packet/index.qmd), the same signal, used for mail and chat
+- [Why I Built GB7CAM](../../blog-posts/2026-07-24-why-i-built-gb7cam/2026-07-24-why-i-built-gb7cam.qmd), APRS was how I got into data over radio
+- [What your SDR sees: I and Q in pictures](../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd), if the ring and the dot are new to you
+- Next down the dial: [Broadcast FM](../broadcast-fm/index.qmd), 96.0 MHz
+- [All ten signals](../../signals.qmd)

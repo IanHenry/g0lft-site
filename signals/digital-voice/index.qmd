@@ -1,0 +1,62 @@
+---
+title: "Digital voice"
+description: "What the harsh buzz on 70 cm is, measured from my own hotspot."
+image: clip.jpg
+resources:
+  - clip.jpg
+---
+
+# Digital voice
+
+[70 cm band · Talk on the digital voice networks]{.eyebrow}
+
+```{=html}
+<figure class="sig-clip">
+<video controls preload="none" playsinline poster="clip.jpg" width="1280" height="624" aria-label="Waterfall and I/Q plot of a digital voice signal, nine seconds"><source src="clip.mp4" type="video/mp4"></video>
+<figcaption>My own hotspot, recorded off the air, with sound. On the left is the waterfall: brighter is stronger, and the newest is at the top. On the right is the I/Q plot of the same moment: how far out the dot is shows the strength, and how fast it turns shows how far it is from where I tuned.</figcaption>
+</figure>
+```
+
+## What you see
+
+A solid band that looks the same through speech and pauses for as long as the hotspot is sending, and a ring on the I/Q plot.
+
+[12.5 kHz channel. Four frequencies, 900 and 2,700 Hz either side of the middle, with a new one chosen 4,800 times a second.]{.signal-note}
+
+## What it is
+
+The radio turns your voice into numbers and sends those. This is Yaesu's version, called Fusion. The dot turns at one of four speeds, and each speed stands for two bits. I measured mine and it matches Yaesu's document. The noise you hear is what an ordinary FM radio makes of it.
+
+## Try it yourself
+
+::: {.tool-grid .sig-cards}
+::: {.tool}
+### Start here
+
+Look up your nearest digital repeater on [ukrepeater.net](https://ukrepeater.net/repeaterlist.html) and listen to it on an ordinary FM handheld. If you hear the buzz in this clip, you're in range.
+:::
+
+::: {.tool}
+### Hardware
+
+A digital radio for the system your local repeater uses. A hotspot helps if there's no repeater in range. It's a small gateway on your desk that joins the radio to the internet. You need an amateur licence to transmit.
+:::
+
+::: {.tool}
+### Software
+
+[WPSD Classic](https://w0chp.radio/wpsd-project/) if you build a hotspot. It's free.
+:::
+:::
+
+## Change it and see
+
+[Open an FM repeater in Signal Explorer](../../apps/signal-explorer/index.qmd#5b). The ring is the same. What differs is how it turns.
+
+## More on this site
+
+- [MMDVM Digital Voice Hotspot](../../projects/mmdvm-hotspot.qmd), how I built this one
+- [Radio Memory Builder](../../projects/radio-memory-builder.qmd), for getting the repeaters into a Yaesu
+- [What your SDR sees: I and Q in pictures](../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd), if the ring and the dot are new to you
+- Next down the dial: [An FM repeater](../fm-repeater/index.qmd), 145.750 MHz
+- [All ten signals](../../signals.qmd)

@@ -1,0 +1,58 @@
+---
+title: "MeshCore and LoRa"
+description: "What a LoRa message from my own MeshCore node looks like, and how to join in."
+image: clip.jpg
+resources:
+  - clip.jpg
+---
+
+# MeshCore and LoRa
+
+[869.618 MHz · Send texts without a phone network]{.eyebrow}
+
+```{=html}
+<figure class="sig-clip">
+<video controls loop preload="none" playsinline poster="clip.jpg" width="1280" height="624" aria-label="Waterfall and I/Q plot of a LoRa message from a MeshCore node, ten seconds"><source src="clip.mp4" type="video/mp4"></video>
+<figcaption>My own node, slowed down 50 times, silent. On the left is the waterfall: brighter is stronger, and the newest is at the top. On the right is the I/Q plot of the same moment: how far out the dot is shows the strength, and how fast it turns shows how far it is from where I tuned.</figcaption>
+</figure>
+```
+
+## What you see
+
+Sloping lines that cross the waterfall from left to right, then start again at the left. Two slope the other way, and they mark the end of the opening pattern. On the I/Q plot it's a ring, because the strength never changes.
+
+[62.5 kHz wide. Each sweep takes about four thousandths of a second.]{.signal-note}
+
+## What it is
+
+LoRa is a way of sending small messages a long way on very little power. It sends each piece as a sweep in frequency, called a chirp. A receiver that knows the shape of the sweep can find it when it's weaker than the noise. MeshCore uses it to pass text messages from node to node. It isn't amateur radio. It uses a band that needs no licence, so anybody can join in, as long as they keep to the limits on power and time on the air.
+
+## Try it yourself
+
+::: {.tool-grid .sig-cards}
+::: {.tool}
+### Start here
+
+Open the [MeshCore map](https://map.meshcore.io/) and see whether anybody near you has a node.
+:::
+
+::: {.tool}
+### Hardware
+
+A small LoRa board for the 868 MHz band, such as a Heltec or a RAK.
+:::
+
+::: {.tool}
+### Software
+
+[MeshCore](https://github.com/meshcore-dev/MeshCore), which is free and open source. Set the board up as a companion, which is a node that your phone connects to.
+:::
+:::
+
+## More on this site
+
+- [Satellites on TinyGS](../satellites-tinygs/index.qmd), the same kind of signal from orbit
+- [My station](../../station.qmd), where the node lives
+- [What your SDR sees: I and Q in pictures](../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd), if the ring and the dot are new to you
+- Next down the dial: [Satellites on TinyGS](../satellites-tinygs/index.qmd), 400 to 438 MHz
+- [All ten signals](../../signals.qmd)

@@ -1,24 +1,83 @@
 ---
-title: My Station
+title: "My station"
+description: "The radios, receivers and Raspberry Pis at G0LFT, and what each of them is for."
+image: images/shack.jpg
 ---
 
-# Station
+# My station
 
-I operate HF, VHF, and UHF using a mixture of fixed, mobile, and portable equipment, with a particular focus on digital modes and SDR-based systems.
+I spend more time finding out how things work than chasing contacts, and the
+shack shows it. There are ordinary radios, receivers that hand over
+the signal before any radio has turned it into sound, and a row of small computers
+that run all day.
 
-My current setup includes:
+I was first licensed in 2025, so none of this is the work of a lifetime. GB7CAM
+started with a £20 Raspberry Pi and a £10 handheld.
 
-- HF base and portable operation (including POTA)
-- VHF/UHF FM and digital voice, in the shack and mobile
-- Homebrew and commercial SDR receivers
-- Raspberry Pi–based packet and digital voice infrastructure
+![The shack in 2026. On the middle shelf are the Icom IC-705 and IC-7100, a
+Yaesu mobile and the Yaesu FT-710. Below them, next to the FlexRadio 8400, is GB7CAM:
+the small blue NinoTNC on top of the Tait radio, with its power supply underneath.
+The white keyboard on the left is the Raspberry Pi 400 that runs it, and the Kenwood
+handheld on the top shelf is the £10 one it started with. The screen shows 20 metres.](images/shack.jpg){fig-alt="A two shelf radio bench with several transceivers, a large FlexRadio, a curved screen showing a waterfall, handhelds on chargers and a laptop"}
 
-Several of these have grown into projects in their own right: the
-[GB7CAM packet node](projects/gb7cam.qmd), my
-[MMDVM digital voice hotspot](projects/mmdvm-hotspot.qmd), a
-[Raspberry Pi IQ visualiser](projects/raspberry-pi-sdr.qmd), and the
-[memory-channel builder](projects/radio-memory-builder.qmd) that programmes my
-Yaesu radios.
+## What runs all day
 
-I periodically update this page as my setup evolves.
+These are the parts other people connect to, or that carry on when I'm out.
 
+- **[GB7CAM](projects/gb7cam.qmd)**, a packet node on 144.950 MHz. People leave
+  mail on it, chat on it, and watch its DX cluster, a live list of who is being
+  heard where. It's a Raspberry Pi 400, a NinoTNC, which turns packets into sound,
+  a Tait 2000, a radio built for commercial use, and a Diamond X50 antenna.
+- **Four computer networks run by amateurs.** GB7CAM is on all of them, and
+  [Four networks, one prefix](thinking-posts/2026-09-06-four-networks-one-prefix/2026-09-06-four-networks-one-prefix.qmd)
+  explains how they fit together.
+- **[A digital voice hotspot](projects/mmdvm-hotspot.qmd)**, for DMR and Fusion.
+- **[A MeshCore node](signals/meshcore-lora/index.qmd)**, passing text messages
+  over LoRa.
+- **[A TinyGS ground station](signals/satellites-tinygs/index.qmd)**, which
+  listens for small satellites.
+- **MQTT**, a small message service that ties it together. One Pi collects what
+  the radios and nodes are doing, and things like the
+  [ON AIR sign](guides-posts/2026-12-05-on-air-sign/2026-12-05-on-air-sign.qmd)
+  listen to it.
+
+::: {layout="[34,66]" layout-valign="top"}
+![The hotspot, waiting for a Fusion signal](images/hotspot-photo.jpg){fig-alt="A Raspberry Pi in a clear case with a green radio board, two short antennas and a small screen that says Fusion"}
+
+::: {}
+![The TinyGS board, listening for a satellite called Norby-2](images/tinygs-photo.jpg){fig-alt="A small white circuit board whose screen reads Norby-2, LoRa at 436.5 megahertz"}
+
+![The ON AIR sign](images/onair-photo.jpg){fig-alt="A black sign lit in blue with the G0LFT logo and the words ON AIR"}
+:::
+:::
+
+## Radios
+
+| Radio | What I use it for |
+|:---|:--------|
+| **FlexRadio 8400** | HF. It samples the band directly and hands the raw data to my own software. It has its own tuner built in |
+| **Yaesu FT-710** | HF, with a mAT-30 tuner. It's also the next step for GB7CAM, which I want to put on HF as well |
+| **Icom IC-705 and IC-7100** | Both cover HF to 70 cm, and both can hand their signal to a computer over USB, which makes them good for experiments |
+| **Yaesu FTM-200DE** | FM and Fusion in the shack |
+| **Yaesu FTM-310** | FM and Fusion in the car |
+| **Yaesu FT5D** | The handheld I use with the hotspot |
+
+: {tbl-colwidths="[32,68]"}
+
+## Receivers and test gear
+
+| Kit | What I use it for |
+|:---|:--------|
+| **SDRplay RSPdx-R2** | Several of the [signals on this site](signals.qmd) were recorded on it |
+| **RTL-SDR** | Inside the [Raspberry Pi SDR](projects/raspberry-pi-sdr.qmd) I take to talks |
+| **LibreSDR** | Making known signals on the bench and checking what comes back |
+| **Raspberry Pi Pico 2** | Generating I and Q, to see what a receiver's faults look like |
+
+: {tbl-colwidths="[32,68]"}
+
+## What I've written to go with it
+
+- [Signal Explorer](apps/signal-explorer/index.qmd), a radio simulator in the
+  browser
+- [A memory channel builder](projects/radio-memory-builder.qmd) for the Yaesus
+- [The other projects](projects.qmd)

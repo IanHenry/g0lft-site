@@ -1,0 +1,62 @@
+---
+title: "Aircraft: ADS-B"
+description: "What the signals behind every flight tracking website look like, on a waterfall and an I/Q plot."
+image: clip.jpg
+resources:
+  - clip.jpg
+---
+
+# Aircraft: ADS-B
+
+[1090 MHz · Track aircraft]{.eyebrow}
+
+```{=html}
+<figure class="sig-clip">
+<video controls loop preload="none" playsinline poster="clip.jpg" width="1280" height="624" aria-label="Waterfall and I/Q plot of aircraft messages on 1090 MHz, ten seconds"><source src="clip.mp4" type="video/mp4"></video>
+<figcaption>Recorded at my station, slowed down 20 times, silent. On the left is the waterfall: brighter is stronger, and the newest is at the top. On the right is the I/Q plot of the same moment: how far out the dot is shows the strength, and how fast it turns shows how far it is from where I tuned.</figcaption>
+</figure>
+```
+
+## What you see
+
+Each thin line on the waterfall is one message from a plane. On the I/Q plot the dot is either in the middle or out at the end, because the signal is either off or on.
+
+[Each message lasts about a tenth of a millisecond. The signal is switched on and off.]{.signal-note}
+
+## What it is
+
+ADS-B is how flight tracking websites know where the planes are. Airliners send their position about twice a second, and their speed and other details in between, all on this one frequency. The messages sometimes collide. It switches on and off like Morse, a million times a second, but each bit is one pulse, and what matters is whether it comes early or late.
+
+## Try it yourself
+
+::: {.tool-grid .sig-cards}
+::: {.tool}
+### Start here
+
+Open a [live aircraft map](https://globe.adsbexchange.com/), find a plane you can see or hear, and read its height and speed. That came from signals like these.
+:::
+
+::: {.tool}
+### Hardware
+
+Nothing for the map. To receive it yourself, a USB receiver, often called a dongle. It plugs into a computer and costs far less than a radio. The antenna only needs to be about 7 cm long.
+:::
+
+::: {.tool}
+### Software
+
+[readsb](https://github.com/wiedehopf/readsb) with the [tar1090](https://github.com/wiedehopf/tar1090) map, free, on a Raspberry Pi. Its author has a [step by step guide](https://github.com/wiedehopf/adsb-scripts/wiki/Automatic-installation-for-readsb).
+:::
+:::
+
+## Change it and see
+
+[Open Morse in Signal Explorer](../../apps/signal-explorer/index.qmd#6a). It's switched on and off too, slow enough to watch.
+
+## More on this site
+
+- [Raspberry Pi SDR](../../projects/raspberry-pi-sdr.qmd), a receiver you can build that draws this
+- [My talks](../../talks.qmd), the I/Q talk includes this recording
+- [What your SDR sees: I and Q in pictures](../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd), if the ring and the dot are new to you
+- Next down the dial: [MeshCore and LoRa](../meshcore-lora/index.qmd), 869.618 MHz
+- [All ten signals](../../signals.qmd)

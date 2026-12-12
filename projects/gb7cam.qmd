@@ -55,5 +55,6 @@ service rather than reading about it. It started with a £20 Raspberry Pi and a
 
 ## Related posts
 
+- [What packet looks like on the air](../signals/packet/index.qmd)
 - [Why I Built GB7CAM](../blog-posts/2026-07-24-why-i-built-gb7cam/2026-07-24-why-i-built-gb7cam.qmd)
 - [Packet Networks and Protein Networks](../notebook-posts/2026-07-24-packet-networks-and-protein-networks/2026-07-24-packet-networks-and-protein-networks.qmd)

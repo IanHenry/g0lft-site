@@ -42,6 +42,14 @@ needed.
 :::
 :::
 
+## Signals off the air
+
+Ten signals from my station, from aircraft to Morse. Each one is shown on a
+waterfall and an I/Q plot together, with what you need to try it yourself. Most
+have something to look at with only a web browser.
+
+[See the ten signals](signals.qmd){.more-link}
+
 ## Guides
 
 Practical guides to setting up equipment and software.

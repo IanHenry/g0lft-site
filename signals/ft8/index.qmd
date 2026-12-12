@@ -1,0 +1,62 @@
+---
+title: "FT8"
+description: "Dozens of FT8 stations at once on 20 metres, all keeping time."
+image: clip.jpg
+resources:
+  - clip.jpg
+---
+
+# FT8
+
+[14.074 MHz · Copy signals too weak to hear]{.eyebrow}
+
+```{=html}
+<figure class="sig-clip">
+<video controls preload="none" playsinline poster="clip.jpg" width="1280" height="624" aria-label="Waterfall and I/Q plot of many FT8 stations on 14.074 MHz, sixteen seconds"><source src="clip.mp4" type="video/mp4"></video>
+<figcaption>Recorded at my station, with sound. On the left is the waterfall: brighter is stronger, and the newest is at the top. On the right is the I/Q plot of the same moment: how far out the dot is shows the strength, and how fast it turns shows how far it is from where I tuned.</figcaption>
+</figure>
+```
+
+## What you see
+
+Dozens of thin wavering lines that all stop and start together. Look for the gap, which is everybody changing over. On the I/Q plot it's a cloud, because it's everybody at once.
+
+[Each station is about 50 Hz wide and sends for 12.6 seconds in a 15 second turn.]{.signal-note}
+
+## What it is
+
+Each line is one station stepping between eight tones. They stay in step by the clock, and each is so narrow that dozens fit in the room of one voice. Each message carries extra bits, so the computer can repair what the noise spoils. That's how it [reads stations you can't hear](../../errors/index.html).
+
+## Try it yourself
+
+::: {.tool-grid .sig-cards}
+::: {.tool}
+### Start here
+
+Open the [Hack Green HF receiver](http://hackgreensdr.org:8901/) at 14.074 MHz on upper sideband and watch for the gaps.
+:::
+
+::: {.tool}
+### Hardware
+
+None to watch. To decode, a radio or receiver with SSB.
+:::
+
+::: {.tool}
+### Software
+
+[WSJT-X](https://wsjtx.github.io/wsjtx/index.html), free, when you want to read the messages. Set your computer's clock accurately first, or nothing decodes.
+:::
+:::
+
+## Change it and see
+
+[Open FT8 in Signal Explorer](../../apps/signal-explorer/index.qmd#6c). The signals have the right shape and timing, but they carry random data and not messages.
+
+## More on this site
+
+- [My FT8 article](../../blog-posts/2026-04-25-ft8_dna_radcom.qmd), what it has in common with DNA sequencing
+- [AI Signal Classifier](../../projects/ai-signal-classifier.qmd), teaching a machine to name signals like this
+- [What your SDR sees: I and Q in pictures](../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd), if the ring and the dot are new to you
+- Next down the dial: [Morse](../morse/index.qmd), 14.019 MHz
+- [All ten signals](../../signals.qmd)

@@ -1,0 +1,42 @@
+---
+title: "Signals off the air"
+description: "Ten signals from my station, what each one looks like, and what you can do with it."
+page-layout: full
+---
+
+# Signals off the air
+
+[Most of what I build starts with a signal I wanted to understand. These are the ten I keep coming back to.]{.lede}
+
+Highest frequency is at the top. Each strip is a waterfall on its side, with time
+running left to right. Open one to see it move beside its I/Q plot, find out what
+you'd need to try it, and see what I've built or written about it.
+
+A waterfall is a picture of signals over time, and brighter means stronger. An
+I/Q plot shows the same signal as a moving dot. Its distance from the middle is
+the strength, and how fast it goes round shows how far off tune it is.
+
+**For tonight:** aircraft, MeshCore, TinyGS, the repeater, packet, APRS, FT8 and
+Morse all have something to look at with only a web browser. Digital voice needs a
+handheld, and broadcast FM needs a car or kitchen radio.
+
+```{=html}
+<div class="signal-map">
+<div class="sig"><div class="sig-f">1090 MHz</div><div class="sig-t"><strong><a href="signals/aircraft-adsb/index.qmd">Aircraft: ADS-B</a></strong><span><b>Track aircraft.</b> Each thin line is a message from a plane.</span></div><div class="sig-i"><img src="images/signal-map/adsb.jpg" alt="A sixteenth of a second of aircraft messages on 1090 MHz" width="1400" height="150" loading="lazy"></div></div>
+<div class="sig"><div class="sig-f">869.618 MHz</div><div class="sig-t"><strong><a href="signals/meshcore-lora/index.qmd">MeshCore and LoRa</a></strong><span><b>Send texts without a phone network.</b> My own node. Each slope is one sweep in frequency.</span></div><div class="sig-i"><img src="images/signal-map/meshcore.jpg" alt="A third of a second of LoRa, a row of rising chirps" width="1400" height="150" loading="lazy"></div></div>
+<div class="sig sig-model"><div class="sig-f">400 to 438 MHz</div><div class="sig-t"><strong><a href="signals/satellites-tinygs/index.qmd">Satellites on TinyGS</a></strong><span><b>Hear satellites.</b> My ground station hears two kinds: sweeps on the left, and a narrow band that switches between two frequencies.</span></div><div class="sig-i"><img src="images/signal-map/tinygs.jpg" alt="A modelled LoRa packet of steep sweeps, then a narrow FSK one" width="1400" height="150" loading="lazy"><em>Modelled</em></div></div>
+<div class="sig"><div class="sig-f">70 cm band</div><div class="sig-t"><strong><a href="signals/digital-voice/index.qmd">Digital voice</a></strong><span><b>Talk on the digital voice networks.</b> Fusion, from the hotspot on my desk.</span></div><div class="sig-i"><img src="images/signal-map/hotspot.jpg" alt="Ten seconds of a digital voice net, a solid band with one short break" width="1400" height="150" loading="lazy"></div></div>
+<div class="sig"><div class="sig-f">145.750 MHz</div><div class="sig-t"><strong><a href="signals/fm-repeater/index.qmd">An FM repeater</a></strong><span><b>See somebody talking.</b> This is GB3PI. The line widens with the voice.</span></div><div class="sig-i"><img src="images/signal-map/gb3pi.jpg" alt="Ten seconds of an FM repeater, a thin line that widens with speech" width="1400" height="150" loading="lazy"></div></div>
+<div class="sig sig-model"><div class="sig-f">144.950 MHz</div><div class="sig-t"><strong><a href="signals/packet/index.qmd">Packet radio</a></strong><span><b>Leave a message on a radio mailbox.</b> This is GB7CAM, the node I run.</span></div><div class="sig-i"><img src="images/signal-map/gb7cam.jpg" alt="Four modelled packet bursts, each starting with a steady pattern" width="1400" height="150" loading="lazy"><em>Modelled</em></div></div>
+<div class="sig"><div class="sig-f">144.800 MHz</div><div class="sig-t"><strong><a href="signals/aprs/index.qmd">APRS</a></strong><span><b>See who is nearby.</b> Stations sending their positions in short bursts.</span></div><div class="sig-i"><img src="images/signal-map/aprs.jpg" alt="Three short bursts of APRS in 23 seconds" width="1400" height="150" loading="lazy"></div></div>
+<div class="sig"><div class="sig-f">96.0 MHz</div><div class="sig-t"><strong><a href="signals/broadcast-fm/index.qmd">Broadcast FM</a></strong><span><b>Find hidden data.</b> BBC Radio Cambridgeshire, with its name tucked inside the signal.</span></div><div class="sig-i"><img src="images/signal-map/broadcast-fm.jpg" alt="Nine seconds of broadcast FM, a broad band that fills and empties with the sound" width="1400" height="150" loading="lazy"></div></div>
+<div class="sig"><div class="sig-f">14.074 MHz</div><div class="sig-t"><strong><a href="signals/ft8/index.qmd">FT8</a></strong><span><b>Copy signals too weak to hear.</b> One minute of stations, all keeping time.</span></div><div class="sig-i"><img src="images/signal-map/ft8.jpg" alt="One minute of FT8, many parallel wavering lines in 15 second blocks" width="1400" height="150" loading="lazy"></div></div>
+<div class="sig"><div class="sig-f">14.019 MHz</div><div class="sig-t"><strong><a href="signals/morse/index.qmd">Morse</a></strong><span><b>Read Morse by eye.</b> Several stations at once, with every dot and dash in view.</span></div><div class="sig-i"><img src="images/signal-map/cw.jpg" alt="Ten seconds of Morse from three stations, drawn as dots and dashes" width="1400" height="150" loading="lazy"></div></div>
+</div>
+```
+
+[Eight of these are my own recordings. The two marked Modelled are made from the
+published definition of the signal and checked by decoding them.]{.signal-note}
+
+[Signal Explorer](apps/signal-explorer/index.qmd) is the other half of this: the
+same kinds of signal built from the theory, with sliders for noise and tuning.

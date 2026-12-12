@@ -1,0 +1,61 @@
+---
+title: "Broadcast FM"
+description: "An ordinary radio station, with its name tucked inside the signal."
+image: clip.jpg
+resources:
+  - clip.jpg
+---
+
+# Broadcast FM
+
+[96.0 MHz · Find hidden data]{.eyebrow}
+
+```{=html}
+<figure class="sig-clip">
+<video controls loop preload="none" playsinline poster="clip.jpg" width="1280" height="624" aria-label="Waterfall and I/Q plot of a broadcast FM station, nine seconds"><source src="clip.mp4" type="video/mp4"></video>
+<figcaption>BBC Radio Cambridgeshire, recorded at my station, silent because it's a broadcast. On the left is the waterfall: brighter is stronger, and the newest is at the top. On the right is the I/Q plot of the same moment: how far out the dot is shows the strength, and how fast it turns shows how far it is from where I tuned.</figcaption>
+</figure>
+```
+
+## What you see
+
+A wide band that breathes with the sound, and the same ring as [a repeater](../fm-repeater/index.qmd).
+
+[The frequency swings up to 75 kHz each way, which is fifteen times or more the width of a repeater.]{.signal-note}
+
+## What it is
+
+It's the same kind of signal as an amateur repeater, but far wider. The extra room gives better sound, and leaves space for stereo and a quiet stream of data called RDS. That's where the station's name is hidden.
+
+## Try it yourself
+
+::: {.tool-grid .sig-cards}
+::: {.tool}
+### Start here
+
+Watch the display on a car or kitchen radio tuned to FM. The station name that appears is the hidden data.
+:::
+
+::: {.tool}
+### Hardware
+
+Any FM radio with a display. To see the signal itself, a USB receiver, often called a dongle. It plugs into a computer and costs far less than a radio.
+:::
+
+::: {.tool}
+### Software
+
+[SDR++](https://www.sdrpp.org/), free for Windows, Mac and Linux. Tune to a station in wide FM, then to a repeater, and compare how much room each takes.
+:::
+:::
+
+## Change it and see
+
+[Open broadcast FM in Signal Explorer](../../apps/signal-explorer/index.qmd#5a). Compare it with the repeater panel.
+
+## More on this site
+
+- [Seeing Broadcast FM in IQ Space](../../thinking-posts/2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.qmd), this recording taken apart
+- [What your SDR sees: I and Q in pictures](../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd), if the ring and the dot are new to you
+- Next down the dial: [FT8](../ft8/index.qmd), 14.074 MHz
+- [All ten signals](../../signals.qmd)

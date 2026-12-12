@@ -1,0 +1,61 @@
+---
+title: "An FM repeater"
+description: "GB3PI on a waterfall and an I/Q plot at the same moment, and why one is a line and the other a ring."
+image: clip.jpg
+resources:
+  - clip.jpg
+---
+
+# An FM repeater
+
+[145.750 MHz · See somebody talking]{.eyebrow}
+
+```{=html}
+<figure class="sig-clip">
+<video controls preload="none" playsinline poster="clip.jpg" width="1280" height="624" aria-label="Waterfall and I/Q plot of the FM repeater GB3PI, ten seconds"><source src="clip.mp4" type="video/mp4"></video>
+<figcaption>GB3PI, recorded at my station, with sound. On the left is the waterfall: brighter is stronger, and the newest is at the top. On the right is the I/Q plot of the same moment: how far out the dot is shows the strength, and how fast it turns shows how far it is from where I tuned.</figcaption>
+</figure>
+```
+
+## What you see
+
+A thin line that spreads when somebody talks, and a ring that never changes size. The line and the ring are the same signal, drawn two ways.
+
+[12.5 kHz channel. This voice swings the frequency about 2 kHz each way.]{.signal-note}
+
+## What it is
+
+A repeater is a station on high ground that sends out again what it hears, so a handheld can reach much further. FM sends the voice by moving the frequency, too fast to follow by eye, so the line looks wider. The strength stays the same, so the dot keeps its distance from the middle and turns one way, then the other.
+
+## Try it yourself
+
+::: {.tool-grid .sig-cards}
+::: {.tool}
+### Start here
+
+Look up a repeater on [ukrepeater.net](https://ukrepeater.net/repeaterlist.html), tune to it on [Hack Green](http://hackgreensdr.org:8902/), and watch the line when somebody speaks.
+:::
+
+::: {.tool}
+### Hardware
+
+None to start with. Later, a USB receiver, often called a dongle. It plugs into a computer and costs far less than a radio.
+:::
+
+::: {.tool}
+### Software
+
+A web browser. Hack Green is a shared receiver in Cheshire with 2 m and 70 cm. If there's no sound, allow audio for the page.
+:::
+:::
+
+## Change it and see
+
+[Open an FM repeater in Signal Explorer](../../apps/signal-explorer/index.qmd#5b). Scroll down to the plots. The noise slider is under The channel. Turn it up until the ring breaks, then tune it slightly wrong.
+
+## More on this site
+
+- [Seeing an FM repeater in IQ space](../../thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.qmd), this recording taken apart
+- [What your SDR sees: I and Q in pictures](../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd), the theory behind the ring
+- Next down the dial: [Packet radio](../packet/index.qmd), 144.950 MHz
+- [All ten signals](../../signals.qmd)

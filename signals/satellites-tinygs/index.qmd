@@ -1,0 +1,60 @@
+---
+title: "Satellites on TinyGS"
+description: "The two kinds of signal my small ground station hears from satellites, and how to set one up."
+image: clip.jpg
+resources:
+  - clip.jpg
+---
+
+# Satellites on TinyGS
+
+[400 to 438 MHz · Hear satellites]{.eyebrow}
+
+```{=html}
+<figure class="sig-clip">
+<video controls loop preload="none" playsinline poster="clip.jpg" width="1280" height="624" aria-label="Waterfall and I/Q plot of two modelled satellite packets, LoRa and then FSK, ten seconds"><source src="clip.mp4" type="video/mp4"></video>
+<figcaption>Modelled, slowed down 32 times, silent. On the left is the waterfall: brighter is stronger, and the newest is at the top. On the right is the I/Q plot of the same moment: how far out the dot is shows the strength, and how fast it turns shows how far it is from where I tuned.</figcaption>
+</figure>
+```
+
+## What you see
+
+First LoRa, as rows of sloping lines. Then a narrow band of FSK, which switches between two frequencies, one for a nought and one for a one.
+
+[LoRa here is 125 kHz wide. FSK is a narrow band that switches between two frequencies.]{.signal-note}
+
+## What it is
+
+TinyGS is a network of small home ground stations. Its server tells mine which satellite to listen for. Mine has logged over a thousand packets since October 2026, and nearly all the LoRa ones were weaker than the noise. That's why this clip is modelled: a real recording would look empty.
+
+![My board, listening for a satellite called Norby-2 on 436.5 MHz.](board.jpg){fig-alt="A small white circuit board whose screen reads Norby-2, LoRa at 436.5 megahertz"}
+
+## Try it yourself
+
+::: {.tool-grid .sig-cards}
+::: {.tool}
+### Start here
+
+Open the [live map](https://app.tinygs.com/) and see which satellites are being heard now.
+:::
+
+::: {.tool}
+### Hardware
+
+A LoRa board for 433 MHz. The antenna in the box often hears very little, so plan for a better one.
+:::
+
+::: {.tool}
+### Software
+
+[TinyGS](https://tinygs.com/), which is free. You need an invitation or a Telegram account [to join](https://tinygs.com/tutorials/how_to_join_tinygs/). The board can transmit, so leave that switched off.
+:::
+:::
+
+## More on this site
+
+- [MeshCore and LoRa](../meshcore-lora/index.qmd), the same signal in a real recording
+- [My station](../../station.qmd), the ground station and what feeds from it
+- [What your SDR sees: I and Q in pictures](../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd), if the ring and the dot are new to you
+- Next down the dial: [Digital voice](../digital-voice/index.qmd), 70 cm band
+- [All ten signals](../../signals.qmd)

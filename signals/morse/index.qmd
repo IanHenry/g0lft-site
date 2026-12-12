@@ -1,0 +1,60 @@
+---
+title: "Morse"
+description: "Three Morse stations in a contest, side by side, with every dot and dash in view."
+image: clip.jpg
+resources:
+  - clip.jpg
+---
+
+# Morse
+
+[14.019 MHz · Read Morse by eye]{.eyebrow}
+
+```{=html}
+<figure class="sig-clip">
+<video controls preload="none" playsinline poster="clip.jpg" width="1280" height="624" aria-label="Waterfall and I/Q plot of three Morse stations, ten seconds"><source src="clip.mp4" type="video/mp4"></video>
+<figcaption>Three stations in a contest, recorded at my station, with sound. On the left is the waterfall: brighter is stronger, and the newest is at the top. On the right is the I/Q plot of the same moment: how far out the dot is shows the strength, and how fast it turns shows how far it is from where I tuned.</figcaption>
+</figure>
+```
+
+## What you see
+
+Dots and dashes you can read by eye. The newest is at the top, so read upwards. The I/Q plot follows the strongest station. The dot is out at the end while the key is down and in the middle when it's up.
+
+[One frequency for each station, switched on and off.]{.signal-note}
+
+## What it is
+
+It's the simplest signal there is, a carrier switched on and off. On a waterfall you can watch several conversations at once, which no ear can do.
+
+## Try it yourself
+
+::: {.tool-grid .sig-cards}
+::: {.tool}
+### Start here
+
+Open the [Hack Green HF receiver](http://hackgreensdr.org:8901/) between 14.000 and 14.070 MHz and look for CQ, which means calling anyone: dash dot dash dot, then dash dash dot dash.
+:::
+
+::: {.tool}
+### Hardware
+
+None to start with.
+:::
+
+::: {.tool}
+### Software
+
+A web browser.
+:::
+:::
+
+## Change it and see
+
+[Open Morse in Signal Explorer](../../apps/signal-explorer/index.qmd#6a). Turn the noise up and see how long you can still read it.
+
+## More on this site
+
+- [What your SDR sees: I and Q in pictures](../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd), where Morse is one of the first four pictures
+- Back to the top of the dial: [Aircraft: ADS-B](../aircraft-adsb/index.qmd), 1090 MHz
+- [All ten signals](../../signals.qmd)

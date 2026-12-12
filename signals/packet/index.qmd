@@ -1,0 +1,59 @@
+---
+title: "Packet radio"
+description: "What packets from my node GB7CAM look and sound like, and how to connect to it."
+image: clip.jpg
+resources:
+  - clip.jpg
+---
+
+# Packet radio
+
+[144.950 MHz · Leave a message on a radio mailbox]{.eyebrow}
+
+```{=html}
+<figure class="sig-clip">
+<video controls preload="none" playsinline poster="clip.jpg" width="1280" height="624" aria-label="Waterfall and I/Q plot of modelled packet radio bursts, eight seconds"><source src="clip.mp4" type="video/mp4"></video>
+<figcaption>Modelled on GB7CAM, with sound. On the left is the waterfall: brighter is stronger, and the newest is at the top. On the right is the I/Q plot of the same moment: how far out the dot is shows the strength, and how fast it turns shows how far it is from where I tuned.</figcaption>
+</figure>
+```
+
+## What you see
+
+Short blocks with silence between them. Each one starts with a steady pattern, which lets the receiver lock on, and then the data.
+
+[1,200 bits a second, as two tones of 1,200 and 2,200 Hz inside an FM signal.]{.signal-note}
+
+## What it is
+
+Switching between the two tones carries the message. Every packet says who it's from and who it's for, and ends with a check so the far end can spot errors. When two stations are connected, a damaged packet is sent again. GB7CAM, the node I run, started with a £20 Raspberry Pi and a £10 handheld. I modelled this clip because the node is so close that it overloads my receiver. It reads back correctly in a decoder.
+
+## Try it yourself
+
+::: {.tool-grid .sig-cards}
+::: {.tool}
+### Start here
+
+Open the [GB7CAM network graph](https://gb7cam.org.uk/graph.html) and see which nodes are linked. If you're near Cambridge, listen on 144.950 MHz.
+:::
+
+::: {.tool}
+### Hardware
+
+An FM radio for 2 m, and a data cable for it.
+:::
+
+::: {.tool}
+### Software
+
+[Dire Wolf](https://github.com/wb2osz/direwolf), which is free. It does the job of a TNC, the box that turns packets into sound and back. Then see [how to connect to GB7CAM](https://gb7cam.org.uk/services.html). You need an amateur licence to connect, but anyone can listen.
+:::
+:::
+
+## More on this site
+
+- [GB7CAM Packet Node](../../projects/gb7cam.qmd), the node I run
+- [Why I Built GB7CAM](../../blog-posts/2026-07-24-why-i-built-gb7cam/2026-07-24-why-i-built-gb7cam.qmd), how it went from £30 of parts to a working node
+- [Four networks, one prefix](../../thinking-posts/2026-09-06-four-networks-one-prefix/2026-09-06-four-networks-one-prefix.qmd), where packets go after the first node
+- [What your SDR sees: I and Q in pictures](../../thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.qmd), if the ring and the dot are new to you
+- Next down the dial: [APRS](../aprs/index.qmd), 144.800 MHz
+- [All ten signals](../../signals.qmd)

@@ -18,9 +18,12 @@ simplex hotspot requires. It gives me access to both the **DMR** and **YSF**
 (System Fusion) networks, and works with the FT5D handheld and the FTM-200DE in
 the shack.
 
-It appears in my radios' memory files as the `G0LFT HOTSPOT` channel: 438.725
-MHz receive, 434.725 MHz transmit, in Fusion (`DN`) mode with the wide IF
+It appears in my radios' memory files as the `G0LFT HOTSPOT` channel, with separate
+receive and transmit frequencies on 70 cm, in Fusion (`DN`) mode with the wide IF
 filter, which C4FM needs to decode reliably.
+
+![My hotspot. The green board is the radio, the Pi is behind it, and it's waiting for
+a Fusion signal.](../images/hotspot-photo.jpg){width=55% fig-alt="A Raspberry Pi in a clear case with a green duplex MMDVM board, two short antennas and a small screen that says Fusion"}
 
 ## Why I built it
 
@@ -43,13 +46,14 @@ ended up baked into my [memory-channel builder](radio-memory-builder.qmd).
 
 ## Key links
 
-- [WPSD](https://w0chp.radio/wpsd/), the hotspot software and a modern successor
-  to Pi-Star
-- [MMDVM](https://github.com/g4klx/MMDVMHost), the multi-mode digital voice modem
-  project
+- [WPSD](https://w0chp.radio/wpsd/), the hotspot software, which began as a version
+  of Pi-Star
+- [MMDVM-Host](https://github.com/g4klx/MMDVM-Host), the program that runs the modem
 
 ## Related
 
+- [What it looks like on the air](../signals/digital-voice/index.qmd), recorded
+  from this hotspot
 - [Radio Memory Builder](radio-memory-builder.qmd), which carries the hotspot's
   memory channel and the wide/narrow bandwidth rule it taught me
 - [My Station](../station.qmd)
