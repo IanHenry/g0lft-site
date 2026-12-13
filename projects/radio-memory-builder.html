@@ -215,7 +215,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>FT5D (ADMS-14): working.</strong> The full 54-field CSV, 900 channels across 16 geographic banks, imported and running on the radio.</li>
 <li><strong>FTM-310 (ADMS-20): working.</strong> A different 22-field layout, 999 channels and no per-group limit, with the local channels flagged into the quick-access memory group instead of banks.</li>
-<li><strong>Coverage:</strong> the full UK repeater network plus around 70 airband frequencies for listening, covering local fields, the major airports, VOLMET and 121.5, set to AM with 8.33 kHz steps.</li>
+<li><strong>Coverage:</strong> the full UK repeater network plus around 70 airband frequencies for listening, covering local fields, the major airports, VOLMET and 121.5, set to AM with 8.33 kHz steps. Check Ofcom’s rules on what you may listen to before you use these.</li>
 <li><strong>Format bugs found and fixed.</strong> Most notably a missing DCS-polarity column that shifted the whole flags block and switched Clock Shift on for every channel, and an off-by-one in the bank-flag array that wrote into the comment field.</li>
 <li><strong>Published</strong> as <a href="https://github.com/IanHenry/yaesu-memory-builder">yaesu-memory-builder</a> under an MIT licence. Your own QTH and personal channels are parameters, so it builds for any location rather than only mine.</li>
 <li><strong>Goals:</strong> factor the per-radio layouts into profiles rather than a script per radio, and re-run automatically when the RSGB list is updated. A small <strong>web tool</strong>, where you upload the repeater list, pick your radio and your location and download the CSV, is an appealing next step if it proves robust enough.</li>

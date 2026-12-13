@@ -265,7 +265,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="broadcast-fm-in-iq-space" class="level2">
 <h2 class="anchored" data-anchor-id="broadcast-fm-in-iq-space">Broadcast FM in IQ Space</h2>
 <p>Broadcast FM is a good place to start because it produces one of the cleanest and most recognisable patterns in IQ space. A broadcast FM signal consists of a strong carrier whose frequency is varied by the audio, while its amplitude remains largely constant.</p>
-<p>When viewed as IQ samples, this carrier appears as a rotating vector in the complex plane. If the receiver is tuned exactly to the centre frequency, the carrier rotates at a steady rate. Any frequency offset between the transmitter and receiver simply changes how fast this rotation appears.</p>
+<p>When viewed as IQ samples, this carrier appears as a rotating vector in the complex plane. If the receiver is tuned exactly to the centre frequency and nobody is speaking, the carrier stands still. Tune slightly off and it turns at a steady rate. The audio then speeds it up, slows it down and turns it back.</p>
 </section>
 <section id="iq-constellation-the-rotating-carrier" class="level2">
 <h2 class="anchored" data-anchor-id="iq-constellation-the-rotating-carrier">IQ constellation: the rotating carrier</h2>
@@ -498,8 +498,8 @@ Figure&nbsp;6: Animated IQ plot with audio overlay
 <h2 class="anchored" data-anchor-id="what-broadcast-fm-teaches-us">What broadcast FM teaches us</h2>
 <p>Broadcast FM establishes three ideas that carry through to every other mode:</p>
 <ul>
-<li>IQ represents a rotating vector, not a static point</li>
-<li>A visible carrier produces rotation</li>
+<li>I and Q together show an arrow, with a length and a direction</li>
+<li>A carrier turns when it is off tune, or when its frequency is being changed</li>
 <li>Different modulations encode information in different aspects of that rotation</li>
 </ul>
 </section>

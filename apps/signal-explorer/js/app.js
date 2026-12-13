@@ -104,6 +104,23 @@
     });
   }
 
+  /* What the colours mean depends on the view, and each mode opens in its own. */
+  function viewHint() {
+    $('view-hint').textContent = iq.mode === 'density'
+      ? 'brighter where the signal spends more time, the way the printed figures were made'
+      : 'coloured purple to yellow over time, so you can see which way it turns';
+  }
+
+  /* On a phone the plot is a screen further down, so a link to one mode goes to it. */
+  function showMode(id) {
+    if (!window.matchMedia('(max-width: 700px)').matches) return;
+    Array.prototype.forEach.call($('presets').querySelectorAll('button'), function (b) {
+      if (b.dataset.id === id) b.parentNode.scrollLeft = b.offsetLeft - 90;
+    });
+    $('blurb').style.scrollMarginTop = '70px';
+    $('blurb').scrollIntoView({ block: 'start' });
+  }
+
   function choose(id, fromClick) {
     preset = Presets.byId(id) || Presets[0];
     id = preset.id;
@@ -128,6 +145,7 @@
     phasor.scale = preset.scale;
     iq.clearDensity();
     setRadio('view', preset.view);
+    viewHint();
 
     /* Show the spectrum over the part of the band the signal actually
      * occupies. At 250kHz sampling with a 3kHz signal in it the full span is
@@ -429,9 +447,7 @@
       r.addEventListener('change', function () {
         iq.mode = this.value;
         iq.clearDensity();
-        $('view-hint').textContent = this.value === 'density'
-          ? 'log scaled density, the way the printed figures were made'
-          : 'coloured purple to yellow over time, so you can see which way it turns';
+        viewHint();
       });
     });
 
@@ -758,10 +774,9 @@
   choose(Presets.byId(frag) ? frag : '5e');
   window.addEventListener('hashchange', function () {
     var f = (location.hash || '').replace(/^#/, '').toLowerCase();
-    if (Presets.byId(f)) choose(f);
+    if (Presets.byId(f)) { choose(f); showMode(f); }
   });
-  $('view-hint').textContent =
-    'coloured purple to yellow over time, so you can see which way it turns';
+  if (Presets.byId(frag)) showMode(frag);
   requestAnimationFrame(frame);
 
 })();

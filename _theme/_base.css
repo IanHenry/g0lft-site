@@ -294,6 +294,7 @@ main .tool h3 { margin: 0 0 0.4rem; font-size: 1.25rem; }
 main .tool p { margin: 0 0 0.6rem; max-width: none; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; }
 main .tool p:last-child { margin-bottom: 0; }
 main .tool a { font-weight: 650; }
+main .tool .anchorjs-link { display: none; }
 /* Learn: six cards in even rows, each with its link on the bottom line */
 .learn-cards { margin: 1.6rem 0 2.5rem; }
 @media (min-width: 600px) and (max-width: 799px) { .learn-cards { grid-template-columns: repeat(2, 1fr); } }
@@ -302,6 +303,7 @@ main .learn-cards .tool p:last-child { margin-top: auto; padding-top: 0.3rem; }
 
 /* The moving shadows */
 .film { margin: 1.5rem 0; }
+.film-guess > video { max-width: 300px; }
 .film video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
 .film details { margin-top: 0.8rem; }
 .film summary { cursor: pointer; font-weight: 650; color: var(--blue-deep); }
@@ -367,7 +369,12 @@ main .quarto-post p, main .quarto-grid-item p { max-width: none; }
 .quarto-grid-item .card-title { font-weight: 700; font-size: 1.25rem; color: var(--ink); }
 .quarto-grid-item .card-text, .quarto-grid-item .listing-description { color: var(--ink-soft); }
 .quarto-grid-item a { text-decoration: none; }
-.quarto-grid-item .card-other-values { font-size: 0.95rem; }
+.quarto-grid-item .card-other-values { font-size: 0.95rem; width: auto; margin: 0.4rem 0 0; }
+.quarto-grid-item .card-other-values td { border: 0; padding: 0; }
+.quarto-grid-item .card-img-top, .quarto-grid-item p.card-img-top img, .quarto-grid-item img.thumbnail-image { width: 100%; height: 15rem !important; object-fit: cover; }
+.quarto-grid-item img[src*="sign-photo"] { object-fit: contain !important; background: #0d0f16; }
+.quarto-grid-item .card-other-values tr { display: flex; gap: 0.5rem; }
+.quarto-grid-item .card-other-values td:first-child::after { content: ":"; }
 .quarto-grid-item .card-other-values td:first-child { color: var(--ink-soft); padding-right: 0.75rem; }
 .quarto-grid-item .card-other-values td:last-child { font-weight: 650; color: var(--blue-deep); }
 

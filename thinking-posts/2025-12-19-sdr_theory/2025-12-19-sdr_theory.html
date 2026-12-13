@@ -226,7 +226,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="one-shadow-is-not-enough" class="level2">
 <h2 class="anchored" data-anchor-id="one-shadow-is-not-enough">One shadow is not enough</h2>
 <p>Here is the catch. I’ve hidden the arrow, so all you have is its shadow. Which way is it turning, clockwise or anticlockwise?</p>
-<figure class="figure film" style="max-width:300px"><video src="images/film-guess.mp4" poster="images/film-guess.jpg" width="352" height="598" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="The same moving shadow with the arrow hidden behind a question mark"></video><figcaption>Make your guess before you look.</figcaption><details><summary>Show me the arrow</summary><video src="images/film-both.mp4" poster="images/film-both.jpg" width="764" height="642" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="Two arrows turning opposite ways above the same moving shadow"></video><p>It could be either. One arrow goes anticlockwise and the other clockwise, and the shadows never differ.</p></details></figure>
+<figure class="figure film film-guess" style="max-width:620px"><video src="images/film-guess.mp4" poster="images/film-guess.jpg" width="352" height="598" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="The same moving shadow with the arrow hidden behind a question mark"></video><figcaption>Make your guess before you look.</figcaption><details><summary>Show me the arrow</summary><video src="images/film-both.mp4" poster="images/film-both.jpg" width="764" height="642" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="Two arrows turning opposite ways above the same moving shadow"></video><p>It could be either. One arrow goes anticlockwise and the other clockwise, and the shadows never differ.</p></details></figure>
 <p>You may have seen this with a propeller, edge on. The tips go up and down, and you can’t say which way it’s spinning until you walk round to the front.</p>
 <p>From the shadow alone you cannot tell which way the arrow is turning. In radio that direction matters: it is the difference between upper and lower sideband. A single measurement of a wave has lost it.</p>
 <p>There is another way to say the same thing. An ordinary wave, the kind you see on an oscilloscope, behaves like two arrows turning opposite ways at once. Their up and down parts cancel, and you only ever see the sum along one line. It cannot tell you its direction because it contains both.</p>
@@ -305,8 +305,8 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Sixty-four QPSK carriers added together, and one of them picked back out. Simulated.</figcaption>
 </figure>
 </div>
-<p>The shape is still there, one level down. Separate the carriers again, which the receiver does with the same kind of FFT that draws your waterfall, and look at any one of them. You find a constellation you already know. Each carrier of a DAB signal carries four phases. A Freeview multiplex I captured from my roof aerial runs 6,817 carriers, and each one is a 64-QAM grid.</p>
-<p>No single carrier is doing anything clever. Every one of them runs the same small constellation, and the capacity comes from running thousands at once.</p>
+<p>The shape is still there, one level down. Separate the carriers again, which the receiver does with the same kind of FFT that draws your waterfall, and look at any one of them. You find a constellation you already know. Each carrier of a DAB signal carries four phases. A Freeview multiplex I captured from my roof aerial runs 6,817 carriers. Most of them carry a 64-QAM grid, and the rest are markers that help the receiver keep its place.</p>
+<p>No single carrier is doing anything clever. Nearly all of them run the same small constellation, and the capacity comes from running thousands at once.</p>
 </section>
 <section id="see-it-move" class="level2">
 <h2 class="anchored" data-anchor-id="see-it-move">See it move</h2>

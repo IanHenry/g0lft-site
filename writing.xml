@@ -420,7 +420,7 @@ read before they appear, so there may be a short delay before yours shows up.</p
 </tr>
 </tbody>
 </table>
-<p>That’s a balanced accuracy of 0.97. The mistakes make physical sense. FT4 gets confused with RTTY, both of them bursty and a few hundred hertz wide, and a handful of FT4 windows were called voice. The two digital test receivers, one in Ireland and one in Norway, agree with each other to within a point on every class except FT4.</p>
+<p>That’s a balanced accuracy of 0.97. The mistakes make physical sense. FT4 gets confused with RTTY, because both switch between a few tones in a narrow space, and a handful of FT4 windows were called voice. The two digital test receivers, one in Ireland and one in Norway, agree with each other to within a point on every class except FT4.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="https://g0lft.org/blog-posts/2026-10-14-the-signals-were-real-this-time/images/confusion_unseen_receivers.png" class="img-fluid figure-img"></p>
@@ -543,7 +543,7 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <p>Amateur radio has twelve million IP addresses, shared by several separate networks that look alike and cannot reach each other. Why getting started is confusing, and what the pieces actually are.</p>
 </div>
 <p><strong>If you only want an address that works, use 44Net Connect and stop there.</strong> The rest of this page is for when you wonder what the other networks are.</p>
-<p>Amateur radio has about twelve million IP addresses of its own, held on the hobby’s behalf by a foundation called ARDC. They are shared by several separate networks which look alike, sit in the same address block, and cannot reach each other directly. A single node can hold an address in four of them at once, and which one a distant station sees depends entirely on the path its traffic took.</p>
+<p>Amateur radio has about twelve million IP addresses of its own, held on the hobby’s behalf by a foundation called ARDC. Three separate networks share them and cannot reach each other directly. A fourth, AREDN, mostly uses other addresses but is often confused with them. A single node can be on all four at once, and which of its addresses a distant station sees depends entirely on the path its traffic took.</p>
 <p>That is the fact which makes 44 space confusing to enter. The documentation for each network is good. What is missing is the map showing how they relate, because each one reasonably assumes you arrived through its own front door.</p>
 <p>This is that map: what the pieces are, how they differ, and the places where the differences bite. The figures come from GB7CAM, a packet node in a village outside Cambridge, measured in September 2026.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -1400,6 +1400,7 @@ read before they appear, so there may be a short delay before yours shows up.</p
 </section>
 <section id="airband" class="level3">
 <h3 class="anchored" data-anchor-id="airband">Airband</h3>
+<p>Check Ofcom’s rules on what you may listen to before you use these.</p>
 <p>I also include a block of receive-only airband channels covering local fields, the London airports, VOLMET and 121.5, set to <strong>AM</strong>, simplex, with <strong>8.33 kHz</strong> steps. Worth having somewhere in the file even if you rarely use it.</p>
 </section>
 </section>
@@ -1579,9 +1580,9 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <section id="linbpq-and-the-configuration-file" class="level2">
 <h2 class="anchored" data-anchor-id="linbpq-and-the-configuration-file">LinBPQ and the configuration file</h2>
 <p><a href="https://www.cantab.net/users/john.wiseman/Documents/">LinBPQ</a> is the software that turns all of this into an actual node, handling routing, mailbox, chat and mail forwarding. It is also, on first contact, genuinely confusing. The configuration file is doing several jobs at once and assumes you already know the vocabulary. I got there in the end with the help of some good tutorials written by other operators, but I lost more than one evening to it.</p>
-<p>The APRS line in particular took some getting right. Not the concept, just the syntax, which is unforgiving and not especially well documented. I eventually worked it out. Days later I was able to pass the same answer straight on to Gavin, M8VGU, when he hit exactly the same wall setting up his own node. It took him minutes rather than an evening, which is the whole point of writing any of this down. Here it is in case you are interested and the key point was the B (BBS Symbol on map) placed with no spaces between the coordinates ending in E and my callsign GB7CAM</p>
+<p>The APRS line in particular took some getting right. Not the concept, just the syntax, which is unforgiving and not especially well documented. I eventually worked it out. Days later I was able to pass the same answer straight on to Gavin, M8VGU, when he hit exactly the same wall setting up his own node. It took him minutes rather than an evening, which is the whole point of writing any of this down. Here it is in case you are interested and the key point was the B (BBS Symbol on map) placed with no spaces between the coordinates ending in E and my callsign GB7CAM. I’ve put letters where your own latitude and longitude go, in degrees and minutes</p>
 <pre><code>IDMSG:
-!5208.22N/00004.53EBGB7CAM LinBPQ Packet Mailbox (https://gb7cam.org.uk) AX.25 1200bd @ 144.950 MHz
+!DDMM.mmN/DDDMM.mmEBGB7CAM LinBPQ Packet Mailbox (https://gb7cam.org.uk) AX.25 1200bd @ 144.950 MHz
 ***</code></pre>
 </section>
 <section id="getting-an-ip-address-then-realising-i-needed-more-than-that" class="level2">
@@ -2534,7 +2535,7 @@ Figure&nbsp;6: Animated IQ plot with audio overlay
 </figcaption>
 </figure>
 </div>
-<p>Synchronising the IQ animation with the demodulated audio makes the relationship between speech and frequency deviation intuitive. As the announcement plays, the rotation rate varies in step with the spoken words; when the audio stops, the rotation vanishes entirely.</p>
+<p>Synchronising the IQ animation with the demodulated audio makes the relationship between speech and frequency deviation intuitive. As the announcement plays, the rotation rate varies in step with the spoken words; when the audio stops, the ring stays. It goes only when the repeater stops sending.</p>
 </section>
 <section id="what-the-repeater-example-adds" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-repeater-example-adds">What the repeater example adds</h2>
@@ -2659,7 +2660,7 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <section id="broadcast-fm-in-iq-space" class="level2">
 <h2 class="anchored" data-anchor-id="broadcast-fm-in-iq-space">Broadcast FM in IQ Space</h2>
 <p>Broadcast FM is a good place to start because it produces one of the cleanest and most recognisable patterns in IQ space. A broadcast FM signal consists of a strong carrier whose frequency is varied by the audio, while its amplitude remains largely constant.</p>
-<p>When viewed as IQ samples, this carrier appears as a rotating vector in the complex plane. If the receiver is tuned exactly to the centre frequency, the carrier rotates at a steady rate. Any frequency offset between the transmitter and receiver simply changes how fast this rotation appears.</p>
+<p>When viewed as IQ samples, this carrier appears as a rotating vector in the complex plane. If the receiver is tuned exactly to the centre frequency and nobody is speaking, the carrier stands still. Tune slightly off and it turns at a steady rate. The audio then speeds it up, slows it down and turns it back.</p>
 </section>
 <section id="iq-constellation-the-rotating-carrier" class="level2">
 <h2 class="anchored" data-anchor-id="iq-constellation-the-rotating-carrier">IQ constellation: the rotating carrier</h2>
@@ -3142,8 +3143,8 @@ Figure&nbsp;6: Animated IQ plot with audio overlay
 <h2 class="anchored" data-anchor-id="what-broadcast-fm-teaches-us">What broadcast FM teaches us</h2>
 <p>Broadcast FM establishes three ideas that carry through to every other mode:</p>
 <ul>
-<li>IQ represents a rotating vector, not a static point</li>
-<li>A visible carrier produces rotation</li>
+<li>I and Q together show an arrow, with a length and a direction</li>
+<li>A carrier turns when it is off tune, or when its frequency is being changed</li>
 <li>Different modulations encode information in different aspects of that rotation</li>
 </ul>
 </section>
@@ -3362,7 +3363,7 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <section id="one-shadow-is-not-enough" class="level2">
 <h2 class="anchored" data-anchor-id="one-shadow-is-not-enough">One shadow is not enough</h2>
 <p>Here is the catch. I’ve hidden the arrow, so all you have is its shadow. Which way is it turning, clockwise or anticlockwise?</p>
-<figure class="figure film" style="max-width:300px"><video src="images/film-guess.mp4" poster="images/film-guess.jpg" width="352" height="598" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="The same moving shadow with the arrow hidden behind a question mark"></video><figcaption>Make your guess before you look.</figcaption><details><summary>Show me the arrow</summary><video src="images/film-both.mp4" poster="images/film-both.jpg" width="764" height="642" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="Two arrows turning opposite ways above the same moving shadow"></video><p>It could be either. One arrow goes anticlockwise and the other clockwise, and the shadows never differ.</p></details></figure>
+<figure class="figure film film-guess" style="max-width:620px"><video src="images/film-guess.mp4" poster="images/film-guess.jpg" width="352" height="598" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="The same moving shadow with the arrow hidden behind a question mark"></video><figcaption>Make your guess before you look.</figcaption><details><summary>Show me the arrow</summary><video src="images/film-both.mp4" poster="images/film-both.jpg" width="764" height="642" autoplay="" loop="" muted="" playsinline="" controls="" aria-label="Two arrows turning opposite ways above the same moving shadow"></video><p>It could be either. One arrow goes anticlockwise and the other clockwise, and the shadows never differ.</p></details></figure>
 <p>You may have seen this with a propeller, edge on. The tips go up and down, and you can’t say which way it’s spinning until you walk round to the front.</p>
 <p>From the shadow alone you cannot tell which way the arrow is turning. In radio that direction matters: it is the difference between upper and lower sideband. A single measurement of a wave has lost it.</p>
 <p>There is another way to say the same thing. An ordinary wave, the kind you see on an oscilloscope, behaves like two arrows turning opposite ways at once. Their up and down parts cancel, and you only ever see the sum along one line. It cannot tell you its direction because it contains both.</p>
@@ -3441,8 +3442,8 @@ read before they appear, so there may be a short delay before yours shows up.</p
 <figcaption>Sixty-four QPSK carriers added together, and one of them picked back out. Simulated.</figcaption>
 </figure>
 </div>
-<p>The shape is still there, one level down. Separate the carriers again, which the receiver does with the same kind of FFT that draws your waterfall, and look at any one of them. You find a constellation you already know. Each carrier of a DAB signal carries four phases. A Freeview multiplex I captured from my roof aerial runs 6,817 carriers, and each one is a 64-QAM grid.</p>
-<p>No single carrier is doing anything clever. Every one of them runs the same small constellation, and the capacity comes from running thousands at once.</p>
+<p>The shape is still there, one level down. Separate the carriers again, which the receiver does with the same kind of FFT that draws your waterfall, and look at any one of them. You find a constellation you already know. Each carrier of a DAB signal carries four phases. A Freeview multiplex I captured from my roof aerial runs 6,817 carriers. Most of them carry a 64-QAM grid, and the rest are markers that help the receiver keep its place.</p>
+<p>No single carrier is doing anything clever. Nearly all of them run the same small constellation, and the capacity comes from running thousands at once.</p>
 </section>
 <section id="see-it-move" class="level2">
 <h2 class="anchored" data-anchor-id="see-it-move">See it move</h2>
