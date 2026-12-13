@@ -43,7 +43,7 @@ Circuits from the syllabus. Move a component value and the page works them out a
 ::: {.tool}
 ### Signals off the air
 
-Ten signals from my station, each on a waterfall and an I/Q plot, with how to try it yourself.
+Ten signals, each on a waterfall and an I/Q plot, with how to try it yourself.
 
 [See the ten signals](signals.qmd)
 :::

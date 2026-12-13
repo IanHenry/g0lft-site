@@ -56,7 +56,7 @@ Here is the catch. I've hidden the arrow, so all you have is its shadow. Which w
 it turning, clockwise or anticlockwise?
 
 ```{=html}
-<figure class="figure film" style="max-width:300px"><video src="images/film-guess.mp4" poster="images/film-guess.jpg" width="352" height="598" autoplay loop muted playsinline controls aria-label="The same moving shadow with the arrow hidden behind a question mark"></video><figcaption>Make your guess before you look.</figcaption><details><summary>Show me the arrow</summary><video src="images/film-both.mp4" poster="images/film-both.jpg" width="764" height="642" autoplay loop muted playsinline controls aria-label="Two arrows turning opposite ways above the same moving shadow"></video><p>It could be either. One arrow goes anticlockwise and the other clockwise, and the shadows never differ.</p></details></figure>
+<figure class="figure film film-guess" style="max-width:620px"><video src="images/film-guess.mp4" poster="images/film-guess.jpg" width="352" height="598" autoplay loop muted playsinline controls aria-label="The same moving shadow with the arrow hidden behind a question mark"></video><figcaption>Make your guess before you look.</figcaption><details><summary>Show me the arrow</summary><video src="images/film-both.mp4" poster="images/film-both.jpg" width="764" height="642" autoplay loop muted playsinline controls aria-label="Two arrows turning opposite ways above the same moving shadow"></video><p>It could be either. One arrow goes anticlockwise and the other clockwise, and the shadows never differ.</p></details></figure>
 ```
 
 You may have seen this with a propeller, edge on. The tips go up and down, and you
@@ -182,9 +182,10 @@ The shape is still there, one level down. Separate the carriers again, which the
 receiver does with the same kind of FFT that draws your waterfall, and look at
 any one of them. You find a constellation you already know. Each carrier of a DAB
 signal carries four phases. A Freeview multiplex I captured from my roof aerial
-runs 6,817 carriers, and each one is a 64-QAM grid.
+runs 6,817 carriers. Most of them carry a 64-QAM grid, and the rest are markers that
+help the receiver keep its place.
 
-No single carrier is doing anything clever. Every one of them runs the same small
+No single carrier is doing anything clever. Nearly all of them run the same small
 constellation, and the capacity comes from running thousands at once.
 
 ## See it move

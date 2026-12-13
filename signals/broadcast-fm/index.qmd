@@ -22,7 +22,7 @@ resources:
 
 A wide band that breathes with the sound, and the same ring as [a repeater](../fm-repeater/index.qmd).
 
-[The frequency swings up to 75 kHz each way, which is fifteen times or more the width of a repeater.]{.signal-note}
+[The frequency swings up to 75 kHz each way. A repeater swings about 2.5 kHz.]{.signal-note}
 
 ## What it is
 

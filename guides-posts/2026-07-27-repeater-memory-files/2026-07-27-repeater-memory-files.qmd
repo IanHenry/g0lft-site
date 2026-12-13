@@ -129,6 +129,8 @@ import. This is why the regions are split geographically rather than lumped into
 
 ### Airband
 
+Check Ofcom's rules on what you may listen to before you use these.
+
 I also include a block of receive-only airband channels covering local fields,
 the London airports, VOLMET and 121.5, set to **AM**, simplex, with **8.33 kHz**
 steps. Worth having somewhere in the file even if you rarely use it.

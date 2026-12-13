@@ -60,7 +60,7 @@ On the three receivers it had never seen:
 | SSB | 1.00 (41 of 41) |
 | FT4 | 0.88 |
 
-That's a balanced accuracy of 0.97. The mistakes make physical sense. FT4 gets confused with RTTY, both of them bursty and a few hundred hertz wide, and a handful of FT4 windows were called voice. The two digital test receivers, one in Ireland and one in Norway, agree with each other to within a point on every class except FT4.
+That's a balanced accuracy of 0.97. The mistakes make physical sense. FT4 gets confused with RTTY, because both switch between a few tones in a narrow space, and a handful of FT4 windows were called voice. The two digital test receivers, one in Ireland and one in Norway, agree with each other to within a point on every class except FT4.
 
 ![Confusion matrix on the three receivers the model never saw.](./images/confusion_unseen_receivers.png)
 

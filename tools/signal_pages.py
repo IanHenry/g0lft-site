@@ -75,7 +75,7 @@ dict(slug="aprs", search="What APRS looks and sounds like on 144.800 MHz", title
 dict(slug="broadcast-fm", search="What broadcast FM and RDS look like on a waterfall", title="Broadcast FM", freq="96.0 MHz", hook="Find hidden data", silent=1,
  desc="An ordinary radio station, with its name tucked inside the signal.",
  how="BBC Radio Cambridgeshire, recorded at my station, silent because it's a broadcast", alt="Waterfall and I/Q plot of a broadcast FM station, nine seconds",
- facts="The frequency swings up to 75 kHz each way, which is fifteen times or more the width of a repeater.",
+ facts="The frequency swings up to 75 kHz each way. A repeater swings about 2.5 kHz.",
  see="A wide band that breathes with the sound, and the same ring as [a repeater](../fm-repeater/index.qmd).",
  what="It's the same kind of signal as an amateur repeater, but far wider. The extra room gives better sound, and leaves space for stereo and a quiet stream of data called RDS. That's where the station's name is hidden.",
  first="Watch the display on a car or kitchen radio tuned to FM. The station name that appears is the hidden data.",

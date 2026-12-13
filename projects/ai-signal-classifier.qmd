@@ -2,7 +2,7 @@
 title: "AI Signal Classifier"
 order: 2
 description: "Teaching a computer to look at a band and say what's on it, using real recordings from public receivers."
-image: /images/constellation.png
+image: /images/classifier-map.png
 status: "In progress"
 categories: [Machine Learning, SDR, Digital Modes, DSP]
 ---

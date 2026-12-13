@@ -225,7 +225,7 @@ As before, the demodulated audio is included only as a reference. All of the ess
 
 :::
 
-Synchronising the IQ animation with the demodulated audio makes the relationship between speech and frequency deviation intuitive. As the announcement plays, the rotation rate varies in step with the spoken words; when the audio stops, the rotation vanishes entirely.
+Synchronising the IQ animation with the demodulated audio makes the relationship between speech and frequency deviation intuitive. As the announcement plays, the rotation rate varies in step with the spoken words; when the audio stops, the ring stays. It goes only when the repeater stops sending.
 
 ## What the repeater example adds
 

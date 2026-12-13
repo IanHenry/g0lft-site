@@ -29,7 +29,7 @@ page-layout: full
 ::: {.block .home-signals}
 ## What radio looks like
 
-Ten signals from my station, from aircraft to Morse. Pick one and watch it move.
+Ten signals I keep coming back to, eight recorded at my station and two modelled. Pick one and watch it move.
 You need no licence to listen, and most of them have something to look at with only a web
 browser. If you'd like a licence, there's a [free course](https://course.g0lft.org).
 

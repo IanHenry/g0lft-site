@@ -2,6 +2,7 @@
 title: "Talks & Publications"
 description: "Talks on FT8, I and Q and software defined radio for radio clubs, online or near Cambridge, and my RadCom articles."
 image: images/ian-henry.jpg
+page-layout: full
 ---
 
 # Talks & Publications
@@ -89,8 +90,8 @@ The Convention talks are listed in the
 
 **RadCom**, Radio Society of Great Britain, May 2026
 
-FT8 routinely decodes stations at signal-to-noise ratios as low as −24 dB, on
-bands that sound completely dead. My day job is with DNA sequencing systems,
+FT8 can decode stations about 21 dB below the noise, measured in a 2.5 kHz
+bandwidth, and sometimes a little weaker, on bands that sound completely dead. My day job is with DNA sequencing systems,
 which face a strikingly similar problem: reading billions of individually
 minute, noise-swamped molecular signals at better than 99.9% accuracy. The two fields arrived independently at the same engineering answers, namely structured
 message formats, precise timing synchronisation, strong error correction, and

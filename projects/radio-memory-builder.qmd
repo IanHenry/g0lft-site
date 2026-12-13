@@ -56,6 +56,7 @@ format, which was more interesting than it had any right to be.
 - **Coverage:** the full UK repeater network plus around 70 airband frequencies
   for listening, covering local fields, the major airports, VOLMET and 121.5,
   set to AM with 8.33 kHz steps.
+  Check Ofcom's rules on what you may listen to before you use these.
 - **Format bugs found and fixed.** Most notably a missing DCS-polarity column
   that shifted the whole flags block and switched Clock Shift on for every
   channel, and an off-by-one in the bank-flag array that wrote into the comment

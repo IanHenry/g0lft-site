@@ -1,6 +1,6 @@
 ---
 title: "Signals off the air"
-description: "Ten signals from my station, what each one looks like, and what you can do with it."
+description: "Ten signals, what each one looks like, and what you can do with it."
 page-layout: full
 aliases:
   - /signals/index.html

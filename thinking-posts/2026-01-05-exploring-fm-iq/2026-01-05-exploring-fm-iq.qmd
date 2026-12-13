@@ -33,7 +33,7 @@ it around with the noise and tuning sliders.
 
 Broadcast FM is a good place to start because it produces one of the cleanest and most recognisable patterns in IQ space. A broadcast FM signal consists of a strong carrier whose frequency is varied by the audio, while its amplitude remains largely constant. 
 
-When viewed as IQ samples, this carrier appears as a rotating vector in the complex plane.  If the receiver is tuned exactly to the centre frequency, the carrier rotates at a steady rate. Any frequency offset between the transmitter and receiver simply changes how fast this rotation appears.
+When viewed as IQ samples, this carrier appears as a rotating vector in the complex plane.  If the receiver is tuned exactly to the centre frequency and nobody is speaking, the carrier stands still. Tune slightly off and it turns at a steady rate. The audio then speeds it up, slows it down and turns it back.
 
 ## IQ constellation: the rotating carrier
 
@@ -260,8 +260,8 @@ The audio-synchronised MP4 is included solely to illustrate how audio maps onto 
 
 Broadcast FM establishes three ideas that carry through to every other mode:
 
-- IQ represents a rotating vector, not a static point
-- A visible carrier produces rotation
+- I and Q together show an arrow, with a length and a direction
+- A carrier turns when it is off tune, or when its frequency is being changed
 - Different modulations encode information in different aspects of that rotation
 
 ## Code and tools
