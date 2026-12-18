@@ -75,7 +75,7 @@
 #sat #sat-freqbox { max-height: 280px; }
 #sat-freq b { color: var(--tune); font-weight: 650; }
 #sat-freq small { display: block; color: var(--dim); font-size: .88rem; }
-#sat-freq .use { overflow-wrap: anywhere; }
+#sat-freq .use { overflow-wrap: break-word; min-width: 6.6em; }
 #sat-rows tr { cursor: pointer; }
 #sat-rows tr:hover { background: var(--hover); }
 #sat-rows tr.on { background: var(--pick); }
@@ -85,13 +85,13 @@
 
 @media (min-width: 768px) { #sat .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #sat #sat-list { grid-column: 1 / -1; } }
 /* on a big screen the panel runs wider than the text column, and the passes go alongside */
-@media (min-width: 1500px) {
+@media (min-width: 1700px) {
   #sat { margin-left: calc(50% - min(780px, 47vw)); margin-right: calc(50% - min(780px, 47vw)); }
-  #sat .cols { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) minmax(0, 1.25fr); }
+  #sat .cols { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.42fr); }
   #sat #sat-list { grid-column: auto; }
   #sat #sat-rows button { max-width: 6.9rem; }
 }
-@media (max-width: 767px) { #sat { padding: 1rem .9rem; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); border-radius: 0; } #sat-clock { margin-left: 0; } }
+@media (max-width: 767px) { #sat { padding: 1rem .9rem; margin-left: -26px; margin-right: -26px; border-radius: 0; } #sat-clock { margin-left: 0; } }
 @media (max-width: 560px) {
   #sat .bar { gap: .7rem; }
   #sat .bar .seg { display: flex; flex: 1 1 40%; }
@@ -99,7 +99,8 @@
   #sat .bar .seg button { flex: 1 1 auto; padding: .4rem .3rem; white-space: nowrap; }
   #sat .bar label { flex-basis: 100%; }
   #sat #sat-list th:nth-child(n+5), #sat #sat-list td.path, #sat #sat-list td.path ~ td { display: none; }
-  #sat #sat-list th, #sat #sat-list td { padding-left: .2rem; padding-right: .2rem; font-size: .95rem; }
+  #sat #sat-list th, #sat #sat-list td { padding-left: .15rem; padding-right: .15rem; font-size: .93rem; }
+  #sat #sat-rows button { max-width: 6.6rem; }
   #sat-big b { font-size: 1.4rem; }
 }
 
