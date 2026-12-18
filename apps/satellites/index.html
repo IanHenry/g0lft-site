@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="See which amateur satellites are above you now, when the next ones rise, and where to tune.">
+<meta name="description" content="See which satellites are above you now, when the next ones rise, and where to tune or look.">
 
 <title>Satellites overhead: a live tracker for amateur radio – G0LFT</title>
 <style>
@@ -103,18 +103,18 @@ ul.task-list li input[type="checkbox"] {
 <link rel="manifest" href="../../images/site.webmanifest">
 <meta name="theme-color" content="#1f74bd">
 
-<link rel="stylesheet" href="../../apps/satellites/css/style.css?v=12">
+<link rel="stylesheet" href="../../apps/satellites/css/style.css?v=15">
 
 
 <link rel="stylesheet" href="../../_theme/_base.css">
 <link rel="stylesheet" href="../../_theme/_colors.css">
 <meta property="og:title" content="Satellites overhead: a live tracker for amateur radio">
-<meta property="og:description" content="See which amateur satellites are above you now, when the next ones rise, and where to tune.">
+<meta property="og:description" content="See which satellites are above you now, when the next ones rise, and where to tune or look.">
 <meta property="og:image" content="https://g0lft.org/images/share.jpg">
 <meta property="og:site_name" content="G0LFT">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:title" content="Satellites overhead: a live tracker for amateur radio">
-<meta name="twitter:description" content="See which amateur satellites are above you now, when the next ones rise, and where to tune.">
+<meta name="twitter:description" content="See which satellites are above you now, when the next ones rise, and where to tune or look.">
 <meta name="twitter:image" content="https://g0lft.org/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://g0lft.org/apps/satellites/">
@@ -184,7 +184,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <h1>Satellites overhead <span class="beta-badge">beta</span></h1>
-<p class="app-lead">Which amateur satellites are above you now, when the next ones rise, and where to tune. Pick one to see its path across your sky.</p>
+<p class="app-lead">Which satellites are above you now, when the next ones rise, and where to tune or look. Pick one to see its path across your sky.</p>
 <div id="sat">
 <noscript><p class="warn">This page needs JavaScript to work out where the satellites are.</p></noscript>
 
@@ -202,13 +202,16 @@ ul.task-list li input[type="checkbox"] {
 </details>
 
 <div class="bar">
-  <div class="seg" role="group" aria-label="Which satellites"><button type="button" data-f="voice">Voice</button><button type="button" data-f="two">Two-way</button><button type="button" data-f="lora">LoRa</button><button type="button" data-f="all">All</button></div>
+  <div class="kinds" role="group" aria-label="Which satellites"><button type="button" data-f="voice">Voice</button><button type="button" data-f="two">Two-way</button><button type="button" data-f="lora">LoRa</button><button type="button" data-f="weather">Weather</button><button type="button" data-f="micro">Microwave</button><button type="button" data-f="eye">By eye</button><button type="button" data-f="all">All radio</button></div>
   <label>Passes above <select id="sat-minel"><option value="0">0°</option><option value="5">5°</option><option value="10">10°</option><option value="20">20°</option><option value="30">30°</option></select></label>
   <div class="seg" role="group" aria-label="Clock"><button type="button" data-tz="utc">UTC</button><button type="button" data-tz="local">Local</button></div>
   <div class="seg" role="group" aria-label="Colours"><button type="button" data-set-look="dark">Dark</button><button type="button" data-set-look="light">Light</button></div>
   <span id="sat-clock"></span>
 </div>
-<p id="sat-lora" hidden="">These send LoRa in the 70 cm amateur band, so a 433 MHz LoRa board has a chance of hearing them. Some entries are years old and may be silent. TinyGS keeps its own, longer list, which also covers other bands and modes. <a href="../../signals/satellites-tinygs/">How I listen with TinyGS</a>.</p>
+<p data-note="weather" hidden="">These send pictures of the weather. Meteor M2-3 and M2-4 are the ones to start with: 137.9 MHz, an SDR and a simple outdoor antenna. The ones near 1.7 GHz need a small dish and an amplifier at the antenna.</p>
+<p data-note="micro" hidden="">These are listed on the 2.4, 5.8 or 10 GHz amateur bands. QO-100 is the one to start with, because it never moves. Most of the others send data now and then, need a dish that follows them, and may be silent.</p>
+<p data-note="eye" hidden="">These are bright enough to see without any equipment, when they're in sunlight and your sky is dark. Look for a steady moving light. The ISS and Tiangong, the Chinese station, are the easiest. You'll need a clear sky.</p>
+<p data-note="lora" hidden="">These send LoRa in the 70 cm amateur band, so a 433 MHz LoRa board has a chance of hearing them. Some entries are years old and may be silent. TinyGS keeps its own, longer list, which also covers other bands and modes. <a href="../../signals/satellites-tinygs/">How I listen with TinyGS</a>.</p>
 <p id="sat-old" class="warn" hidden="">These orbits are more than four days old, so times may be out by a minute or more.</p>
 <p id="sat-msg" role="status"></p>
 
@@ -218,7 +221,7 @@ ul.task-list li input[type="checkbox"] {
     <svg id="sat-sky" viewbox="-272 -272 544 544" role="img" aria-label="Map of your sky. The middle is straight up, the edge is the horizon, and north is at the top. The same satellites are in the list of passes."></svg>
     <svg id="sat-world" viewbox="-180 -90 360 180" role="img" aria-label="World map showing where each satellite is now, with the area that can hear the chosen one" hidden=""></svg>
     <p id="sat-bodies" class="fine"></p>
-    <p id="sat-key" class="fine" hidden="">Anyone in the shaded area can hear the chosen satellite now. If it's a two-way one and it covers you too, those are the people you could reach. The bright dots show where it's going and the faint ones where it's been, half an orbit each way. Green ones are above your horizon, and the white cross is you. The Sun and Moon sit over the places where they're straight up. Coastlines from <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
+    <p id="sat-key" class="fine" hidden="">The chosen satellite is above the horizon everywhere in the shaded area. If it's a two-way one and that includes you, those are the people you could reach. The bright dots show where it's going and the faint ones where it's been, half an orbit each way. Green ones are above your horizon, and the white cross is you. The Sun and Moon sit over the places where they're straight up. Coastlines from <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
   </section>
   <section aria-label="Chosen satellite"><p id="sat-name"></p><p id="sat-state"></p><div id="sat-big"></div>
     <h2 id="sat-freqhead" class="anchored">Frequencies</h2><div class="scroll" id="sat-freqbox"></div>
@@ -229,9 +232,9 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p class="fine"><span id="sat-age"></span> Orbits from <a href="https://celestrak.org">CelesTrak</a>. Frequencies from <a href="https://db.satnogs.org">SatNOGS DB</a> contributors, shortened, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
 </div>
-<script src="../../apps/satellites/js/core.js?v=12"></script>
-<script src="../../apps/satellites/js/land.js?v=12"></script>
-<script src="../../apps/satellites/js/app.js?v=12"></script>
+<script src="../../apps/satellites/js/core.js?v=15"></script>
+<script src="../../apps/satellites/js/land.js?v=15"></script>
+<script src="../../apps/satellites/js/app.js?v=15"></script>
 <section id="reading-the-sky-map" class="level2">
 <h2 class="anchored" data-anchor-id="reading-the-sky-map">Reading the sky map</h2>
 <p>Lay the map flat and turn it until north on the map points north. Then every direction on it matches the ground around you. The middle is straight up and the edge is your horizon.</p>
@@ -248,9 +251,13 @@ ul.task-list li input[type="checkbox"] {
 <p>The frequencies shift as the satellite moves towards you and then away. While one is above your horizon, the page shows where to tune at that moment.</p>
 <p>You can listen without a licence. To send, you need an amateur licence that covers the band you’re sending on.</p>
 </section>
+<section id="seeing-one" class="level2">
+<h2 class="anchored" data-anchor-id="seeing-one">Seeing one</h2>
+<p>Press <strong>By eye</strong> for the ones you can see without a radio. A satellite shows up when it’s still in sunlight and you’re in the dark, so the best times are the few hours after sunset and before sunrise. Some fade out halfway across as they pass into the Earth’s shadow. Many are old rocket stages, and those can flash slowly as they tumble.</p>
+</section>
 <section id="what-it-cant-tell-you" class="level2">
 <h2 class="anchored" data-anchor-id="what-it-cant-tell-you">What it can’t tell you</h2>
-<p>A frequency in the list doesn’t mean the satellite is switched on. Many are old, and some only work in sunlight. AMSAT keeps a <a href="https://status.amsat.org/">status page</a> where people report what they’ve heard.</p>
+<p>A frequency in the list doesn’t mean the satellite is switched on. Many are old, and some only work in sunlight. For the ones you can see, the page only has a rough idea of how bright they’ll look, and it doesn’t know about your clouds. AMSAT keeps a <a href="https://status.amsat.org/">status page</a> where people report what they’ve heard.</p>
 <p>The page works out positions on your own device with SGP4, the standard method for these orbits. Once it’s open it keeps working if you lose your signal. AO-10 is left out because its high orbit needs a different method.</p>
 
 

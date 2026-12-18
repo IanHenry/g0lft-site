@@ -431,7 +431,7 @@
     "href": "apps/satellites/index.html",
     "title": "Satellites overhead",
     "section": "",
-    "text": "Which amateur satellites are above you now, when the next ones rise, and where to tune. Pick one to see its path across your sky."
+    "text": "Which satellites are above you now, when the next ones rise, and where to tune or look. Pick one to see its path across your sky."
   },
   {
     "objectID": "apps/satellites/index.html#reading-the-sky-map",
@@ -448,11 +448,18 @@
     "text": "Hearing your first one\n\nFM satellites such as SO-50 and AO-91 need only a handheld and a small beam pointed at the satellite. Open the squelch before it rises.\nThe ISS is worth watching for too. When its repeater is on, it’s one of the strongest signals up there.\nQO-100 never moves. It needs a small dish and a receiver for 10 GHz, and the same direction works all day, every day.\n\nThe Sun and Moon are marked too. Noise from the Sun is a handy way to check where a dish is really pointing, and the Moon is the target for moonbounce. Use the numbers for that, and never look at the Sun to line anything up.\nThe frequencies shift as the satellite moves towards you and then away. While one is above your horizon, the page shows where to tune at that moment.\nYou can listen without a licence. To send, you need an amateur licence that covers the band you’re sending on."
   },
   {
+    "objectID": "apps/satellites/index.html#seeing-one",
+    "href": "apps/satellites/index.html#seeing-one",
+    "title": "Satellites overhead",
+    "section": "Seeing one",
+    "text": "Seeing one\nPress By eye for the ones you can see without a radio. A satellite shows up when it’s still in sunlight and you’re in the dark, so the best times are the few hours after sunset and before sunrise. Some fade out halfway across as they pass into the Earth’s shadow. Many are old rocket stages, and those can flash slowly as they tumble."
+  },
+  {
     "objectID": "apps/satellites/index.html#what-it-cant-tell-you",
     "href": "apps/satellites/index.html#what-it-cant-tell-you",
     "title": "Satellites overhead",
     "section": "What it can’t tell you",
-    "text": "What it can’t tell you\nA frequency in the list doesn’t mean the satellite is switched on. Many are old, and some only work in sunlight. AMSAT keeps a status page where people report what they’ve heard.\nThe page works out positions on your own device with SGP4, the standard method for these orbits. Once it’s open it keeps working if you lose your signal. AO-10 is left out because its high orbit needs a different method."
+    "text": "What it can’t tell you\nA frequency in the list doesn’t mean the satellite is switched on. Many are old, and some only work in sunlight. For the ones you can see, the page only has a rough idea of how bright they’ll look, and it doesn’t know about your clouds. AMSAT keeps a status page where people report what they’ve heard.\nThe page works out positions on your own device with SGP4, the standard method for these orbits. Once it’s open it keeps working if you lose your signal. AO-10 is left out because its high orbit needs a different method."
   },
   {
     "objectID": "apps.html#signal-explorer",
@@ -466,7 +473,7 @@
     "href": "apps.html#satellites-overhead",
     "title": "Tools",
     "section": "Satellites overhead",
-    "text": "Satellites overhead\nA live map of the amateur radio satellites above you. Set your location and it shows what’s up now, when the next ones rise, how high they’ll go, and where to tune as the frequency shifts with their speed. There are lists for voice satellites, two-way ones, and those sending LoRa that a 433 MHz board might hear.\nIt works on a phone, so you can take it outside with a handheld and an antenna. Your location stays in your browser."
+    "text": "Satellites overhead\nA live map of the satellites above you. Set your location and it shows what’s up now, when the next ones rise, how high they’ll go, and where to tune as the frequency shifts with their speed. There are lists for voice satellites, two-way ones, LoRa, weather pictures and microwaves, and one for those you can see with your own eyes.\nIt works on a phone, so you can take it outside with a handheld and an antenna. Your location stays in your browser."
   },
   {
     "objectID": "apps.html#how-information-survives-noise",
