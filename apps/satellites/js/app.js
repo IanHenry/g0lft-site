@@ -148,9 +148,9 @@ function footprint(p) {
     if (i) x += 360 * Math.round((pts[i - 1][0] - x) / 360);
     pts.push([x, -y / RAD]);
   }
-  const end = pts[72][0], start = pts[0][0];
+  const line = q => 'M' + q.map(v => v.map(n => n.toFixed(1)).join(' ')).join('L'), edge = line(pts), end = pts[72][0], start = pts[0][0];
   if (Math.abs(end - start) > 180) { const pole = p.lat > 0 ? -90 : 90; pts.push([end, pole], [start, pole]); }   // it covers a pole
-  return 'M' + pts.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z';
+  return { area: line(pts) + 'Z', edge };
 }
 function drawWorld(now) {
   const svg = $('world'), px = 360 / (svg.clientWidth || 600), halo = `stroke="#0a1833" stroke-width="${4 * px}" paint-order="stroke"`;
@@ -159,11 +159,14 @@ function drawWorld(now) {
     const a = look(chosen.s.k, ob, now);
     if (a) {
       const f = footprint(subpoint(a.x, a.y, a.z));
-      for (const dx of [-360, 0, 360]) h += `<path transform="translate(${dx})" d="${f}" fill="#ffb547" fill-opacity=".2" stroke="#ffb547" stroke-width="${1.5 * px}"/>`;
+      for (const dx of [-360, 0, 360]) h += `<path transform="translate(${dx})" d="${f.area}" fill="#ffb547" fill-opacity=".2"/><path transform="translate(${dx})" d="${f.edge}" fill="none" stroke="#ffb547" stroke-width="${1.5 * px}"/>`;
       if (!chosen.s.k.fixed) {
         const pts = [], period = TAU / chosen.s.k.no * 6e4;
         for (let i = 0; i <= 360; i++) { const b = look(chosen.s.k, ob, now + period * i / 360); if (b) { const q = subpoint(b.x, b.y, b.z); pts.push([q.lon, -q.lat]); } }
-        h += `<path d="${pathOf(pts)}" fill="none" stroke="#ffb547" stroke-width="${2 * px}" stroke-dasharray="${2 * px} ${5 * px}" stroke-linecap="round"/>`;
+        // fades as it goes, to a ring where the satellite will be one orbit from now
+        for (let i = 0, n = Math.ceil(pts.length / 8); i < pts.length - 1; i += n) h += `<path d="${pathOf(pts.slice(i, i + n + 1))}" fill="none" stroke="#ffb547" stroke-opacity="${(1 - .6 * i / pts.length).toFixed(2)}" stroke-width="${2 * px}" stroke-dasharray="${2 * px} ${5 * px}" stroke-linecap="round"/>`;
+        const [ex, ey] = pts.at(-1) || [0, 0], right = ex < -130;
+        h += `<circle cx="${ex}" cy="${ey}" r="${5 * px}" fill="#0a1833" stroke="#ffb547" stroke-width="${2 * px}"/><text x="${ex + (right ? 10 : -10) * px}" y="${ey + 5 * px}" text-anchor="${right ? 'start' : 'end'}" font-size="${13 * px}" fill="#ffb547" ${halo}>${hm(now + period)}</text>`;
       }
     }
   }
