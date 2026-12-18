@@ -53,6 +53,8 @@
 #sat-world { border-radius: 6px; }
 #sat-sky[hidden], #sat-world[hidden] { display: none; }
 #sat-sky text, #sat-world text { font-family: var(--font); }
+#sat-bodies span { display: block; }
+#sat-bodies b { color: var(--ink); }
 #sat-sky .compass { fill: var(--ink); }
 #sat .sat { cursor: pointer; }
 #sat-name { font-size: 2.1rem; font-weight: 700; line-height: 1.1; margin: 0; }

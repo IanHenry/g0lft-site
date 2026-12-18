@@ -180,3 +180,38 @@ function locator4(lat, lon) {
   const a = Math.min(lon + 180, 359.999), b = Math.min(lat + 90, 179.999), L = n => String.fromCharCode(65 + n);
   return L(Math.floor(a / 20)) + L(Math.floor(b / 10)) + Math.floor(a % 20 / 2) + Math.floor(b % 10);
 }
+
+// The Sun or the Moon as a point in the turning earth frame, km, so look() and subpoint() take it like a satellite.
+// Short series after Montenbruck & Pfleger, "Astronomy on the Personal Computer": within 0.05 degrees of JPL Horizons in tools/satellite_check.js.
+function body(which, ms) {
+  const T = (ms / 864e5 + 2440587.5 - 2451545) / 36525, S = d => Math.sin(d * RAD), C = d => Math.cos(d * RAD), AS = 1 / 3600;
+  const ls = 357.5256 + 35999.049 * T;
+  let lon, lat = 0, r;
+  if (which === 'sun') {
+    lon = 282.94 + 1.7198 * T + ls + (6892 * S(ls) + 72 * S(2 * ls)) * AS;
+    r = (149.619 - 2.499 * C(ls) - 0.021 * C(2 * ls)) * 1e6;
+  } else {
+    const L0 = 218.31617 + 481267.88088 * T, l = 134.96292 + 477198.86753 * T, F = 93.27283 + 483202.01873 * T, D = 297.85027 + 445267.11135 * T;
+    const dl = (22640 * S(l) + 769 * S(2 * l) - 4586 * S(l - 2 * D) + 2370 * S(2 * D) - 668 * S(ls) - 412 * S(2 * F) - 212 * S(2 * l - 2 * D)
+      - 206 * S(l + ls - 2 * D) + 192 * S(l + 2 * D) - 165 * S(ls - 2 * D) + 148 * S(l - ls) - 125 * S(D) - 110 * S(l + ls) - 55 * S(2 * F - 2 * D)) * AS;
+    lon = L0 + dl;
+    lat = (18520 * S(F + dl + (412 * S(2 * F) + 541 * S(ls)) * AS) - 526 * S(F - 2 * D) + 44 * S(l + F - 2 * D) - 31 * S(F - l - 2 * D)
+      - 25 * S(F - 2 * l) - 23 * S(ls + F - 2 * D) + 21 * S(F - l) + 11 * S(F - ls - 2 * D)) * AS;
+    r = 385000 - 20905 * C(l) - 3699 * C(2 * D - l) - 2956 * C(2 * D) - 570 * C(2 * l) + 246 * C(2 * l - 2 * D) - 205 * C(ls - 2 * D)
+      - 171 * C(l + 2 * D) - 152 * C(l + ls - 2 * D);
+  }
+  const ob = 23.43929 - 0.013 * T, g = gmst(ms), x = C(lat) * C(lon), y = C(lat) * S(lon), z = S(lat);
+  const ye = y * C(ob) - z * S(ob), ze = y * S(ob) + z * C(ob);
+  return { fixed: true, x: r * (x * Math.cos(g) + ye * Math.sin(g)), y: r * (ye * Math.cos(g) - x * Math.sin(g)), z: r * ze };
+}
+
+// When its upper edge next crosses the horizon, refraction included, within a day and a bit; null if it does not.
+function nextCrossing(which, ob, t0) {
+  const up = t => look(body(which, t), ob, t).el > -0.83, now = up(t0), step = 6e5;
+  for (let a = t0, b = t0 + step; a < t0 + 26 * 36e5; a = b, b += step) {
+    if (up(b) === now) continue;
+    for (let i = 0; i < 16; i++) { const m = (a + b) / 2; up(m) === now ? a = m : b = m; }
+    return { t: b, up: !now, az: look(body(which, b), ob, b).az };
+  }
+  return null;
+}

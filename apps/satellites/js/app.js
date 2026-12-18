@@ -82,6 +82,21 @@ function drawRows() {
   }).join('') : `<tr><td colspan="6">Nothing here reaches ${minEl}° in the next 24 hours. Try a lower angle, or more satellites.</td></tr>`;
 }
 
+// Sun and Moon: markers on both maps, and a line of text under them that also says when they rise or set
+const BODIES = [['sun', 'Sun', '#ffd84d'], ['moon', 'Moon', '#dfe6f2']], cross = {};
+const marker = (who, x, y, r, fill) => who === 'sun'
+  ? `<circle cx="${x}" cy="${y}" r="${r * 1.75}" fill="${fill}" fill-opacity=".28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`
+  : `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/><circle cx="${x - r * .3}" cy="${y - r * .2}" r="${r * .24}" fill="#9fb0c9"/><circle cx="${x + r * .35}" cy="${y + r * .3}" r="${r * .17}" fill="#9fb0c9"/>`;
+function drawBodies(now) {
+  $('bodies').innerHTML = BODIES.map(([who, name]) => {
+    const a = look(body(who, now), ob, now);
+    let c = cross[who];
+    if (!c || c.place !== place || (c.next ? c.next.t <= now : now - c.at > HOUR)) c = cross[who] = { place, at: now, next: nextCrossing(who, ob, now) };
+    const up = c.next ? !c.next.up : a.el > 0, n = c.next ? `${up ? 'sets' : 'rises'} at ${hm(c.next.t)} in the ${comp(c.next.az)}` : `${up ? 'up' : 'down'} all day`;
+    return `<span><b>${name}</b> ${up ? `${Math.round(a.az) % 360}° ${comp(a.az)}, ${Math.max(0, a.el).toFixed(0)}° up, ${n}` : `below the horizon, ${n}`}</span>`;
+  }).join('');
+}
+
 const xy = (az, el) => { const r = 225 * (90 - Math.max(0, el)) / 90; return [r * Math.sin(az * RAD), -r * Math.cos(az * RAD)]; };
 function drawSky(now) {
   let h = '<circle r="225" fill="#0a1833" stroke="#3fa9e2" stroke-width="2"/>';
@@ -94,6 +109,12 @@ function drawSky(now) {
     for (let i = 0; i <= 60; i++) { const a = look(chosen.s.k, ob, chosen.aos + (chosen.los - chosen.aos) * i / 60); if (a) pts.push(xy(a.az, a.el).map(v => v.toFixed(1)).join(' ')); }
     h += `<path d="M${pts.join('L')}" fill="none" stroke="#ffb547" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>`;
     for (const [t, a] of [[chosen.aos, chosen.azA], [chosen.los, chosen.azL]]) if (t > now) h += `<text x="${194 * Math.sin(a * RAD)}" y="${-194 * Math.cos(a * RAD) + 5}" text-anchor="middle" font-size="15" fill="#ffb547" ${halo}>${hm(t)}</text>`;
+  }
+  for (const [who, name, fill] of BODIES) {
+    const a = look(body(who, now), ob, now);
+    if (a.el <= 0) continue;
+    const [x, y] = xy(a.az, a.el), left = x > 100;
+    h += `<g><title>${name}</title>${marker(who, x, y, 9, fill)}<text x="${x + (left ? -18 : 18)}" y="${y + 5}" text-anchor="${left ? 'end' : 'start'}" font-size="15" fill="${fill}" ${halo}>${name}</text></g>`;
   }
   for (const s of sats) {
     if (!wanted(s)) continue;
@@ -136,6 +157,10 @@ function drawWorld(now) {
   }
   const x0 = place.lon, y0 = -place.lat, c = 7 * px;
   h += `<path d="M${x0 - c} ${y0}h${2 * c}M${x0} ${y0 - c}v${2 * c}" stroke="#fff" stroke-width="${2.5 * px}"/>`;
+  for (const [who, name, fill] of BODIES) {
+    const b = body(who, now), q = subpoint(b.x, b.y, b.z), left = q.lon > 110;
+    h += `<g><title>${name} overhead here</title>${marker(who, q.lon, -q.lat, 6.5 * px, fill)}<text x="${q.lon + (left ? -13 : 13) * px}" y="${-q.lat + 5 * px}" text-anchor="${left ? 'end' : 'start'}" font-size="${14 * px}" fill="${fill}" ${halo}>${name}</text></g>`;
+  }
   const dots = [];
   for (const s of sats) {
     if (!wanted(s)) continue;
@@ -172,7 +197,7 @@ function tick() {
   const now = Date.now();
   $('clock').textContent = parts(now).map(two).join(':') + (local ? ' local' : ' UTC');
   if (chosen && chosen.los <= now) { chosen = (pinned && list.find(p => p.s === chosen.s && p.los > now)) || next(now); lastDraw = 0; }
-  (world ? drawWorld : drawSky)(now); drawSat(now);
+  (world ? drawWorld : drawSky)(now); drawBodies(now); drawSat(now);
   if (!busy && list.length && now - lastDraw > 15000 && !$('rows').contains(document.activeElement)) drawRows();
   if (fetched) {
     const old = now - fetched, d = Math.floor(old / DAY);
