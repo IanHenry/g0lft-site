@@ -25,7 +25,7 @@ jobs:
         run: |
           git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
           mkdir "$RUNNER_TEMP/live"
-          for f in orbits transmitters; do
+          for f in orbits transmitters status; do
             git show "origin/gh-pages:apps/satellites/data/$f.json" > "$RUNNER_TEMP/live/$f.json" || true
           done
           node tools/satellite_data.js apps/satellites/data --keep "$RUNNER_TEMP/live"

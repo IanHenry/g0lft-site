@@ -11,7 +11,7 @@ project:
     - apps/signal-explorer/js
     - apps/signal-explorer/shared
     # Satellites overhead: same arrangement. data/ is refreshed on the live site
-    # twice a day by .github/workflows/satellite-data.yml.
+    # every three hours by .github/workflows/satellite-data.yml.
     - apps/satellites/css
     - apps/satellites/js
     - apps/satellites/data

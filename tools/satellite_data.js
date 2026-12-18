@@ -4,8 +4,8 @@
 //   node tools/satellite_data.js apps/satellites/data --keep DIR    use the live site's copy in DIR if it is newer
 //
 // CelesTrak asks for one download per update and for sites to share a cached copy, so visitors read this
-// copy and never call CelesTrak themselves. Orbits are fetched if the copy is over 3 hours old, frequencies
-// if it is over 6 days old. Any bad answer about the main list stops the run with the old files untouched.
+// copy and never call CelesTrak themselves. AMSAT asks the same for its reports of what has been heard. Orbits are
+// fetched if the copy is over 11 hours old, frequencies if over 6 days, AMSAT's reports every time. Any bad answer about the main list stops the run with the old files untouched.
 // The few satellites outside CelesTrak's amateur list are asked for one at a time, because the big "active"
 // list is refused to any address that has had it since the last update, and GitHub's addresses are shared.
 // At the first refusal it stops asking and keeps the orbits it already had for the rest.
@@ -15,19 +15,19 @@ const dir = process.argv[2];
 const read = f => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { return null; } };
 const write = (f, o) => { const t = path.join(dir, f + '.tmp'); fs.writeFileSync(t, JSON.stringify(o) + '\n'); fs.renameSync(t, path.join(dir, f)); };
 const hours = o => o ? (Date.now() - Date.parse(o.fetched)) / 36e5 : Infinity;
-async function get(url) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(90000), redirect: 'error' });
+async function get(url, headers = {}) {
+  const r = await fetch(url, { headers, signal: AbortSignal.timeout(90000), redirect: 'error' });
   if (r.status !== 200) throw Object.assign(new Error(`${new URL(url).host} answered ${r.status}`), { status: r.status });
   return r.text();
 }
 
 // Raise this when the choice of satellites or fields changes, so the old frequency list is replaced at once.
-const RULES = 3;
+const RULES = 4;
 const KEEP = ['MEAN_MOTION', 'ECCENTRICITY', 'INCLINATION', 'RA_OF_ASC_NODE', 'ARG_OF_PERICENTER', 'MEAN_ANOMALY', 'BSTAR'];
 async function elements(query) {
   const [head, ...rows] = (await get(`https://celestrak.org/NORAD/elements/gp.php?${query}&FORMAT=csv`)).trim().split(/\r?\n/).map(l => l.split(','));
   return rows.map(r => {
-    const o = Object.fromEntries(head.map((h, i) => [h, r[i]])), g = { NORAD_CAT_ID: +o.NORAD_CAT_ID, OBJECT_NAME: /^object /i.test(o.OBJECT_NAME) ? o.OBJECT_ID : o.OBJECT_NAME, EPOCH: o.EPOCH };
+    const o = Object.fromEntries(head.map((h, i) => [h, r[i]])), g = { NORAD_CAT_ID: +o.NORAD_CAT_ID, YEAR: +o.OBJECT_ID.slice(0, 4), OBJECT_NAME: /^object /i.test(o.OBJECT_NAME) ? o.OBJECT_ID : o.OBJECT_NAME, EPOCH: o.EPOCH };
     for (const k of KEEP) g[k] = Number(o[k]);
     return g;
   });
@@ -65,13 +65,50 @@ const MILITARY = /^(COSMOS|USA|YAOGAN|HELIOS|SHIJIAN|COSMO-SKYMED|DMSP|NOSS)\b/i
 // where it does not, there is no orbit to look up.
 const catalogued = id => id < 98000 || id > 99999;
 
-async function frequencies(amateur) {
+// What people have heard, from AMSAT, who ask clients to say who they are. Counts only: no callsigns or locators kept.
+const AMSAT = 'https://status.amsat.org/api/v1/', WHO = { 'User-Agent': 'SatellitesOverhead/1.0 (+https://g0lft.org/apps/satellites/)' };
+const plain = s => s.toUpperCase().replace(/[^A-Z0-9]/g, ''), base = s => s.replace(/[ _]?\[.*/, ''), HOURS = 48;
+async function amsatList() {
+  try { return JSON.parse(await get(AMSAT + 'catalog.php', WHO)).data.map(x => ({ name: x.name, id: x.norad_cat_id })); }
+  catch (e) { console.log(`::warning::${e.message} for AMSAT's list, so its satellites were not refreshed`); return null; }
+}
+async function reports(list, alias) {
+  if (!list) return;
+  try {
+    const rows = JSON.parse(await get(`${AMSAT}summary.php?hours=${HOURS}`, WHO)).data, ids = new Map(list.map(x => [x.name, x.id])), sats = {};
+    if (!Array.isArray(rows)) throw new Error('AMSAT answered with something else');
+    for (const r of rows) {
+      const id = ids.get(r.name) || alias[plain(base(r.name))];
+      if (!id) continue;
+      const modes = sats[id] ??= {}, m = modes[(r.name.match(/\[(.*)\]/)?.[1] || '').replace(/_/g, ' ')] ??= { h: 0, t: 0, n: 0 };
+      const k = { Heard: 'h', 'Crew Active': 'h', 'Telemetry Only': 't', 'Not Heard': 'n' }[r.report];
+      if (!k) continue;
+      m[k] += r.report_count;
+      if (k !== 'n' && !(m.at > r.latest_observation_time)) m.at = r.latest_observation_time;
+    }
+    write('status.json', { source: 'AMSAT, https://status.amsat.org', licence: 'CC BY 4.0, https://creativecommons.org/licenses/by/4.0/', fetched: new Date().toISOString(), hours: HOURS, sats });
+    console.log(`AMSAT reports: ${Object.keys(sats).length} satellites in ${HOURS} hours`);
+  } catch (e) { console.log(`::warning::${e.message} for AMSAT's reports, so the last ones were kept`); }
+}
+
+async function frequencies(amateur, list) {
   const old = read('transmitters.json');
   if (hours(old) < 24 * 6 && old.rules === RULES) { console.log('frequencies: copy is under 6 days old, kept'); return old; }
   const all = JSON.parse(await get('https://db.satnogs.org/api/transmitters/?status=active&format=json'));
   const sats = JSON.parse(await get('https://db.satnogs.org/api/satellites/?format=json'));
   if (!Array.isArray(all) || all.length < 500 || !Array.isArray(sats) || sats.length < 500) throw new Error('SatNOGS lists look wrong');
-  const named = new Map(sats.map(s => [s.norad_cat_id, s.name])), ids = new Set(amateur.map(g => g.NORAD_CAT_ID)), tx = {}, names = {};
+  const named = new Map(sats.map(s => [s.norad_cat_id, s.name])), ids = new Set(amateur.map(g => g.NORAD_CAT_ID)), tx = {}, names = {}, about = {}, alias = {}, amsat = {};
+  // AMSAT's names without a number are looked up among SatNOGS's names
+  const called = new Map();
+  for (const s of sats) {
+    const id = catalogued(s.norad_cat_id) ? s.norad_cat_id : s.norad_follow_id;
+    if (id) for (const n of [s.name, ...(s.names || '').split(/[\r\n,;|]+/)]) if (plain(n) && !called.has(plain(n))) called.set(plain(n), id);
+  }
+  for (const x of list || []) {
+    const id = x.id || called.get(plain(base(x.name)));
+    if (id) { ids.add(id); alias[plain(base(x.name))] = id; amsat[id] ??= base(x.name).replace(/_/g, ' '); }
+  }
+  if (!list && old) { Object.assign(alias, old.alias); Object.assign(amsat, old.amsat); Object.values(alias).forEach(id => ids.add(id)); }
   for (const t of all) {
     const own = t.norad_cat_id, id = catalogued(own) ? own : t.norad_follow_id || own, name = named.get(own) || named.get(id) || '', lora = /lora/i.test(t.mode || '') && t.downlink_low >= 430e6 && t.downlink_low <= 440e6 && catalogued(id);
     const wx = catalogued(id) && weather(t, name), micro = catalogued(id) && ham(t.downlink_low) && t.downlink_low >= 2400e6;
@@ -85,27 +122,36 @@ async function frequencies(amateur) {
     if (wx) r.w = 1;
     if (micro) r.u = 1;
     if (lora || wx || micro && own !== 43700) r.y = t.updated.slice(0, 7);
-    if (!ids.has(id) && name && !/^object /i.test(name)) names[id] = name;
+    if (name && !/^object /i.test(name)) names[id] = name;
     const list = tx[id] ??= [];
     if (!list.some(x => x.dl === r.dl && x.ul === r.ul && x.n === r.n || wx && Math.abs(x.dl - r.dl) < 2e4)) list.push(r);
   }
   if (Object.keys(tx).length < 30) throw new Error('too few satellites with frequencies');
   for (const k in tx) tx[k].sort((a, b) => (b.v || 0) - (a.v || 0) || !!b.ul - !!a.ul || a.dl - b.dl);
-  const out = { rules: RULES, source: 'SatNOGS DB contributors, https://db.satnogs.org', licence: 'CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/', changes: 'Amateur bands and weather pictures only, with fields shortened', fetched: new Date().toISOString(), names, tx };
+  for (const s of sats) {
+    const id = tx[s.norad_cat_id] ? s.norad_cat_id : s.norad_follow_id;
+    if (tx[id] && !about[id]) about[id] = { s: s.sat_id, l: (s.launched || '').slice(0, 7), c: s.countries || '' };
+  }
+  const out = { rules: RULES, source: 'SatNOGS DB contributors, https://db.satnogs.org', licence: 'CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/', changes: 'Amateur bands and weather pictures only, with fields shortened', fetched: new Date().toISOString(), names, about, alias, amsat, tx };
   console.log(`frequencies: ${Object.keys(tx).length} satellites: ${[['l', 'LoRa'], ['w', 'weather'], ['u', 'microwave']].map(([f, n]) => Object.values(tx).filter(l => l.some(t => t[f])).length + ' ' + n).join(', ')}`);
   return out;
 }
 
 async function main() {
-  if (hours(read('orbits.json')) < 3) return console.log('orbits: copy is under 3 hours old, nothing to do');
-  const last = read('orbits.json'), amateur = await elements('GROUP=amateur');
+  const list = await amsatList();
+  try { await orbits(list); } finally { await reports(list, read('transmitters.json')?.alias || {}); }
+}
+async function orbits(list) {
+  const last = read('orbits.json');
+  if (hours(last) < 11) return console.log('orbits: copy is under 11 hours old, kept');
+  const amateur = await elements('GROUP=amateur');
   // the ones bright enough to see; if refused, the last list is used again
   let bright;
   try { bright = (await elements('GROUP=visual')).filter(g => sound(g) && !MILITARY.test(g.OBJECT_NAME)); } catch (e) {
     console.log(`::warning::${e.message} for the bright list, so the last one was kept`);
     bright = (last?.gp || []).filter(g => last.eye?.includes(g.NORAD_CAT_ID));
   }
-  const tx = await frequencies(amateur);
+  const tx = await frequencies(amateur, list);
   const had = new Set(amateur.map(g => g.NORAD_CAT_ID)), known = amateur.concat(bright.filter(g => !had.has(g.NORAD_CAT_ID)));
   const have = new Set(known.map(g => g.NORAD_CAT_ID)), want = Object.keys(tx.tx).map(Number).filter(id => !have.has(id));
   if (want.length > 130) throw new Error(`${want.length} extra satellites is more than expected`);
@@ -127,5 +173,8 @@ function keep(live) {
   write('transmitters.json', t); write('orbits.json', o);
   console.log(`using the live copy, fetched ${o.fetched}`);
 }
-if (process.argv[3] === '--keep') keep(process.argv[4]);
+function keepReports(live) {
+  try { const s = JSON.parse(fs.readFileSync(path.join(live, 'status.json'), 'utf8')); if (hours(s) < hours(read('status.json'))) write('status.json', s); } catch { /* none on the live site yet */ }
+}
+if (process.argv[3] === '--keep') { keep(process.argv[4]); keepReports(process.argv[4]); }
 else main().catch(e => { console.error('STOPPED: ' + e.message); process.exitCode = 1; });

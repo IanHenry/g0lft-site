@@ -1,13 +1,14 @@
 name: Refresh satellite data
 
-# Fetches new orbits for apps/satellites twice a day, and the frequency list
-# about once a week, and puts them straight on the live site. Nothing else on
+# Every three hours fetches AMSAT's counts of what has been heard for
+# apps/satellites. Twice a day that run also fetches new orbits, and about once
+# a week the frequency list. They go straight on the live site. Nothing else on
 # the site is touched. If a download or a check fails, the live files stay as
 # they are and GitHub sends an email.
 
 on:
   schedule:
-    - cron: "23 5,17 * * *"
+    - cron: "23 2-23/3 * * *"
   workflow_dispatch:
 
 concurrency:

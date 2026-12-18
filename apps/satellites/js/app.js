@@ -12,7 +12,7 @@ const store = {
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const FILTERS = { voice: 'v', two: 'ul', lora: 'l', weather: 'w', micro: 'u', eye: '', all: '' };
-let place = store.get('place', null) || LONDON, filter = store.get('filter', 'voice'), minEl = store.get('minel', 10), local = store.get('local', false), world = store.get('world', false), light = store.get('light', false);
+let place = store.get('place', null) || LONDON, filter = store.get('filter', 'voice'), minEl = store.get('minel', 10), local = store.get('local', false), world = store.get('world', false), light = store.get('light', false), lately = store.get('lately', false), heard = {}, heardAt = 0;
 if (!(filter in FILTERS)) filter = 'voice';
 let ob, sats = [], list = [], chosen = null, pinned = false, run = 0, busy = false, fetched = 0, lastList = 0, lastDraw = 0;
 
@@ -29,7 +29,8 @@ const band = (lo, hi, f) => hi && hi > lo ? `${MHZ(lo * f)} to ${MHZ(hi * f)}` :
 const KNOWN = { 25544: 'ISS', 43017: 'AO-91', 43678: 'PO-101', 44881: 'TO-108', 50466: 'HO-113', 36122: 'HO-68', 28895: 'CO-58', 43700: 'QO-100', 57191: 'RS46S', 48274: 'Tiangong', 20580: 'Hubble', 43823: 'GK-2A', 41866: 'GOES-16', 51850: 'GOES-18', 60133: 'GOES-19' };
 // spent rocket stages, by the rocket's everyday name
 const ROCKETS = { 'SL-3': 'Vostok', 'SL-4': 'Soyuz', 'SL-6': 'Molniya', 'SL-8': 'Kosmos', 'SL-12': 'Proton', 'SL-14': 'Tsyklon', 'SL-16': 'Zenit', 'CZ-2C': 'Long March 2C', 'CZ-4B': 'Long March 4B', 'CZ-8A': 'Long March 8A' };
-function shortName(n, id) {
+function shortName(n, id, amsat) {
+  if (amsat) return amsat;
   const r = n.match(/^(.*?)\+? R\/B/);
   if (r && !KNOWN[id]) return (ROCKETS[r[1]] || r[1].toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase())) + ' rocket';
   n = n.replace(/^METEOR[- ]M/, 'Meteor M').replace(/^FENGYUN/i, 'Fengyun').replace(/^METOP/, 'MetOp');
@@ -37,19 +38,32 @@ function shortName(n, id) {
   return KNOWN[id] || (m ? m[1] : n.split(' & ')[0].replace(/ \(.*\)$/, ''));
 }
 const fits = (t, f) => !!t[FILTERS[f]];
-const wanted = s => filter === 'eye' ? s.eye : filter === 'all' ? !!s.tx.length || !s.eye : s.tx.some(t => fits(t, filter));
+// AMSAT's reports: heard, only a beacon or telemetry heard, listened for and not heard, or nobody has said
+const REPORTED = new Set(['voice', 'two', 'lora', 'micro', 'all']);         // AMSAT does not cover the other lists
+const fresh = () => Date.now() - heardAt < DAY;
+function status(s) {
+  const r = fresh() && heard[s.id];
+  if (!r) return '';
+  const all = Object.values(r), sum = k => all.reduce((a, m) => a + m[k], 0);
+  return sum('h') ? 'heard' : sum('t') ? 'beacon' : sum('n') ? 'silent' : '';
+}
+const SAID = { heard: 'heard lately', beacon: 'only a beacon or data heard lately', silent: 'listened for lately, not heard' };
+const mark = s => { const k = status(s); return k ? `<i class="st ${k}" role="img" aria-label="${SAID[k]}" title="${SAID[k]}"></i>` : '<i class="st"></i>'; };
+const inList = s => filter === 'eye' ? s.eye : filter === 'all' ? !!s.tx.length || !s.eye : s.tx.some(t => fits(t, filter));
+const wanted = s => inList(s) && (!lately || !REPORTED.has(filter) || status(s) === 'heard');
 
 async function load() {
   try {
-    const [o, t] = await Promise.all(['orbits', 'transmitters'].map(async f => {
+    const [o, t, st] = await Promise.all(['orbits', 'transmitters', 'status'].map(async f => {
       const r = await fetch(`data/${f}.json`, { cache: 'no-cache' });
-      if (!r.ok) throw new Error(r.status);
+      if (!r.ok) { if (f === 'status') return null; throw new Error(r.status); }
       return r.json();
     }));
-    const at = Date.parse(o.fetched);
-    if (at === fetched) return;
+    const at = Date.parse(o.fetched), was = heardAt;
+    if (st) { heard = st.sats; heardAt = Date.parse(st.fetched); }
+    if (at === fetched) { if (heardAt !== was) findPasses(); return; }
     fetched = at;
-    sats = o.gp.map(g => ({ id: g.NORAD_CAT_ID, name: shortName(g.OBJECT_NAME, g.NORAD_CAT_ID), full: g.OBJECT_NAME, k: sgp4init(g) || stationary(g), tx: t.tx[g.NORAD_CAT_ID] || [], eye: o.eye.includes(g.NORAD_CAT_ID) })).filter(s => s.k);
+    sats = o.gp.map(g => ({ id: g.NORAD_CAT_ID, name: shortName(g.OBJECT_NAME, g.NORAD_CAT_ID, t.amsat[g.NORAD_CAT_ID]), year: g.YEAR, about: t.about[g.NORAD_CAT_ID], full: g.OBJECT_NAME, k: sgp4init(g) || stationary(g), tx: t.tx[g.NORAD_CAT_ID] || [], eye: o.eye.includes(g.NORAD_CAT_ID) })).filter(s => s.k);
     $('msg').textContent = '';
     findPasses();
   } catch {
@@ -85,10 +99,10 @@ function drawRows() {
   lastDraw = now;
   $('rows').innerHTML = live.length ? live.map(p => {
     const up = p.aos < now;
-    return `<tr data-i="${list.indexOf(p)}" class="${p === chosen ? 'on' : ''}${up ? ' up' : ''}"><td title="${esc(p.s.full)}"><button type="button"${p === chosen ? ' aria-current="true"' : ''}>${esc(p.s.name)}</button></td>` + (p.fixed
+    return `<tr data-i="${list.indexOf(p)}" class="${p === chosen ? 'on' : ''}${up ? ' up' : ''}"><td title="${esc(p.s.full)}"><button type="button"${p === chosen ? ' aria-current="true"' : ''}>${REPORTED.has(filter) ? mark(p.s) : ''}${esc(p.s.name)}</button></td>` + (p.fixed
       ? `<td colspan="2" class="now">always up</td><td class="r">${p.max.toFixed(0)}°</td><td class="path">${comp(p.azA)}</td><td class="r"></td></tr>`
       : `<td>${hm(p.aos)}</td>${up ? `<td class="now">${p.eye ? 'now' : 'up now'}</td>` : `<td>${rough(p.aos - now)}</td>`}<td class="r">${p.max.toFixed(0)}°</td><td class="path">${comp(p.azA)} → ${comp(p.azM)} → ${comp(p.azL)}</td><td class="r">${p.los - p.aos < 6e4 ? 'under 1' : Math.round((p.los - p.aos) / 6e4)} min</td></tr>`);
-  }).join('') : `<tr><td colspan="6">${filter === 'eye' ? 'Nothing to see' : 'Nothing here reaches ' + minEl + '°'} in the next 24 hours. Try a lower angle, or another button.</td></tr>`;
+  }).join('') : `<tr><td colspan="6">${filter === 'eye' ? 'Nothing to see' : lately && REPORTED.has(filter) ? 'Nothing that people have reported hearing reaches ' + minEl + '°' : 'Nothing here reaches ' + minEl + '°'} in the next 24 hours. Try ${lately && REPORTED.has(filter) ? 'switching off Heard lately' : 'a lower angle, or another button'}.</td></tr>`;
 }
 
 // Sun and Moon: markers on both maps, and a line of text under them that also says when they rise or set
@@ -210,7 +224,33 @@ function drawWorld(now) {
   svg.innerHTML = h + dots.sort((a, b) => a[0] - b[0]).map(d => d[1]).join('');
 }
 
+// What it is: launch and country from SatNOGS, a few written by hand in about.js, and a link
+const ROCKET = / rocket$/;
+let aboutFor = '';
+function drawAbout(now) {
+  const s = chosen?.s, key = s ? `${s.id} ${heardAt} ${local} ${Math.floor(now / 6e4)}` : '';
+  if (key === aboutFor) return;
+  aboutFor = key;
+  if (!s) { $('about').innerHTML = $('said').innerHTML = ''; return; }
+  const a = s.about, w = ABOUT[s.id], bits = [];
+  const when = a?.l ? new Date(a.l + '-15T00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : s.year || '';
+  if (when) bits.push('Launched ' + when);
+  if (a?.c) { try { const n = new Intl.DisplayNames(['en-GB'], { type: 'region' }); bits.push(a.c.split(',').map(c => n.of(c.trim())).join(' and ')); } catch { /* a code it does not know */ } }
+  const r = fresh() && heard[s.id];
+  const said = r ? Object.entries(r).map(([m, x]) => {
+    const at = x.at ? Date.parse(x.at) : 0, n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
+    const day = at && new Date(at).toDateString() === new Date(now).toDateString() ? '' : at ? ', ' + new Date(at).toLocaleDateString('en-GB', { weekday: 'long', timeZone: local ? undefined : 'UTC' }) : '';
+    return `<li>${m ? `<b>${esc(m)}</b>: ` : ''}${[x.h && 'heard, ' + n(x.h, 'report'), x.t && 'beacon or data only, ' + n(x.t, 'report'), x.n && 'not heard, ' + n(x.n, 'report')].filter(Boolean).join('; ')}${at ? `. Last heard ${hm(at)}${day}` : ''}</li>`;
+  }).join('') : '';
+  const link = w?.u ? [w.u, 'More about ' + s.name] : a?.s ? [`https://db.satnogs.org/satellite/${encodeURIComponent(a.s)}/`, `${s.name} on SatNOGS`] : null;
+  $('about').innerHTML = (bits.length ? `<p class="facts">${esc(bits.join(' · '))}</p>` : '')
+    + (w ? `<p>${esc(w.t)}</p>` : ROCKET.test(s.name) ? `<p>The spent upper stage of a ${esc(s.name)}, left in orbit after its launch.</p>` : '')
+    + (link ? `<p><a href="${esc(link[0])}">${esc(link[1])}</a></p>` : '');
+  $('said').innerHTML = said ? `<h2>Reports to AMSAT, last two days</h2><ul>${said}</ul>` : s.tx.some(t => t.ul) && fresh() ? '<p class="fine">Nobody has reported on this one to AMSAT in the last two days.</p>' : '';
+}
+
 function drawSat(now) {
+  drawAbout(now);
   if (!chosen) { $('name').textContent = sats.length && !busy ? 'Nothing to show' : 'Loading…'; $('state').textContent = ''; $('big').innerHTML = $('freq').innerHTML = ''; return; }
   const s = chosen.s, a = look(s.k, ob, now);
   $('name').textContent = s.name;
@@ -243,6 +283,7 @@ function tick() {
     const old = now - fetched, d = Math.floor(old / DAY);
     $('age').textContent = `Orbits updated ${d ? `${d} day${d > 1 ? 's' : ''}` : rough(old)} ago.`;
     $('old').hidden = old < 4 * DAY;
+    $('heardage').textContent = heardAt ? (fresh() ? `Reports updated ${rough(now - heardAt)} ago.` : 'The reports are over a day old, so they are hidden.') : '';
   }
   if (!busy && lastList && now - lastList > HOUR / 2) findPasses();
 }
@@ -266,11 +307,13 @@ function show() {
   document.querySelectorAll('#sat [data-note]').forEach(p => { p.hidden = p.dataset.note !== filter; });
   $('where-now').textContent = place.example ? 'Showing central London. Set your own location for your sky.' : `Showing your location, in square ${locator4(place.lat, place.lon)}.`;
   $('forget').hidden = !!place.example;
+  $('lately').setAttribute('aria-pressed', lately); $('lately').hidden = $('marks').hidden = !REPORTED.has(filter);
 }
 document.querySelectorAll('#sat [data-f]').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; store.set('filter', filter); pinned = false; show(); findPasses(); }));
 document.querySelectorAll('#sat [data-set-look]').forEach(b => b.addEventListener('click', () => { light = b.dataset.setLook === 'light'; store.set('light', light); show(); }));
 document.querySelectorAll('#sat [data-v]').forEach(b => b.addEventListener('click', () => { world = b.dataset.v === 'world'; store.set('world', world); show(); tick(); }));
 document.querySelectorAll('#sat [data-tz]').forEach(b => b.addEventListener('click', () => { local = b.dataset.tz === 'local'; store.set('local', local); show(); drawRows(); tick(); }));
+$('lately').addEventListener('click', () => { lately = !lately; store.set('lately', lately); pinned = false; show(); findPasses(); });
 $('minel').value = String(minEl);
 $('minel').addEventListener('change', e => { minEl = +e.target.value; store.set('minel', minEl); findPasses(); });
 
