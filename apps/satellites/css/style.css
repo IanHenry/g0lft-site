@@ -1,0 +1,103 @@
+/* Satellites overhead: one panel in the site's type, dark by default like a display in a dim
+   shack, or light for reading outdoors. Everything is scoped to #sat. */
+#sat {
+  --ink: #e6eefc; --dim: #a3b8d8; --line: #21375f; --field: #122448; --cy: #6fe9ff; --gr: #43dfb0; --am: #ffb547;
+  --edge: #54749f; --hint: #8ea4c6; --on: #6fe9ff; --on-ink: #07101f; --place: rgba(111, 233, 255, .08); --warn: #4a3510;
+  --bar: #35588f; --head: #0d1b36; --row: #1c3156; --hover: #122448; --pick: #17355f; --tune: #6fe9ff;
+  color-scheme: dark; color: var(--ink);
+  background: #070d1b radial-gradient(circle at 28% 105%, #1b3d6e, #0b1a36 55%, #070d1b);
+  border-radius: 14px; padding: 1.3rem 1.5rem 1.2rem;
+  margin: 1.5rem 0 2.5rem;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+#sat[data-look="light"] {
+  --ink: #0f2e4f; --dim: #46617c; --line: #c5d9ea; --field: #fff; --cy: #1a64a6; --gr: #0b6b4f; --am: #a14a00;
+  --edge: #7f97ac; --hint: #5d7690; --on: #1a64a6; --on-ink: #fff; --place: #e6f1fa; --warn: #fff3d6;
+  --bar: #3fa9e2; --head: #fff; --row: #dce4ea; --hover: #f2f5f7; --pick: #e6f1fa; --tune: #0f2e4f;
+  color-scheme: light; background: #fff; box-shadow: inset 0 0 0 1px #c5d3df;
+}
+#sat p, #sat h2 { max-width: none; color: inherit; }
+#sat h2 { font-size: 1.25rem; margin: 0 0 .6rem; }
+#sat a { color: var(--cy); text-decoration-color: currentColor; text-decoration-thickness: 1px; }
+#sat button, #sat input, #sat select { font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--edge); border-radius: 6px; padding: .4rem .85rem; min-height: 44px; }
+#sat input::placeholder { color: var(--hint); }
+#sat button { cursor: pointer; }
+#sat button:hover { border-color: var(--cy); }
+#sat button[aria-pressed="true"], #sat button.go { background: var(--on); border-color: var(--on); color: var(--on-ink); }
+#sat :focus-visible { outline: 3px solid var(--am); outline-offset: 2px; }
+
+#sat .bar { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; align-items: center; margin-bottom: 1.2rem; }
+#sat .seg { display: inline-flex; }
+#sat .seg button { border-radius: 0; margin-left: -1px; }
+#sat .seg button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+#sat .seg button:last-child { border-radius: 0 6px 6px 0; }
+#sat-clock { font-size: 1.45rem; font-weight: 700; margin-left: auto; }
+
+#sat-place { background: var(--place); border: 1px solid var(--line); border-radius: 8px; padding: .7rem 1rem; margin-bottom: 1.1rem; }
+#sat-place summary { cursor: pointer; font-weight: 650; color: var(--ink); min-height: 32px; }
+#sat-form { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: end; margin-top: .6rem; }
+#sat-form label { display: block; font-size: .95rem; }
+#sat-form label span { display: block; margin-bottom: .2rem; }
+#sat-where { width: min(19rem, 70vw); }
+#sat-hgt { width: 7rem; }
+#sat #sat-bad { margin: .7rem 0 0; font-weight: 650; color: var(--am); }
+#sat-bad:empty, #sat-msg:empty { display: none; }
+#sat p.fine { font-size: .95rem; color: var(--dim); margin: .6rem 0 0; }
+#sat .warn { background: var(--warn); border-radius: 6px; padding: .6rem .9rem; }
+
+#sat .cols { display: grid; gap: 1.6rem 2rem; grid-template-columns: minmax(0, 1fr); }
+#sat-view { scroll-margin-top: 80px; }
+#sat .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; margin-bottom: .7rem; }
+#sat .head h2 { margin: 0; }
+#sat-sky, #sat-world { display: block; width: 100%; max-height: 560px; }
+#sat-world { border-radius: 6px; }
+#sat-sky[hidden], #sat-world[hidden] { display: none; }
+#sat-sky text, #sat-world text { font-family: var(--font); }
+#sat-sky .compass { fill: var(--ink); }
+#sat .sat { cursor: pointer; }
+#sat-name { font-size: 2.1rem; font-weight: 700; line-height: 1.1; margin: 0; }
+#sat #sat-state { margin: .3rem 0 .9rem; min-height: 3.2em; color: var(--dim); }
+#sat-big { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.2rem; margin-bottom: 1.3rem; }
+#sat-big div { border-left: 3px solid var(--bar); padding-left: .7rem; }
+#sat-big b { display: block; font-size: 1.7rem; line-height: 1.2; }
+#sat-big span { display: block; font-size: .92rem; color: var(--dim); line-height: 1.35; }
+
+#sat table { border-collapse: collapse; width: 100%; margin: 0; font-size: 1rem; color: inherit; border: 0; }
+#sat th { text-align: left; font-weight: 400; font-size: .92rem; color: var(--dim); position: sticky; top: 0; background: var(--head); z-index: 1; }
+#sat th, #sat td { padding: .45rem .4rem; border: 0; border-bottom: 1px solid var(--row); vertical-align: top; }
+#sat table, #sat tbody, #sat tr, #sat td { background: transparent; color: inherit; }   /* the site paints tables white */
+#sat #sat-list td, #sat #sat-list th { white-space: nowrap; }
+#sat th.r, #sat td.r { text-align: right; }
+#sat .scroll { overflow: auto; scrollbar-gutter: stable; max-height: 560px; }
+#sat #sat-freqbox { max-height: 330px; }
+#sat-freq b { color: var(--tune); font-weight: 650; }
+#sat-freq small { display: block; color: var(--dim); font-size: .88rem; }
+#sat-freq .use { overflow-wrap: anywhere; }
+#sat-rows tr { cursor: pointer; }
+#sat-rows tr:hover { background: var(--hover); }
+#sat-rows tr.on { background: var(--pick); }
+#sat #sat-rows button { all: unset; cursor: pointer; font-weight: 650; display: block; max-width: 8.5rem; overflow: hidden; text-overflow: ellipsis; }
+#sat #sat-rows button:focus-visible { outline: 3px solid var(--am); outline-offset: 2px; }
+#sat-rows .now { font-weight: 650; color: var(--gr); }
+
+@media (min-width: 768px) { #sat .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #sat #sat-list { grid-column: 1 / -1; } }
+/* on a big screen the panel runs wider than the text column, and the passes go alongside */
+@media (min-width: 1500px) {
+  #sat { margin-left: calc(50% - min(780px, 47vw)); margin-right: calc(50% - min(780px, 47vw)); }
+  #sat .cols { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) minmax(0, 1.25fr); }
+  #sat #sat-list { grid-column: auto; }
+  #sat #sat-rows button { max-width: 6.4rem; }
+}
+@media (max-width: 767px) { #sat { padding: 1rem .9rem; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); border-radius: 0; } #sat-clock { margin-left: 0; } }
+@media (max-width: 560px) {
+  #sat .bar { gap: .7rem; }
+  #sat .bar .seg { display: flex; flex: 1 1 40%; } #sat .bar .seg:first-child { flex-basis: 100%; }
+  #sat .bar .seg button { flex: 1 1 auto; padding: .4rem .3rem; white-space: nowrap; }
+  #sat .bar label { flex-basis: 100%; }
+  #sat #sat-list th:nth-child(n+5), #sat #sat-list td.path, #sat #sat-list td.path ~ td { display: none; }
+  #sat #sat-list th, #sat #sat-list td { padding-left: .2rem; padding-right: .2rem; font-size: .95rem; }
+  #sat-big b { font-size: 1.4rem; }
+}
+
+/* Beta badge, as on Signal Explorer */
+.beta-badge { display: inline-block; vertical-align: middle; margin-left: .5rem; padding: .15em .55em; font-size: .45em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: #b45309; border-radius: 999px; }
