@@ -126,8 +126,20 @@ function drawSky(now) {
   $('sky').innerHTML = h;
 }
 
-// The world, longitude across and latitude down. Anything crossing the date line is drawn once each side.
-const pathOf = pts => { let d = '', last = null; for (const [x, y] of pts) { d += (last === null || Math.abs(x - last) > 180 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1); last = x; } return d; };
+// The world, longitude across and latitude down. A line that crosses the date line runs out to the
+// edge of the map and starts again from the other edge at the same height.
+const pathOf = pts => {
+  let d = '', px = 0, py = 0;
+  pts.forEach(([x, y], i) => {
+    if (i && Math.abs(x - px) > 180) {
+      const edge = px > 0 ? 180 : -180, f = (edge - px) / (x + 2 * edge - px), e = (py + (y - py) * f).toFixed(1);
+      d += `L${edge} ${e}M${-edge} ${e}`;
+    }
+    d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    px = x; py = y;
+  });
+  return d;
+};
 function footprint(p) {
   const r = Math.acos(6371 / (6371 + p.alt)), la = p.lat * RAD, lo = p.lon * RAD, pts = [];
   for (let i = 0; i <= 72; i++) {
@@ -150,7 +162,7 @@ function drawWorld(now) {
       for (const dx of [-360, 0, 360]) h += `<path transform="translate(${dx})" d="${f}" fill="#ffb547" fill-opacity=".2" stroke="#ffb547" stroke-width="${1.5 * px}"/>`;
       if (!chosen.s.k.fixed) {
         const pts = [], period = TAU / chosen.s.k.no * 6e4;
-        for (let i = 0; i <= 120; i++) { const b = look(chosen.s.k, ob, now + period * i / 120); if (b) { const q = subpoint(b.x, b.y, b.z); pts.push([q.lon, -q.lat]); } }
+        for (let i = 0; i <= 360; i++) { const b = look(chosen.s.k, ob, now + period * i / 360); if (b) { const q = subpoint(b.x, b.y, b.z); pts.push([q.lon, -q.lat]); } }
         h += `<path d="${pathOf(pts)}" fill="none" stroke="#ffb547" stroke-width="${2 * px}" stroke-dasharray="${2 * px} ${5 * px}" stroke-linecap="round"/>`;
       }
     }

@@ -5,7 +5,7 @@ description: "See which amateur satellites are above you now, when the next ones
 page-layout: full
 include-in-header:
   text: |
-    <link rel="stylesheet" href="/apps/satellites/css/style.css?v=8">
+    <link rel="stylesheet" href="/apps/satellites/css/style.css?v=9">
 ---
 
 ```{=html}
@@ -55,9 +55,9 @@ include-in-header:
 </div>
 <p class="fine"><span id="sat-age"></span> Orbits from <a href="https://celestrak.org">CelesTrak</a>. Frequencies from <a href="https://db.satnogs.org">SatNOGS DB</a> contributors, shortened, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
 </div>
-<script src="/apps/satellites/js/core.js?v=8"></script>
-<script src="/apps/satellites/js/land.js?v=8"></script>
-<script src="/apps/satellites/js/app.js?v=8"></script>
+<script src="/apps/satellites/js/core.js?v=9"></script>
+<script src="/apps/satellites/js/land.js?v=9"></script>
+<script src="/apps/satellites/js/app.js?v=9"></script>
 ```
 
 ## Reading the sky map
