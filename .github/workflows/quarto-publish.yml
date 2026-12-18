@@ -47,10 +47,26 @@ jobs:
           git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
           python3 tools/check_site.py
       
+      # Sends the copy built and checked above; without render: "false" it would
+      # build the site a second time and send that. On 18 December 2026 this step
+      # twice stopped after five minutes and then worked when run again, so it
+      # gets one more go. If that fails too, the job fails as before.
       - name: Publish to gh-pages
+        id: publish
+        continue-on-error: true
         uses: quarto-dev/quarto-actions/publish@v2
         with:
           target: gh-pages
+          render: "false"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish to gh-pages, second go
+        if: steps.publish.outcome == 'failure'
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+          render: "false"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
