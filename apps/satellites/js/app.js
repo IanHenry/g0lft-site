@@ -1,0 +1,244 @@
+"use strict";
+(() => {
+const $ = id => document.getElementById('sat-' + id), DAY = 864e5, HOUR = 36e5;
+// The two tables are made here because Quarto rewrites any table it finds in the page.
+$('freqbox').innerHTML = '<table id="sat-freq"></table>';
+$('passes').innerHTML = '<table><thead><tr><th scope="col">Satellite</th><th scope="col">Rises</th><th scope="col">In</th><th scope="col" class="r">Highest</th><th scope="col" class="path">Path</th><th scope="col" class="r">Lasts</th></tr></thead><tbody id="sat-rows"><tr><td colspan="6">Loading…</td></tr></tbody></table>';
+const LONDON = { lat: 51.5074, lon: -0.1278, h: 20, text: '', example: true };
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('satellites.' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('satellites.' + k, JSON.stringify(v)); } catch { /* private window: works until closed */ } },
+  del(k) { try { localStorage.removeItem('satellites.' + k); } catch { } }
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const FILTERS = ['voice', 'two', 'lora', 'all'];
+let place = store.get('place', null) || LONDON, filter = store.get('filter', 'voice'), minEl = store.get('minel', 10), local = store.get('local', false), world = store.get('world', false), light = store.get('light', false);
+if (!FILTERS.includes(filter)) filter = 'voice';
+let ob, sats = [], list = [], chosen = null, pinned = false, run = 0, busy = false, fetched = 0, lastList = 0, lastDraw = 0;
+
+const two = n => String(n).padStart(2, '0');
+const parts = t => { const d = new Date(t); return local ? [d.getHours(), d.getMinutes(), d.getSeconds()] : [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()]; };
+const hm = t => parts(Math.round(t / 6e4) * 6e4).slice(0, 2).map(two).join(':');
+const span = ms => { const s = Math.max(0, Math.round(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? `${h} h ${two(m)} m` : m ? `${m} m ${two(s % 60)} s` : `${s} s`; };
+const rough = ms => { const m = Math.max(0, Math.floor(ms / 6e4)); return m >= 60 ? `${Math.floor(m / 60)} h ${two(m % 60)} m` : m ? `${m} min` : 'under 1 min'; };
+const comp = a => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(a / 45) % 8];
+const km = n => Math.round(n).toLocaleString('en-GB') + ' km';
+const MHZ = hz => (hz / 1e6).toFixed(hz > 1e9 ? 3 : 4);
+const band = (lo, hi, f) => hi && hi > lo ? `${MHZ(lo * f)} to ${MHZ(hi * f)}` : MHZ(lo * f);
+
+const KNOWN = { 25544: 'ISS', 43017: 'AO-91', 43678: 'PO-101', 44881: 'TO-108', 50466: 'HO-113', 36122: 'HO-68', 28895: 'CO-58', 43700: 'QO-100', 57191: 'RS46S' };
+function shortName(n, id) {
+  const m = n.match(/\(([A-Z]{2}-?\d+[A-Z]*\d*)\)/);
+  return KNOWN[id] || (m ? m[1] : n.split(' & ')[0].replace(/ \(.*\)$/, ''));
+}
+const fits = (t, f) => f === 'all' || (f === 'two' ? !!t.ul : f === 'lora' ? !!t.l : !!t.v);
+const wanted = s => filter === 'all' || s.tx.some(t => fits(t, filter));
+
+async function load() {
+  try {
+    const [o, t] = await Promise.all(['orbits', 'transmitters'].map(async f => {
+      const r = await fetch(`data/${f}.json`, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }));
+    const at = Date.parse(o.fetched);
+    if (at === fetched) return;
+    fetched = at;
+    sats = o.gp.map(g => ({ id: g.NORAD_CAT_ID, name: shortName(g.OBJECT_NAME, g.NORAD_CAT_ID), full: g.OBJECT_NAME, k: sgp4init(g) || stationary(g), tx: t.tx[g.NORAD_CAT_ID] || [] })).filter(s => s.k);
+    $('msg').textContent = '';
+    findPasses();
+  } catch {
+    $('msg').textContent = fetched ? '' : 'The orbit data did not load. Check your connection, then reload the page.';
+  }
+}
+
+async function findPasses() {
+  if (!sats.length) return;
+  const me = ++run, now = Date.now(), out = [];
+  busy = true;
+  for (const s of sats.filter(wanted)) {
+    if (s.k.fixed) { const a = look(s.k, ob, now); if (a.el > 0) out.push({ s, fixed: true, aos: 0, tca: 0, los: Infinity, max: a.el, azA: a.az, azM: a.az, azL: a.az }); }
+    else for (const p of passes(s.k, ob, now, now + DAY, minEl)) out.push({ s, ...p });
+    await new Promise(r => setTimeout(r));
+    if (me !== run) return;
+  }
+  busy = false; lastList = now;
+  list = out.sort((a, b) => a.aos - b.aos);
+  const keep = pinned && chosen && list.find(p => p.s.id === chosen.s.id);
+  pinned = !!keep;
+  chosen = keep || next(now);
+  drawRows(); tick();
+}
+const next = now => list.find(p => !p.fixed && p.los > now) || list[0] || null;
+
+function drawRows() {
+  const now = Date.now(), live = list.filter(p => p.los > now);
+  lastDraw = now;
+  $('rows').innerHTML = live.length ? live.map(p => {
+    const up = p.aos < now;
+    return `<tr data-i="${list.indexOf(p)}" class="${p === chosen ? 'on' : ''}${up ? ' up' : ''}"><td title="${esc(p.s.full)}"><button type="button"${p === chosen ? ' aria-current="true"' : ''}>${esc(p.s.name)}</button></td>` + (p.fixed
+      ? `<td colspan="2" class="now">always up</td><td class="r">${p.max.toFixed(0)}°</td><td class="path">${comp(p.azA)}</td><td class="r"></td></tr>`
+      : `<td>${hm(p.aos)}</td>${up ? '<td class="now">up now</td>' : `<td>${rough(p.aos - now)}</td>`}<td class="r">${p.max.toFixed(0)}°</td><td class="path">${comp(p.azA)} → ${comp(p.azM)} → ${comp(p.azL)}</td><td class="r">${Math.round((p.los - p.aos) / 6e4)} min</td></tr>`);
+  }).join('') : `<tr><td colspan="6">Nothing here reaches ${minEl}° in the next 24 hours. Try a lower angle, or more satellites.</td></tr>`;
+}
+
+const xy = (az, el) => { const r = 225 * (90 - Math.max(0, el)) / 90; return [r * Math.sin(az * RAD), -r * Math.cos(az * RAD)]; };
+function drawSky(now) {
+  let h = '<circle r="225" fill="#0a1833" stroke="#3fa9e2" stroke-width="2"/>';
+  for (const e of [30, 60]) { const r = 225 * (90 - e) / 90; h += `<circle r="${r}" fill="none" stroke="#2f5088"/><text x="5" y="${-r - 5}" font-size="13" fill="#9db4d6">${e}°</text>`; }
+  h += '<path d="M-225 0H225M0-225V225" stroke="#203a66"/>';
+  for (const [t, a] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]]) h += `<text x="${248 * Math.sin(a * RAD)}" y="${-248 * Math.cos(a * RAD) + 7}" text-anchor="middle" font-size="21" font-weight="700" class="compass">${t}</text>`;
+  const halo = 'stroke="#0a1833" stroke-width="4" paint-order="stroke"';
+  if (chosen && !chosen.fixed && !chosen.none && chosen.los > now) {
+    const pts = [];
+    for (let i = 0; i <= 60; i++) { const a = look(chosen.s.k, ob, chosen.aos + (chosen.los - chosen.aos) * i / 60); if (a) pts.push(xy(a.az, a.el).map(v => v.toFixed(1)).join(' ')); }
+    h += `<path d="M${pts.join('L')}" fill="none" stroke="#ffb547" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+    for (const [t, a] of [[chosen.aos, chosen.azA], [chosen.los, chosen.azL]]) if (t > now) h += `<text x="${194 * Math.sin(a * RAD)}" y="${-194 * Math.cos(a * RAD) + 5}" text-anchor="middle" font-size="15" fill="#ffb547" ${halo}>${hm(t)}</text>`;
+  }
+  for (const s of sats) {
+    if (!wanted(s)) continue;
+    const a = look(s.k, ob, now);
+    if (!a || a.el <= 0) continue;
+    const [x, y] = xy(a.az, a.el), on = chosen && chosen.s === s, left = x > 100;
+    h += `<g class="sat" data-id="${s.id}"><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on ? 9 : 6}" fill="${on ? '#ffb547' : '#2fd6a3'}"/><text x="${x + (left ? -13 : 13)}" y="${y + 5}" text-anchor="${left ? 'end' : 'start'}" font-size="15" font-weight="${on ? 700 : 400}" fill="#fff" ${halo}>${esc(s.name)}</text></g>`;
+  }
+  $('sky').innerHTML = h;
+}
+
+// The world, longitude across and latitude down. Anything crossing the date line is drawn once each side.
+const pathOf = pts => { let d = '', last = null; for (const [x, y] of pts) { d += (last === null || Math.abs(x - last) > 180 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1); last = x; } return d; };
+function footprint(p) {
+  const r = Math.acos(6371 / (6371 + p.alt)), la = p.lat * RAD, lo = p.lon * RAD, pts = [];
+  for (let i = 0; i <= 72; i++) {
+    const b = i * 5 * RAD, y = Math.asin(Math.sin(la) * Math.cos(r) + Math.cos(la) * Math.sin(r) * Math.cos(b));
+    let x = (lo + Math.atan2(Math.sin(b) * Math.sin(r) * Math.cos(la), Math.cos(r) - Math.sin(la) * Math.sin(y))) / RAD;
+    if (i) x += 360 * Math.round((pts[i - 1][0] - x) / 360);
+    pts.push([x, -y / RAD]);
+  }
+  const end = pts[72][0], start = pts[0][0];
+  if (Math.abs(end - start) > 180) { const pole = p.lat > 0 ? -90 : 90; pts.push([end, pole], [start, pole]); }   // it covers a pole
+  return 'M' + pts.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z';
+}
+function drawWorld(now) {
+  const svg = $('world'), px = 360 / (svg.clientWidth || 600), halo = `stroke="#0a1833" stroke-width="${4 * px}" paint-order="stroke"`;
+  let h = `<rect x="-180" y="-90" width="360" height="180" fill="#0a1833"/><path d="${LAND}" fill="#28508a"/><path d="M-180 0H180" stroke="#3a5f97" stroke-width="${px}"/>`;
+  if (chosen) {
+    const a = look(chosen.s.k, ob, now);
+    if (a) {
+      const f = footprint(subpoint(a.x, a.y, a.z));
+      for (const dx of [-360, 0, 360]) h += `<path transform="translate(${dx})" d="${f}" fill="#ffb547" fill-opacity=".2" stroke="#ffb547" stroke-width="${1.5 * px}"/>`;
+      if (!chosen.s.k.fixed) {
+        const pts = [], period = TAU / chosen.s.k.no * 6e4;
+        for (let i = 0; i <= 120; i++) { const b = look(chosen.s.k, ob, now + period * i / 120); if (b) { const q = subpoint(b.x, b.y, b.z); pts.push([q.lon, -q.lat]); } }
+        h += `<path d="${pathOf(pts)}" fill="none" stroke="#ffb547" stroke-width="${2 * px}" stroke-dasharray="${2 * px} ${5 * px}" stroke-linecap="round"/>`;
+      }
+    }
+  }
+  const x0 = place.lon, y0 = -place.lat, c = 7 * px;
+  h += `<path d="M${x0 - c} ${y0}h${2 * c}M${x0} ${y0 - c}v${2 * c}" stroke="#fff" stroke-width="${2.5 * px}"/>`;
+  const dots = [];
+  for (const s of sats) {
+    if (!wanted(s)) continue;
+    const a = look(s.k, ob, now); if (!a) continue;
+    const q = subpoint(a.x, a.y, a.z), on = !!chosen && chosen.s === s, up = a.el > 0, left = q.lon > 110, y = -q.lat;
+    dots.push([on ? 2 : up ? 1 : 0, `<g class="sat" data-id="${s.id}"><title>${esc(s.name)}</title><circle cx="${q.lon}" cy="${y}" r="${14 * px}" fill="transparent"/><circle cx="${q.lon}" cy="${y}" r="${(on ? 7 : 4.5) * px}" fill="${on ? '#ffb547' : up ? '#2fd6a3' : '#b9c9e2'}"/>${on || up ? `<text x="${q.lon + (left ? -11 : 11) * px}" y="${y + 5 * px}" text-anchor="${left ? 'end' : 'start'}" font-size="${14 * px}" font-weight="${on ? 700 : 400}" fill="#fff" ${halo}>${esc(s.name)}</text>` : ''}</g>`]);
+  }
+  svg.innerHTML = h + dots.sort((a, b) => a[0] - b[0]).map(d => d[1]).join('');
+}
+
+function drawSat(now) {
+  if (!chosen) { $('name').textContent = sats.length && !busy ? 'Nothing to show' : 'Loading…'; $('state').textContent = ''; $('big').innerHTML = $('freq').innerHTML = ''; return; }
+  const s = chosen.s, a = look(s.k, ob, now);
+  $('name').textContent = s.name;
+  if (!a) { $('state').textContent = 'No position. This one has probably come down.'; $('big').innerHTML = $('freq').innerHTML = ''; return; }
+  const up = a.el > 0, p = subpoint(a.x, a.y, a.z), c = chosen;
+  $('state').textContent = c.none ? 'No pass over you in the next 24 hours.' : c.fixed ? 'Always in the same place. Point a dish here and leave it.'
+    : up && c.los > now && c.aos <= now ? `Up now. Sets in ${span(c.los - now)}, at ${hm(c.los)} in the ${comp(c.azL)}.`
+    : c.aos > now ? `Rises in ${span(c.aos - now)}, at ${hm(c.aos)} in the ${comp(c.azA)}. Highest at ${hm(c.tca)}, ${c.max.toFixed(0)}° up.`
+    : up ? 'Up now, on a low pass.' : 'Below your horizon.';
+  $('big').innerHTML = [
+    [Math.round(a.az) % 360 + '° ' + comp(a.az), 'direction, from true north'], [a.el.toFixed(0) + '°', up ? 'up from the horizon' : 'below the horizon'],
+    [km(a.range), c.fixed ? 'away' : a.rr < 0 ? 'away, coming closer' : 'away, moving off'], [km(p.alt), `high, over ${Math.abs(p.lat).toFixed(0)}°${p.lat < 0 ? 'S' : 'N'} ${Math.abs(p.lon).toFixed(0)}°${p.lon < 0 ? 'W' : 'E'}`]
+  ].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join('');
+  const d = up ? a.rr / C_KMS : 0, tx = s.tx.slice().sort((x, y) => fits(y, filter) - fits(x, filter));
+  $('freqhead').textContent = c.fixed ? 'Frequencies' : up ? 'Frequencies, with Doppler shift now' : 'Frequencies';
+  $('freq').innerHTML = tx.length ? '<thead><tr><th scope="col">Use</th><th scope="col">Listen, MHz</th><th scope="col">Send, MHz</th></tr></thead><tbody>' + tx.map(t => {
+    const extra = [c.fixed ? '' : t.m, t.i ? 'inverting' : '', t.y ? 'entry last changed ' + t.y.split('-').reverse().join('/') : ''].filter(Boolean).join(', ');
+    return `<tr><td class="use">${esc(t.n)}${extra ? `<small>${esc(extra)}</small>` : ''}</td><td><b>${band(t.dl, t.dh, 1 - d)}</b></td><td>${t.ul ? '<b>' + band(t.ul, t.uh, 1 + d) + '</b>' : 'none'}</td></tr>`;
+  }).join('') + '</tbody>' : '<tbody><tr><td>No amateur frequencies are listed for this one.</td></tr></tbody>';
+}
+
+function tick() {
+  const now = Date.now();
+  $('clock').textContent = parts(now).map(two).join(':') + (local ? ' local' : ' UTC');
+  if (chosen && chosen.los <= now) { chosen = (pinned && list.find(p => p.s === chosen.s && p.los > now)) || next(now); lastDraw = 0; }
+  (world ? drawWorld : drawSky)(now); drawSat(now);
+  if (!busy && list.length && now - lastDraw > 15000 && !$('rows').contains(document.activeElement)) drawRows();
+  if (fetched) {
+    const old = now - fetched, d = Math.floor(old / DAY);
+    $('age').textContent = `Orbits updated ${d ? `${d} day${d > 1 ? 's' : ''}` : rough(old)} ago.`;
+    $('old').hidden = old < 4 * DAY;
+  }
+  if (!busy && lastList && now - lastList > HOUR / 2) findPasses();
+}
+
+function choose(p) { chosen = p; pinned = true; drawRows(); tick(); }
+$('rows').addEventListener('click', e => { const r = e.target.closest('tr[data-i]'); if (r) { const i = +r.dataset.i; choose(list[i]); if (matchMedia('(max-width: 767px)').matches) $('view').scrollIntoView({ block: 'start' }); else $('rows').querySelector(`tr[data-i="${i}"] button`)?.focus({ preventScroll: true }); } });
+$('view').addEventListener('click', e => {
+  const g = e.target.closest('.sat'); if (!g) return;
+  const s = sats.find(x => x.id === +g.dataset.id), now = Date.now(), p = list.find(x => x.s === s && x.los > now) || (s.k.fixed ? null : passes(s.k, ob, now, now + DAY, 0)[0]) || { none: true, aos: Infinity, los: Infinity };
+  choose(p.s ? p : { s, ...p });
+});
+
+const pressed = (sel, on) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', on(b)));
+function show() {
+  pressed('#sat [data-f]', b => b.dataset.f === filter);
+  pressed('#sat [data-tz]', b => (b.dataset.tz === 'local') === local);
+  document.getElementById('sat').dataset.look = light ? 'light' : 'dark';
+  pressed('#sat [data-set-look]', b => (b.dataset.setLook === 'light') === light);
+  pressed('#sat [data-v]', b => (b.dataset.v === 'world') === world);
+  $('sky').toggleAttribute('hidden', world); $('world').toggleAttribute('hidden', !world); $('key').hidden = !world;
+  $('lora').hidden = filter !== 'lora';
+  $('where-now').textContent = place.example ? 'Showing central London. Set your own location for your sky.' : `Showing your location, in square ${locator4(place.lat, place.lon)}.`;
+  $('forget').hidden = !!place.example;
+}
+document.querySelectorAll('#sat [data-f]').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; store.set('filter', filter); pinned = false; show(); findPasses(); }));
+document.querySelectorAll('#sat [data-set-look]').forEach(b => b.addEventListener('click', () => { light = b.dataset.setLook === 'light'; store.set('light', light); show(); }));
+document.querySelectorAll('#sat [data-v]').forEach(b => b.addEventListener('click', () => { world = b.dataset.v === 'world'; store.set('world', world); show(); tick(); }));
+document.querySelectorAll('#sat [data-tz]').forEach(b => b.addEventListener('click', () => { local = b.dataset.tz === 'local'; store.set('local', local); show(); drawRows(); tick(); }));
+$('minel').value = String(minEl);
+$('minel').addEventListener('change', e => { minEl = +e.target.value; store.set('minel', minEl); findPasses(); });
+
+function setPlace(p) {
+  place = p; ob = observer(p.lat, p.lon, p.h);
+  if (p.example) store.del('place'); else store.set('place', p);
+  list = []; chosen = null; pinned = false; show(); tick(); findPasses();
+}
+const say = t => { $('bad').textContent = t; };
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const p = parseLocation($('where').value), h = Number($('hgt').value.trim() || 0);
+  if (!p) return say('That is not a latitude and longitude, or a locator. Try something like 51.51, -0.13 or IO91WM.');
+  if (p.coarse) return say('Please use at least six characters of your locator.');
+  if (!isFinite(h) || h < -450 || h > 9000) return say('Please give the height in metres.');
+  say(''); $('place').open = false;
+  setPlace({ lat: p.lat, lon: p.lon, h, text: $('where').value.trim() });
+});
+$('device').addEventListener('click', () => {
+  if (!navigator.geolocation) return say('This browser cannot give a location. Please type it instead.');
+  say('Asking your device…');
+  navigator.geolocation.getCurrentPosition(g => {
+    const { latitude: lat, longitude: lon, altitude } = g.coords, h = Math.round(altitude ?? 20);
+    $('where').value = `${lat.toFixed(4)}, ${lon.toFixed(4)}`; $('hgt').value = h;
+    say(''); $('place').open = false;
+    setPlace({ lat, lon, h, text: $('where').value });
+  }, () => say('Your device did not give a location. Please type it instead.'), { timeout: 20000, maximumAge: 6e5 });
+});
+$('forget').addEventListener('click', () => { $('where').value = ''; $('hgt').value = '20'; say('Forgotten. Showing central London.'); setPlace(LONDON); });
+
+ob = observer(place.lat, place.lon, place.h);
+if (!place.example) { $('where').value = place.text; $('hgt').value = place.h; }
+$('place').open = !!place.example;
+show(); tick(); load();
+setInterval(tick, 1000); setInterval(load, HOUR);
+})();

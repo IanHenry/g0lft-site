@@ -1,0 +1,95 @@
+---
+title: "Satellites overhead"
+pagetitle: "Satellites overhead: a live tracker for amateur radio"
+description: "See which amateur satellites are above you now, when the next ones rise, and where to tune."
+page-layout: full
+include-in-header:
+  text: |
+    <link rel="stylesheet" href="/apps/satellites/css/style.css?v=6">
+---
+
+```{=html}
+<h1>Satellites overhead <span class="beta-badge">beta</span></h1>
+<p class="app-lead">Which amateur satellites are above you now, when the next ones rise, and where to tune. Pick one to see its path across your sky.</p>
+<div id="sat">
+<noscript><p class="warn">This page needs JavaScript to work out where the satellites are.</p></noscript>
+
+<details id="sat-place">
+  <summary id="sat-where-now">Set your location</summary>
+  <form id="sat-form">
+    <label><span>Latitude, longitude or locator</span><input id="sat-where" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51.51, -0.13 or IO91WM"></label>
+    <label><span>Height, metres</span><input id="sat-hgt" inputmode="numeric" value="20" autocomplete="off"></label>
+    <button type="submit" class="go">Use this</button>
+    <button type="button" id="sat-device">Use this device's location</button>
+    <button type="button" id="sat-forget" hidden>Forget my location</button>
+  </form>
+  <p id="sat-bad" role="alert"></p>
+  <p class="fine">Your location stays in this browser. It isn't sent to me or anyone else. If you use the button, your device may ask Apple, Google or Microsoft to work out where it is. West is negative, and a rough height is fine.</p>
+</details>
+
+<div class="bar">
+  <div class="seg" role="group" aria-label="Which satellites"><button type="button" data-f="voice">Voice</button><button type="button" data-f="two">Two-way</button><button type="button" data-f="lora">LoRa</button><button type="button" data-f="all">All</button></div>
+  <label>Passes above <select id="sat-minel"><option value="0">0°</option><option value="5">5°</option><option value="10">10°</option><option value="20">20°</option><option value="30">30°</option></select></label>
+  <div class="seg" role="group" aria-label="Clock"><button type="button" data-tz="utc">UTC</button><button type="button" data-tz="local">Local</button></div>
+  <div class="seg" role="group" aria-label="Colours"><button type="button" data-set-look="dark">Dark</button><button type="button" data-set-look="light">Light</button></div>
+  <span id="sat-clock"></span>
+</div>
+<p id="sat-lora" hidden>These send LoRa in the 70 cm amateur band, so a 433 MHz LoRa board has a chance of hearing them. Some entries are years old and may be silent. <a href="/signals/satellites-tinygs/">How I listen with TinyGS</a>.</p>
+<p id="sat-old" class="warn" hidden>These orbits are more than four days old, so times may be out by a minute or more.</p>
+<p id="sat-msg" role="status"></p>
+
+<div class="cols">
+  <section id="sat-view" aria-labelledby="sat-h1"><div class="head"><h2 id="sat-h1">Where they are now</h2>
+    <div class="seg" role="group" aria-label="Map"><button type="button" data-v="sky">Sky</button><button type="button" data-v="world">World</button></div></div>
+    <svg id="sat-sky" viewBox="-272 -272 544 544" role="img" aria-label="Map of your sky. The middle is straight up, the edge is the horizon, and north is at the top. The same satellites are in the list of passes."></svg>
+    <svg id="sat-world" viewBox="-180 -90 360 180" role="img" aria-label="World map showing where each satellite is now, with the area that can hear the chosen one" hidden></svg>
+    <p id="sat-key" class="fine" hidden>Anyone in the shaded area can hear the chosen satellite now. If it's a two-way one and it covers you too, those are the people you could reach. The dots trace its next orbit. Green ones are above your horizon, and the white cross is you. Coastlines from <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
+  </section>
+  <section aria-label="Chosen satellite"><p id="sat-name"></p><p id="sat-state"></p><div id="sat-big"></div>
+    <h2 id="sat-freqhead">Frequencies</h2><div class="scroll" id="sat-freqbox"></div>
+  </section>
+  <section id="sat-list" aria-labelledby="sat-h2"><h2 id="sat-h2">Next 24 hours</h2>
+    <div class="scroll" id="sat-passes"></div>
+  </section>
+</div>
+<p class="fine"><span id="sat-age"></span> Orbits from <a href="https://celestrak.org">CelesTrak</a>. Frequencies from <a href="https://db.satnogs.org">SatNOGS DB</a> contributors, shortened, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</div>
+<script src="/apps/satellites/js/core.js?v=6"></script>
+<script src="/apps/satellites/js/land.js?v=6"></script>
+<script src="/apps/satellites/js/app.js?v=6"></script>
+```
+
+## Reading the sky map
+
+Lay the map flat and turn it until north on the map points north. Then every
+direction on it matches the ground around you. The middle is straight up and the
+edge is your horizon.
+
+The higher a pass goes, the closer the satellite comes and the easier it is to
+hear. A pass that peaks at 10° will be hard work behind houses or trees. One
+above 40° is a good first try.
+
+## Hearing your first one
+
+- **FM satellites** such as SO-50 and AO-91 need only a handheld and a small
+  beam pointed at the satellite. Open the squelch before it rises.
+- **The ISS** is worth watching for too. When its repeater is on, it's one of
+  the strongest signals up there.
+- **QO-100** never moves. It needs a small dish and a receiver for 10 GHz, and
+  the same direction works all day, every day.
+
+The frequencies shift as the satellite moves towards you and then away. While
+one is above your horizon, the page shows where to tune at that moment.
+
+You can listen without a licence. To send, you need an amateur licence that
+covers the band you're sending on.
+
+## What it can't tell you
+
+A frequency in the list doesn't mean the satellite is switched on. Many are old,
+and some only work in sunlight. AMSAT keeps a [status
+page](https://status.amsat.org/) where people report what they've heard.
+
+The page works out positions on your own device with SGP4, the standard method
+for these orbits. Once it's open it keeps working if you lose your signal. AO-10
+is left out because its high orbit needs a different method.

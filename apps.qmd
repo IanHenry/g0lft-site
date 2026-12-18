@@ -30,6 +30,17 @@ Each mode shows where its numbers came from: the sample rate, tuning and
 filtering of the flowgraph that made the matching capture, or, where a value is
 a published standard rather than a measured one, it says so.
 
+## [Satellites overhead](apps/satellites/index.qmd)
+
+A live map of the amateur radio satellites above you. Set your location and it
+shows what's up now, when the next ones rise, how high they'll go, and where to
+tune as the frequency shifts with their speed. There are lists for voice
+satellites, two-way ones, and those sending LoRa that a 433 MHz board might
+hear.
+
+It works on a phone, so you can take it outside with a handheld and an antenna.
+Your location stays in your browser.
+
 ## [How Information Survives Noise](errors/index.html)
 
 Nine tools on how radio detects and corrects errors, from "say again?" to

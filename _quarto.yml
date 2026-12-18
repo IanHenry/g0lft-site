@@ -10,6 +10,11 @@ project:
     - apps/signal-explorer/css
     - apps/signal-explorer/js
     - apps/signal-explorer/shared
+    # Satellites overhead: same arrangement. data/ is refreshed on the live site
+    # twice a day by .github/workflows/satellite-data.yml.
+    - apps/satellites/css
+    - apps/satellites/js
+    - apps/satellites/data
     # The tools that go with the RadCom series "How Information Survives
     # Noise", served at g0lft.org/errors as the articles print it. Built in
     # the Error_correction repository by tools/deploy.py and copied in whole:

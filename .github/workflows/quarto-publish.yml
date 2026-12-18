@@ -5,6 +5,10 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+# One job at a time writes to gh-pages: this one and satellite-data.yml.
+concurrency:
+  group: gh-pages
+
 permissions:
   contents: write
 
@@ -15,6 +19,21 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: quarto-dev/quarto-actions/setup@v2
+
+      # The live site's satellite data is newer than the copy on main.
+      - name: Keep the newest satellite data
+        run: |
+          git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+          for f in orbits transmitters; do
+            if git show "origin/gh-pages:apps/satellites/data/$f.json" > "$f.tmp" 2>/dev/null; then
+              mv "$f.tmp" "apps/satellites/data/$f.json"
+            else
+              rm -f "$f.tmp"
+            fi
+          done
+
+      - name: Check the satellite calculations
+        run: node tools/satellite_check.js
 
       - name: Render site
         run: quarto render

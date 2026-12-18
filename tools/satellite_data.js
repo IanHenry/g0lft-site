@@ -1,0 +1,96 @@
+// Fetches the orbits and frequencies behind apps/satellites and writes them as two small files.
+//
+//   node tools/satellite_data.js apps/satellites/data
+//
+// CelesTrak asks for one download per update and for sites to share a cached copy, so visitors read this
+// copy and never call CelesTrak themselves. Orbits are fetched if the copy is over 3 hours old, frequencies
+// if it is over 6 days old. Any bad answer about the main list stops the run with the old files untouched.
+// The few satellites outside CelesTrak's amateur list are asked for one at a time, because the big "active"
+// list is refused to any address that has had it since the last update, and GitHub's addresses are shared.
+// At the first refusal it stops asking and keeps the orbits it already had for the rest.
+const fs = require('fs'), path = require('path');
+const { core } = require('./satellite_check.js');
+const dir = process.argv[2];
+const read = f => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { return null; } };
+const write = (f, o) => { const t = path.join(dir, f + '.tmp'); fs.writeFileSync(t, JSON.stringify(o) + '\n'); fs.renameSync(t, path.join(dir, f)); };
+const hours = o => o ? (Date.now() - Date.parse(o.fetched)) / 36e5 : Infinity;
+async function get(url) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(90000), redirect: 'error' });
+  if (r.status !== 200) throw new Error(`${new URL(url).host} answered ${r.status}`);
+  return r.text();
+}
+
+const KEEP = ['MEAN_MOTION', 'ECCENTRICITY', 'INCLINATION', 'RA_OF_ASC_NODE', 'ARG_OF_PERICENTER', 'MEAN_ANOMALY', 'BSTAR'];
+async function elements(query) {
+  const [head, ...rows] = (await get(`https://celestrak.org/NORAD/elements/gp.php?${query}&FORMAT=csv`)).trim().split(/\r?\n/).map(l => l.split(','));
+  return rows.map(r => {
+    const o = Object.fromEntries(head.map((h, i) => [h, r[i]])), g = { NORAD_CAT_ID: +o.NORAD_CAT_ID, OBJECT_NAME: /^object /i.test(o.OBJECT_NAME) ? o.OBJECT_ID : o.OBJECT_NAME, EPOCH: o.EPOCH };
+    for (const k of KEEP) g[k] = Number(o[k]);
+    return g;
+  });
+}
+async function others(ids) {
+  const old = new Map((read('orbits.json')?.gp || []).map(g => [g.NORAD_CAT_ID, g])), out = [];
+  let refused = '';
+  for (const id of ids) {
+    let g = null;
+    if (!refused) {
+      try { g = (await elements(`CATNR=${id}`)).find(x => x.NORAD_CAT_ID === id && sound(x)); } catch (e) { refused = e.message; }
+      await new Promise(r => setTimeout(r, 250));
+    }
+    g ??= old.get(id);
+    if (g && Date.now() - Date.parse(g.EPOCH + 'Z') < 14 * 864e5) out.push(g);
+  }
+  if (refused) console.log(`::warning::${refused} part way through the extra satellites, so older orbits were kept for the rest`);
+  return out;
+}
+const sound = g => g.NORAD_CAT_ID && g.OBJECT_NAME && isFinite(Date.parse(g.EPOCH + 'Z')) && KEEP.every(k => isFinite(g[k]));
+
+const HAM = [[28e6, 29.7e6], [144e6, 146e6], [430e6, 440e6], [2400e6, 2450e6], [10450e6, 10500e6]];
+const ham = f => HAM.some(([a, b]) => f >= a && f <= b), VOICE = /^(FM|FMN|USB|LSB|SSB)$/;
+// SatNOGS numbers from 98000 to 99999 are stand-ins for satellites not yet catalogued: no orbit to look up
+const catalogued = id => id < 98000 || id > 99999;
+
+async function frequencies(amateur) {
+  const old = read('transmitters.json');
+  if (hours(old) < 24 * 6) { console.log('frequencies: copy is under 6 days old, kept'); return old; }
+  const all = JSON.parse(await get('https://db.satnogs.org/api/transmitters/?status=active&format=json'));
+  const sats = JSON.parse(await get('https://db.satnogs.org/api/satellites/?format=json'));
+  if (!Array.isArray(all) || all.length < 500 || !Array.isArray(sats) || sats.length < 500) throw new Error('SatNOGS lists look wrong');
+  const named = new Map(sats.map(s => [s.norad_cat_id, s.name])), ids = new Set(amateur.map(g => g.NORAD_CAT_ID)), tx = {}, names = {};
+  for (const t of all) {
+    const id = t.norad_cat_id, lora = /lora/i.test(t.mode || '') && t.downlink_low >= 430e6 && t.downlink_low <= 440e6 && catalogued(id);
+    // left out: other bands, entries for Region 2 only, one observer's remeasured duplicates, military satellites
+    if (!(ids.has(id) || lora) || !t.alive || !ham(t.downlink_low) || /\bR2\b|PE0SAT/.test(t.description) || /^COSMOS/i.test(named.get(id) || '')) continue;
+    const ul = ham(t.uplink_low) ? t.uplink_low : 0, r = { n: t.description.replace(/transpoder/gi, 'transponder'), m: t.mode || '', dl: t.downlink_low };
+    if (t.downlink_high > t.downlink_low) r.dh = t.downlink_high;
+    if (ul) { r.ul = ul; if (t.uplink_high > ul) r.uh = t.uplink_high; if (VOICE.test(r.m)) r.v = 1; }
+    if (t.invert && r.dh) r.i = 1;
+    if (lora) { r.l = 1; r.y = t.updated.slice(0, 7); }
+    if (!ids.has(id) && named.get(id) && !/^object /i.test(named.get(id))) names[id] = named.get(id);
+    const list = tx[id] ??= [];
+    if (!list.some(x => x.n === r.n && x.dl === r.dl && x.ul === r.ul)) list.push(r);
+  }
+  if (Object.keys(tx).length < 30) throw new Error('too few satellites with frequencies');
+  for (const k in tx) tx[k].sort((a, b) => (b.v || 0) - (a.v || 0) || !!b.ul - !!a.ul || a.dl - b.dl);
+  const out = { source: 'SatNOGS DB contributors, https://db.satnogs.org', licence: 'CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/', changes: 'Amateur bands only, with fields shortened', fetched: new Date().toISOString(), names, tx };
+  console.log(`frequencies: ${Object.keys(tx).length} satellites, ${Object.values(tx).filter(l => l.some(t => t.l)).length} with LoRa`);
+  return out;
+}
+
+async function main() {
+  if (hours(read('orbits.json')) < 3) return console.log('orbits: copy is under 3 hours old, nothing to do');
+  const amateur = await elements('GROUP=amateur'), tx = await frequencies(amateur);
+  const have = new Set(amateur.map(g => g.NORAD_CAT_ID)), want = Object.keys(tx.tx).map(Number).filter(id => !have.has(id));
+  if (want.length > 60) throw new Error(`${want.length} extra satellites is more than expected`);
+  const gp = amateur.concat(await others(want));
+  for (const g of gp) if (!have.has(g.NORAD_CAT_ID) && tx.names[g.NORAD_CAT_ID]) g.OBJECT_NAME = tx.names[g.NORAD_CAT_ID];
+  const C = core(), now = Date.now(), iss = gp.find(g => g.NORAD_CAT_ID === 25544), bad = gp.filter(g => !sound(g));
+  if (amateur.length < 40 || bad.length || !iss) throw new Error(`orbit list looks wrong: ${gp.length} satellites, ${bad.length} bad rows, ISS ${iss ? 'present' : 'missing'}`);
+  const a = C.look(C.sgp4init(iss), C.observer(51.5, 0, 0), now), alt = a && C.subpoint(a.x, a.y, a.z).alt;
+  if (!(alt > 300 && alt < 500) || now - Date.parse(iss.EPOCH + 'Z') > 7 * 864e5) throw new Error(`ISS orbit looks wrong: height ${alt} km, dated ${iss.EPOCH}`);
+  write('transmitters.json', tx);
+  write('orbits.json', { source: 'CelesTrak, https://celestrak.org', fetched: new Date(now).toISOString(), gp });
+  console.log(`orbits: ${gp.length} satellites, ${gp.length - amateur.length} of them from outside the amateur list`);
+}
+main().catch(e => { console.error('STOPPED: ' + e.message); process.exitCode = 1; });
