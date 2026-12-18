@@ -32,11 +32,11 @@ a published standard rather than a measured one, it says so.
 
 ## [Satellites overhead](apps/satellites/index.qmd)
 
-A live map of the amateur radio satellites above you. Set your location and it
+A live map of the satellites above you. Set your location and it
 shows what's up now, when the next ones rise, how high they'll go, and where to
 tune as the frequency shifts with their speed. There are lists for voice
-satellites, two-way ones, and those sending LoRa that a 433 MHz board might
-hear.
+satellites, two-way ones, LoRa, weather pictures and microwaves, and one for
+those you can see with your own eyes.
 
 It works on a phone, so you can take it outside with a handheld and an antenna.
 Your location stays in your browser.

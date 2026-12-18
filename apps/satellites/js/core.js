@@ -215,3 +215,33 @@ function nextCrossing(which, ob, t0) {
   }
   return null;
 }
+
+// Seen by eye: the satellite in sunlight, the Sun at least 6 degrees down, the satellite at least 10 degrees up.
+function lit(a, ms) {                                  // a: a look() result
+  const s = body('sun', ms), n = Math.hypot(s.x, s.y, s.z), d = (a.x * s.x + a.y * s.y + a.z * s.z) / n;
+  return d > 0 || Math.sqrt(Math.max(0, a.x * a.x + a.y * a.y + a.z * a.z - d * d)) > 6385;   // the Earth and the lowest, murkiest air
+}
+const darkSky = (ob, ms) => look(body('sun', ms), ob, ms).el < -6;
+function seen(k, ob, ms) { const a = look(k, ob, ms); return !!a && a.el >= 10 && lit(a, ms) && darkSky(ob, ms); }
+
+// How far off, km, it is still bright enough to pick out. Set by comparing an evening's list with Heavens-Above's for
+// magnitude 4.5 and brighter: the space stations and the big Zenit stages carry much further than the rest.
+const reach = name => /^(ISS|CSS|SL-16)\b/.test(name) ? 2500 : 1200;
+
+// The longest stretch of a pass when it can be seen, shaped like a pass, or null.
+// why: what ends it, 'shadow' if it goes into the Earth's shadow while still well up.
+function visiblePart(k, ob, p) {
+  const step = 5000;
+  let best = null, start = null;
+  for (let t = p.aos; t <= p.los + step; t += step) {
+    const on = t <= p.los && seen(k, ob, t);
+    if (on && start === null) start = t;
+    if (!on && start !== null) { if (!best || t - start > best[1] - best[0]) best = [start, t - step]; start = null; }
+  }
+  if (!best) return null;
+  let [a, b] = best;
+  for (let i = 0, lo = a - step, hi = a; i < 12; i++) { const m = (lo + hi) / 2; seen(k, ob, m) ? hi = m : lo = m; a = hi; }
+  for (let i = 0, lo = b, hi = b + step; i < 12; i++) { const m = (lo + hi) / 2; seen(k, ob, m) ? lo = m : hi = m; b = lo; }
+  const tca = Math.min(b, Math.max(a, p.tca)), A = look(k, ob, a), M = look(k, ob, tca), B = look(k, ob, b), after = look(k, ob, b + 2000);
+  return { aos: a, los: b, tca, max: M.el, azA: A.az, azM: M.az, azL: B.az, why: B.el > 10.5 && !lit(after, b + 2000) ? 'shadow' : '' };
+}

@@ -27,6 +27,7 @@
 #sat :focus-visible { outline: 3px solid var(--am); outline-offset: 2px; }
 
 #sat .bar { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; align-items: center; margin-bottom: 1.2rem; }
+#sat .kinds { display: flex; flex-wrap: wrap; gap: .4rem; flex-basis: 100%; }
 #sat .seg { display: inline-flex; }
 #sat .seg button { border-radius: 0; margin-left: -1px; }
 #sat .seg button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
@@ -88,12 +89,13 @@
   #sat { margin-left: calc(50% - min(780px, 47vw)); margin-right: calc(50% - min(780px, 47vw)); }
   #sat .cols { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) minmax(0, 1.25fr); }
   #sat #sat-list { grid-column: auto; }
-  #sat #sat-rows button { max-width: 6.4rem; }
+  #sat #sat-rows button { max-width: 6.9rem; }
 }
 @media (max-width: 767px) { #sat { padding: 1rem .9rem; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); border-radius: 0; } #sat-clock { margin-left: 0; } }
 @media (max-width: 560px) {
   #sat .bar { gap: .7rem; }
-  #sat .bar .seg { display: flex; flex: 1 1 40%; } #sat .bar .seg:first-child { flex-basis: 100%; }
+  #sat .bar .seg { display: flex; flex: 1 1 40%; }
+  #sat .kinds button { flex: 1 1 auto; padding: .4rem .6rem; white-space: nowrap; }
   #sat .bar .seg button { flex: 1 1 auto; padding: .4rem .3rem; white-space: nowrap; }
   #sat .bar label { flex-basis: 100%; }
   #sat #sat-list th:nth-child(n+5), #sat #sat-list td.path, #sat #sat-list td.path ~ td { display: none; }

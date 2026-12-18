@@ -3,7 +3,7 @@
 const $ = id => document.getElementById('sat-' + id), DAY = 864e5, HOUR = 36e5;
 // The two tables are made here because Quarto rewrites any table it finds in the page.
 $('freqbox').innerHTML = '<table id="sat-freq"></table>';
-$('passes').innerHTML = '<table><thead><tr><th scope="col">Satellite</th><th scope="col">Rises</th><th scope="col">In</th><th scope="col" class="r">Highest</th><th scope="col" class="path">Path</th><th scope="col" class="r">Lasts</th></tr></thead><tbody id="sat-rows"><tr><td colspan="6">Loading…</td></tr></tbody></table>';
+$('passes').innerHTML = '<table><thead><tr><th scope="col">Satellite</th><th scope="col" id="sat-th-aos">Rises</th><th scope="col">In</th><th scope="col" class="r">Highest</th><th scope="col" class="path">Path</th><th scope="col" class="r">Lasts</th></tr></thead><tbody id="sat-rows"><tr><td colspan="6">Loading…</td></tr></tbody></table>';
 const LONDON = { lat: 51.5074, lon: -0.1278, h: 20, text: '', example: true };
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('satellites.' + k)) ?? d; } catch { return d; } },
@@ -11,9 +11,9 @@ const store = {
   del(k) { try { localStorage.removeItem('satellites.' + k); } catch { } }
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const FILTERS = ['voice', 'two', 'lora', 'all'];
+const FILTERS = { voice: 'v', two: 'ul', lora: 'l', weather: 'w', micro: 'u', eye: '', all: '' };
 let place = store.get('place', null) || LONDON, filter = store.get('filter', 'voice'), minEl = store.get('minel', 10), local = store.get('local', false), world = store.get('world', false), light = store.get('light', false);
-if (!FILTERS.includes(filter)) filter = 'voice';
+if (!(filter in FILTERS)) filter = 'voice';
 let ob, sats = [], list = [], chosen = null, pinned = false, run = 0, busy = false, fetched = 0, lastList = 0, lastDraw = 0;
 
 const two = n => String(n).padStart(2, '0');
@@ -26,13 +26,18 @@ const km = n => Math.round(n).toLocaleString('en-GB') + ' km';
 const MHZ = hz => (hz / 1e6).toFixed(hz > 1e9 ? 3 : 4);
 const band = (lo, hi, f) => hi && hi > lo ? `${MHZ(lo * f)} to ${MHZ(hi * f)}` : MHZ(lo * f);
 
-const KNOWN = { 25544: 'ISS', 43017: 'AO-91', 43678: 'PO-101', 44881: 'TO-108', 50466: 'HO-113', 36122: 'HO-68', 28895: 'CO-58', 43700: 'QO-100', 57191: 'RS46S' };
+const KNOWN = { 25544: 'ISS', 43017: 'AO-91', 43678: 'PO-101', 44881: 'TO-108', 50466: 'HO-113', 36122: 'HO-68', 28895: 'CO-58', 43700: 'QO-100', 57191: 'RS46S', 48274: 'Tiangong', 20580: 'Hubble', 43823: 'GK-2A', 41866: 'GOES-16', 51850: 'GOES-18', 60133: 'GOES-19' };
+// spent rocket stages, by the rocket's everyday name
+const ROCKETS = { 'SL-3': 'Vostok', 'SL-4': 'Soyuz', 'SL-6': 'Molniya', 'SL-8': 'Kosmos', 'SL-12': 'Proton', 'SL-14': 'Tsyklon', 'SL-16': 'Zenit', 'CZ-2C': 'Long March 2C', 'CZ-4B': 'Long March 4B', 'CZ-8A': 'Long March 8A' };
 function shortName(n, id) {
+  const r = n.match(/^(.*?)\+? R\/B/);
+  if (r && !KNOWN[id]) return (ROCKETS[r[1]] || r[1].toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase())) + ' rocket';
+  n = n.replace(/^METEOR[- ]M/, 'Meteor M').replace(/^FENGYUN/i, 'Fengyun').replace(/^METOP/, 'MetOp');
   const m = n.match(/\(([A-Z]{2}-?\d+[A-Z]*\d*)\)/);
   return KNOWN[id] || (m ? m[1] : n.split(' & ')[0].replace(/ \(.*\)$/, ''));
 }
-const fits = (t, f) => f === 'all' || (f === 'two' ? !!t.ul : f === 'lora' ? !!t.l : !!t.v);
-const wanted = s => filter === 'all' || s.tx.some(t => fits(t, filter));
+const fits = (t, f) => !!t[FILTERS[f]];
+const wanted = s => filter === 'eye' ? s.eye : filter === 'all' ? !!s.tx.length || !s.eye : s.tx.some(t => fits(t, filter));
 
 async function load() {
   try {
@@ -44,7 +49,7 @@ async function load() {
     const at = Date.parse(o.fetched);
     if (at === fetched) return;
     fetched = at;
-    sats = o.gp.map(g => ({ id: g.NORAD_CAT_ID, name: shortName(g.OBJECT_NAME, g.NORAD_CAT_ID), full: g.OBJECT_NAME, k: sgp4init(g) || stationary(g), tx: t.tx[g.NORAD_CAT_ID] || [] })).filter(s => s.k);
+    sats = o.gp.map(g => ({ id: g.NORAD_CAT_ID, name: shortName(g.OBJECT_NAME, g.NORAD_CAT_ID), full: g.OBJECT_NAME, k: sgp4init(g) || stationary(g), tx: t.tx[g.NORAD_CAT_ID] || [], eye: o.eye.includes(g.NORAD_CAT_ID) })).filter(s => s.k);
     $('msg').textContent = '';
     findPasses();
   } catch {
@@ -57,8 +62,11 @@ async function findPasses() {
   const me = ++run, now = Date.now(), out = [];
   busy = true;
   for (const s of sats.filter(wanted)) {
-    if (s.k.fixed) { const a = look(s.k, ob, now); if (a.el > 0) out.push({ s, fixed: true, aos: 0, tca: 0, los: Infinity, max: a.el, azA: a.az, azM: a.az, azL: a.az }); }
-    else for (const p of passes(s.k, ob, now, now + DAY, minEl)) out.push({ s, ...p });
+    if (s.k.fixed) { const a = look(s.k, ob, now); if (a.el >= 5) out.push({ s, fixed: true, aos: 0, tca: 0, los: Infinity, max: a.el, azA: a.az, azM: a.az, azL: a.az }); }
+    else for (const p of passes(s.k, ob, now, now + DAY, Math.max(minEl, filter === 'eye' ? 10 : 0))) {
+      const v = filter === 'eye' ? visiblePart(s.k, ob, p) : p;
+      if (v && v.max >= minEl && v.los - v.aos > 20000 && (filter !== 'eye' || look(s.k, ob, v.tca).range < reach(s.full))) out.push({ s, ...v, eye: filter === 'eye' });
+    }
     await new Promise(r => setTimeout(r));
     if (me !== run) return;
   }
@@ -73,13 +81,14 @@ const next = now => list.find(p => !p.fixed && p.los > now) || list[0] || null;
 
 function drawRows() {
   const now = Date.now(), live = list.filter(p => p.los > now);
+  $('th-aos').textContent = filter === 'eye' ? 'From' : 'Rises';
   lastDraw = now;
   $('rows').innerHTML = live.length ? live.map(p => {
     const up = p.aos < now;
     return `<tr data-i="${list.indexOf(p)}" class="${p === chosen ? 'on' : ''}${up ? ' up' : ''}"><td title="${esc(p.s.full)}"><button type="button"${p === chosen ? ' aria-current="true"' : ''}>${esc(p.s.name)}</button></td>` + (p.fixed
       ? `<td colspan="2" class="now">always up</td><td class="r">${p.max.toFixed(0)}°</td><td class="path">${comp(p.azA)}</td><td class="r"></td></tr>`
-      : `<td>${hm(p.aos)}</td>${up ? '<td class="now">up now</td>' : `<td>${rough(p.aos - now)}</td>`}<td class="r">${p.max.toFixed(0)}°</td><td class="path">${comp(p.azA)} → ${comp(p.azM)} → ${comp(p.azL)}</td><td class="r">${Math.round((p.los - p.aos) / 6e4)} min</td></tr>`);
-  }).join('') : `<tr><td colspan="6">Nothing here reaches ${minEl}° in the next 24 hours. Try a lower angle, or more satellites.</td></tr>`;
+      : `<td>${hm(p.aos)}</td>${up ? `<td class="now">${p.eye ? 'now' : 'up now'}</td>` : `<td>${rough(p.aos - now)}</td>`}<td class="r">${p.max.toFixed(0)}°</td><td class="path">${comp(p.azA)} → ${comp(p.azM)} → ${comp(p.azL)}</td><td class="r">${p.los - p.aos < 6e4 ? 'under 1' : Math.round((p.los - p.aos) / 6e4)} min</td></tr>`);
+  }).join('') : `<tr><td colspan="6">${filter === 'eye' ? 'Nothing to see' : 'Nothing here reaches ' + minEl + '°'} in the next 24 hours. Try a lower angle, or another button.</td></tr>`;
 }
 
 // Sun and Moon: markers on both maps, and a line of text under them that also says when they rise or set
@@ -95,6 +104,19 @@ function drawBodies(now) {
     const up = c.next ? !c.next.up : a.el > 0, n = c.next ? `${up ? 'sets' : 'rises'} at ${hm(c.next.t)} in the ${comp(c.next.az)}` : `${up ? 'up' : 'down'} all day`;
     return `<span><b>${name}</b> ${up ? `${Math.round(a.az) % 360}° ${comp(a.az)}, ${Math.max(0, a.el).toFixed(0)}° up, ${n}` : `below the horizon, ${n}`}</span>`;
   }).join('');
+}
+
+// a satellite's dot: amber if chosen, green if you could hear it now (or, in By eye, see it now)
+const dot = (s, up, on, now) => on ? '#ffb547' : up && (filter !== 'eye' || look(s.k, ob, now).range < reach(s.full) && seen(s.k, ob, now)) ? '#2fd6a3' : '#b9c9e2';
+
+// Labels that would land on top of one already drawn are left out; the dot stays, and its name shows on pointing at it.
+function labeller(size) {
+  const used = [];
+  return (x, y, text, left) => {
+    const w = text.length * size * .6, x0 = left ? x - w : x;
+    if (used.some(u => x0 < u[0] + u[2] && x0 + w > u[0] && Math.abs(y - u[1]) < size * 1.1)) return false;
+    return !!used.push([x0, y, w]);
+  };
 }
 
 const xy = (az, el) => { const r = 225 * (90 - Math.max(0, el)) / 90; return [r * Math.sin(az * RAD), -r * Math.cos(az * RAD)]; };
@@ -116,12 +138,12 @@ function drawSky(now) {
     const [x, y] = xy(a.az, a.el), left = x > 100;
     h += `<g><title>${name}</title>${marker(who, x, y, 9, fill)}<text x="${x + (left ? -18 : 18)}" y="${y + 5}" text-anchor="${left ? 'end' : 'start'}" font-size="15" fill="${fill}" ${halo}>${name}</text></g>`;
   }
-  for (const s of sats) {
-    if (!wanted(s)) continue;
+  const free = labeller(15), order = sats.filter(wanted).sort((p, q) => (chosen?.s === q) - (chosen?.s === p));
+  for (const s of order) {
     const a = look(s.k, ob, now);
     if (!a || a.el <= 0) continue;
-    const [x, y] = xy(a.az, a.el), on = chosen && chosen.s === s, left = x > 100;
-    h += `<g class="sat" data-id="${s.id}"><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on ? 9 : 6}" fill="${on ? '#ffb547' : '#2fd6a3'}"/><text x="${x + (left ? -13 : 13)}" y="${y + 5}" text-anchor="${left ? 'end' : 'start'}" font-size="15" font-weight="${on ? 700 : 400}" fill="#fff" ${halo}>${esc(s.name)}</text></g>`;
+    const [x, y] = xy(a.az, a.el), on = chosen && chosen.s === s, left = x > 100, label = free(x + (left ? -13 : 13), y, s.name, left);
+    h += `<g class="sat" data-id="${s.id}"><title>${esc(s.name)}</title><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on ? 9 : 6}" fill="${dot(s, true, on, now)}"/>${label ? `<text x="${x + (left ? -13 : 13)}" y="${y + 5}" text-anchor="${left ? 'end' : 'start'}" font-size="15" font-weight="${on ? 700 : 400}" fill="#fff" ${halo}>${esc(s.name)}</text>` : ''}</g>`;
   }
   $('sky').innerHTML = h;
 }
@@ -178,12 +200,12 @@ function drawWorld(now) {
     const b = body(who, now), q = subpoint(b.x, b.y, b.z), left = q.lon > 110;
     h += `<g><title>${name} overhead here</title>${marker(who, q.lon, -q.lat, 6.5 * px, fill)}<text x="${q.lon + (left ? -13 : 13) * px}" y="${-q.lat + 5 * px}" text-anchor="${left ? 'end' : 'start'}" font-size="${14 * px}" fill="${fill}" ${halo}>${name}</text></g>`;
   }
-  const dots = [];
-  for (const s of sats) {
-    if (!wanted(s)) continue;
+  const dots = [], free = labeller(14 * px), order = sats.filter(wanted).sort((p, q) => (chosen?.s === q) - (chosen?.s === p));
+  for (const s of order) {
     const a = look(s.k, ob, now); if (!a) continue;
-    const q = subpoint(a.x, a.y, a.z), on = !!chosen && chosen.s === s, up = a.el > 0, left = q.lon > 110, y = -q.lat;
-    dots.push([on ? 2 : up ? 1 : 0, `<g class="sat" data-id="${s.id}"><title>${esc(s.name)}</title><circle cx="${q.lon}" cy="${y}" r="${14 * px}" fill="transparent"/><circle cx="${q.lon}" cy="${y}" r="${(on ? 7 : 4.5) * px}" fill="${on ? '#ffb547' : up ? '#2fd6a3' : '#b9c9e2'}"/>${on || up ? `<text x="${q.lon + (left ? -11 : 11) * px}" y="${y + 5 * px}" text-anchor="${left ? 'end' : 'start'}" font-size="${14 * px}" font-weight="${on ? 700 : 400}" fill="#fff" ${halo}>${esc(s.name)}</text>` : ''}</g>`]);
+    const q = subpoint(a.x, a.y, a.z), on = !!chosen && chosen.s === s, up = a.el > 0, left = q.lon > 110, y = -q.lat, colour = dot(s, up, on, now);
+    const label = (on || colour === '#2fd6a3') && free(q.lon + (left ? -11 : 11) * px, y, s.name, left);
+    dots.push([on ? 2 : up ? 1 : 0, `<g class="sat" data-id="${s.id}"><title>${esc(s.name)}</title><circle cx="${q.lon}" cy="${y}" r="${14 * px}" fill="transparent"/><circle cx="${q.lon}" cy="${y}" r="${(on ? 7 : 4.5) * px}" fill="${colour}"/>${label ? `<text x="${q.lon + (left ? -11 : 11) * px}" y="${y + 5 * px}" text-anchor="${left ? 'end' : 'start'}" font-size="${14 * px}" font-weight="${on ? 700 : 400}" fill="#fff" ${halo}>${esc(s.name)}</text>` : ''}</g>`]);
   }
   svg.innerHTML = h + dots.sort((a, b) => a[0] - b[0]).map(d => d[1]).join('');
 }
@@ -194,7 +216,8 @@ function drawSat(now) {
   $('name').textContent = s.name;
   if (!a) { $('state').textContent = 'No position. This one has probably come down.'; $('big').innerHTML = $('freq').innerHTML = ''; return; }
   const up = a.el > 0, p = subpoint(a.x, a.y, a.z), c = chosen;
-  $('state').textContent = c.none ? 'No pass over you in the next 24 hours.' : c.fixed ? 'Always in the same place. Point a dish here and leave it.'
+  $('state').textContent = c.eye ? (c.aos <= now ? `You can see it now, for another ${span(c.los - now)}.` : `Look for it in ${span(c.aos - now)}, at ${hm(c.aos)} in the ${comp(c.azA)}. Highest at ${hm(c.tca)}, ${c.max.toFixed(0)}° up.`) + (c.why ? ` It fades out in the ${comp(c.azL)} as it enters the Earth's shadow.` : '')
+    : c.none ? 'No pass over you in the next 24 hours.' : c.fixed ? 'Always in the same place. Point a dish here and leave it.'
     : up && c.los > now && c.aos <= now ? `Up now. Sets in ${span(c.los - now)}, at ${hm(c.los)} in the ${comp(c.azL)}.`
     : c.aos > now ? `Rises in ${span(c.aos - now)}, at ${hm(c.aos)} in the ${comp(c.azA)}. Highest at ${hm(c.tca)}, ${c.max.toFixed(0)}° up.`
     : up ? 'Up now, on a low pass.' : 'Below your horizon.';
@@ -203,11 +226,11 @@ function drawSat(now) {
     [km(a.range), c.fixed ? 'away' : a.rr < 0 ? 'away, coming closer' : 'away, moving off'], [km(p.alt), `high, over ${Math.abs(p.lat).toFixed(0)}°${p.lat < 0 ? 'S' : 'N'} ${Math.abs(p.lon).toFixed(0)}°${p.lon < 0 ? 'W' : 'E'}`]
   ].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join('');
   const d = up ? a.rr / C_KMS : 0, tx = s.tx.slice().sort((x, y) => fits(y, filter) - fits(x, filter));
-  $('freqhead').textContent = c.fixed ? 'Frequencies' : up ? 'Frequencies, with Doppler shift now' : 'Frequencies';
+  $('freqhead').textContent = filter === 'eye' && !tx.length ? 'Nothing to tune' : c.fixed ? 'Frequencies' : up ? 'Frequencies, with Doppler shift now' : 'Frequencies';
   $('freq').innerHTML = tx.length ? '<thead><tr><th scope="col">Use</th><th scope="col">Listen, MHz</th><th scope="col">Send, MHz</th></tr></thead><tbody>' + tx.map(t => {
     const extra = [c.fixed ? '' : t.m, t.i ? 'inverting' : '', t.y ? 'entry last changed ' + t.y.split('-').reverse().join('/') : ''].filter(Boolean).join(', ');
     return `<tr><td class="use">${esc(t.n)}${extra ? `<small>${esc(extra)}</small>` : ''}</td><td><b>${band(t.dl, t.dh, 1 - d)}</b></td><td>${t.ul ? '<b>' + band(t.ul, t.uh, 1 + d) + '</b>' : 'none'}</td></tr>`;
-  }).join('') + '</tbody>' : '<tbody><tr><td>No amateur frequencies are listed for this one.</td></tr></tbody>';
+  }).join('') + '</tbody>' : `<tbody><tr><td>${s.eye ? 'This one is just for looking at.' : 'No frequencies are listed for this one.'}</td></tr></tbody>`;
 }
 
 function tick() {
@@ -240,7 +263,7 @@ function show() {
   pressed('#sat [data-set-look]', b => (b.dataset.setLook === 'light') === light);
   pressed('#sat [data-v]', b => (b.dataset.v === 'world') === world);
   $('sky').toggleAttribute('hidden', world); $('world').toggleAttribute('hidden', !world); $('key').hidden = !world;
-  $('lora').hidden = filter !== 'lora';
+  document.querySelectorAll('#sat [data-note]').forEach(p => { p.hidden = p.dataset.note !== filter; });
   $('where-now').textContent = place.example ? 'Showing central London. Set your own location for your sky.' : `Showing your location, in square ${locator4(place.lat, place.lon)}.`;
   $('forget').hidden = !!place.example;
 }

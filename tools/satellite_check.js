@@ -3,7 +3,7 @@
 //
 //   node tools/satellite_check.js
 const fs = require('fs'), path = require('path'), APP = path.join(__dirname, '..', 'apps', 'satellites');
-const core = () => new Function(fs.readFileSync(path.join(APP, 'js', 'core.js'), 'utf8') + ';return {sgp4init,sgp4,stationary,look,observer,subpoint,passes,parseLocation,locator4,body,nextCrossing}')();
+const core = () => new Function(fs.readFileSync(path.join(APP, 'js', 'core.js'), 'utf8') + ';return {sgp4init,sgp4,stationary,look,observer,subpoint,passes,parseLocation,locator4,body,nextCrossing,visiblePart,reach}')();
 module.exports = { core };
 if (require.main === module) {
   const C = core(), day = (y, d) => new Date(Date.UTC(y, 0, 1) + (d - 1) * 864e5).toISOString();
@@ -24,6 +24,21 @@ if (require.main === module) {
   for (const [who, rows] of Object.entries(SKY)) {
     const off = Math.max(...rows.map(([d, az, el]) => { const a = C.look(C.body(who, Date.parse(d)), gw, Date.parse(d)); return Math.hypot(a.el - el, (a.az - az) * Math.cos(el * q)); }));
     ok(`${who} against JPL Horizons`, off < 0.05, `worst ${off.toFixed(3)} degrees of ${rows.length}`);
+  }
+  // When the space stations can be seen from Greenwich: Heavens-Above, read 18 Dec 2026, start and end each at 10 degrees
+  // up or at the edge of the Earth's shadow. Overhead, height changes by half a degree a second, hence 2.5 degrees. Orbits of the same day, so the first days are the fair test.
+  const EYE = [
+    [{ EPOCH: '2026-12-18T05:21:43.628', MEAN_MOTION: 15.4991342, ECCENTRICITY: .00069578, INCLINATION: 51.6314, RA_OF_ASC_NODE: 109.237, ARG_OF_PERICENTER: 140.9633, MEAN_ANOMALY: 219.1859, BSTAR: 7.2265182e-5 },
+      [['18', '05:40:18', '05:43:55', 51], ['18', '07:13:59', '07:20:42', 85], ['19', '04:54:09', '04:55:34', 21], ['19', '06:27:04', '06:32:23', 90], ['20', '05:40:49', '05:44:04', 78], ['20', '07:14:08', '07:20:51', 89]]],
+    [{ EPOCH: '2026-12-18T05:41:20.516', MEAN_MOTION: 15.59309265, ECCENTRICITY: .00054203, INCLINATION: 41.4699, RA_OF_ASC_NODE: 283.4576, ARG_OF_PERICENTER: 64.721, MEAN_ANOMALY: 295.419, BSTAR: .00012643607 },
+      [['18', '18:19:17', '18:20:39', 13], ['19', '17:21:46', '17:24:29', 12], ['20', '17:59:41', '18:02:24', 14]]]];
+  for (const [g, rows] of EYE) {
+    const k = C.sgp4init(g), from = Date.parse('2026-12-18T05:00Z'), got = C.passes(k, gw, from, from + 2.6 * 864e5, 10).map(p => C.visiblePart(k, gw, p)).filter(p => p && p.los - p.aos > 10000);
+    const at = (d, t) => Date.parse(`2026-12-${d}T${t}Z`), off = rows.map(([d, a, b, m]) => {
+      const p = got.reduce((x, y) => Math.abs(y.aos - at(d, a)) < Math.abs(x.aos - at(d, a)) ? y : x);
+      return [Math.abs(p.aos - at(d, a)) / 1000, Math.abs(p.los - at(d, b)) / 1000, Math.abs(p.max - m)];
+    });
+    ok(`seen by eye, ${rows.length} passes against Heavens-Above`, off.every(o => o[0] < 10 && o[1] < 10 && o[2] < 2.5), `worst ${Math.max(...off.map(o => Math.max(o[0], o[1]))).toFixed(0)} s, ${Math.max(...off.map(o => o[2])).toFixed(1)} degrees; found ${got.length}`);
   }
   const L = C.parseLocation;
   ok('locations', Math.abs(L('io91wm').lat - 51.5208) < .001 && L('51.5N 0.12W').lon === -0.12 && L('51.5, -0.12').lon === -0.12 && L('IO91').coarse && !L('nonsense') && !L('95, 0'));
