@@ -161,12 +161,14 @@ function drawWorld(now) {
       const f = footprint(subpoint(a.x, a.y, a.z));
       for (const dx of [-360, 0, 360]) h += `<path transform="translate(${dx})" d="${f.area}" fill="#ffb547" fill-opacity=".2"/><path transform="translate(${dx})" d="${f.edge}" fill="none" stroke="#ffb547" stroke-width="${1.5 * px}"/>`;
       if (!chosen.s.k.fixed) {
-        const pts = [], period = TAU / chosen.s.k.no * 6e4;
-        for (let i = 0; i <= 360; i++) { const b = look(chosen.s.k, ob, now + period * i / 360); if (b) { const q = subpoint(b.x, b.y, b.z); pts.push([q.lon, -q.lat]); } }
-        // fades as it goes, to a ring where the satellite will be one orbit from now
-        for (let i = 0, n = Math.ceil(pts.length / 8); i < pts.length - 1; i += n) h += `<path d="${pathOf(pts.slice(i, i + n + 1))}" fill="none" stroke="#ffb547" stroke-opacity="${(1 - .6 * i / pts.length).toFixed(2)}" stroke-width="${2 * px}" stroke-dasharray="${2 * px} ${5 * px}" stroke-linecap="round"/>`;
-        const [ex, ey] = pts.at(-1) || [0, 0], right = ex < -130;
-        h += `<circle cx="${ex}" cy="${ey}" r="${5 * px}" fill="#0a1833" stroke="#ffb547" stroke-width="${2 * px}"/><text x="${ex + (right ? 10 : -10) * px}" y="${ey + 5 * px}" text-anchor="${right ? 'start' : 'end'}" font-size="${13 * px}" fill="#ffb547" ${halo}>${hm(now + period)}</text>`;
+        // half an orbit behind, faint, and half ahead, bright, so the line runs through the satellite without a break
+        // and its two loose ends are on the far side of the world
+        const period = TAU / chosen.s.k.no * 6e4, half = sign => {
+          const pts = [];
+          for (let i = 0; i <= 180; i++) { const b = look(chosen.s.k, ob, now + sign * period * i / 360); if (b) { const q = subpoint(b.x, b.y, b.z); pts.push([q.lon, -q.lat]); } }
+          return pathOf(pts);
+        };
+        for (const [sign, o] of [[-1, .45], [1, 1]]) h += `<path d="${half(sign)}" fill="none" stroke="#ffb547" stroke-opacity="${o}" stroke-width="${2 * px}" stroke-dasharray="${2 * px} ${5 * px}" stroke-linecap="round"/>`;
       }
     }
   }
