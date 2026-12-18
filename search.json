@@ -445,7 +445,7 @@
     "href": "apps/satellites/index.html#hearing-your-first-one",
     "title": "Satellites overhead",
     "section": "Hearing your first one",
-    "text": "Hearing your first one\n\nFM satellites such as SO-50 and AO-91 need only a handheld and a small beam pointed at the satellite. Open the squelch before it rises.\nThe ISS is worth watching for too. When its repeater is on, it’s one of the strongest signals up there.\nQO-100 never moves. It needs a small dish and a receiver for 10 GHz, and the same direction works all day, every day.\n\nThe Sun and Moon are marked too. Noise from the Sun is a handy way to check where a dish is really pointing, and the Moon is the target for moonbounce. Use the numbers for that, and never look at the Sun to line anything up.\nThe frequencies shift as the satellite moves towards you and then away. While one is above your horizon, the page shows where to tune at that moment.\nYou can listen without a licence. To send, you need an amateur licence that covers the band you’re sending on."
+    "text": "Hearing your first one\n\nFM satellites such as SO-50 need only a handheld and a small beam pointed at the satellite. Open the squelch before it rises.\nPress Heard lately to see only the ones people have reported hearing in the last two days.\nThe ISS is worth watching for too. When its repeater is on, it’s one of the strongest signals up there.\nQO-100 never moves. It needs a small dish and a receiver for 10 GHz, and the same direction works all day, every day.\n\nThe Sun and Moon are marked too. Noise from the Sun is a handy way to check where a dish is really pointing, and the Moon is the target for moonbounce. Use the numbers for that, and never look at the Sun to line anything up.\nThe frequencies shift as the satellite moves towards you and then away. While one is above your horizon, the page shows where to tune at that moment.\nYou can listen without a licence. To send, you need an amateur licence that covers the band you’re sending on."
   },
   {
     "objectID": "apps/satellites/index.html#seeing-one",
@@ -459,7 +459,7 @@
     "href": "apps/satellites/index.html#what-it-cant-tell-you",
     "title": "Satellites overhead",
     "section": "What it can’t tell you",
-    "text": "What it can’t tell you\nA frequency in the list doesn’t mean the satellite is switched on. Many are old, and some only work in sunlight. For the ones you can see, the page only has a rough idea of how bright they’ll look, and it doesn’t know about your clouds. AMSAT keeps a status page where people report what they’ve heard.\nThe page works out positions on your own device with SGP4, the standard method for these orbits. Once it’s open it keeps working if you lose your signal. AO-10 is left out because its high orbit needs a different method."
+    "text": "What it can’t tell you\nA frequency in the list doesn’t mean the satellite is switched on. Many are old, and some only work in sunlight. The reports come from people who chose to send one to AMSAT, so no report doesn’t mean it’s silent. For the ones you can see, the page only has a rough idea of how bright they’ll look, and it doesn’t know about your clouds. If you hear one, tell AMSAT and the next person will know.\nThe page works out positions on your own device with SGP4, the standard method for these orbits. Once it’s open it keeps working if you lose your signal. AO-10 is left out because its high orbit needs a different method."
   },
   {
     "objectID": "apps.html#signal-explorer",

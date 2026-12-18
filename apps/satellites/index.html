@@ -103,7 +103,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="manifest" href="../../images/site.webmanifest">
 <meta name="theme-color" content="#1f74bd">
 
-<link rel="stylesheet" href="../../apps/satellites/css/style.css?v=15">
+<link rel="stylesheet" href="../../apps/satellites/css/style.css?v=18">
 
 
 <link rel="stylesheet" href="../../_theme/_base.css">
@@ -203,6 +203,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="bar">
   <div class="kinds" role="group" aria-label="Which satellites"><button type="button" data-f="voice">Voice</button><button type="button" data-f="two">Two-way</button><button type="button" data-f="lora">LoRa</button><button type="button" data-f="weather">Weather</button><button type="button" data-f="micro">Microwave</button><button type="button" data-f="eye">By eye</button><button type="button" data-f="all">All radio</button></div>
+  <button type="button" id="sat-lately" aria-pressed="false">Heard lately</button>
   <label>Passes above <select id="sat-minel"><option value="0">0°</option><option value="5">5°</option><option value="10">10°</option><option value="20">20°</option><option value="30">30°</option></select></label>
   <div class="seg" role="group" aria-label="Clock"><button type="button" data-tz="utc">UTC</button><button type="button" data-tz="local">Local</button></div>
   <div class="seg" role="group" aria-label="Colours"><button type="button" data-set-look="dark">Dark</button><button type="button" data-set-look="light">Light</button></div>
@@ -223,18 +224,20 @@ ul.task-list li input[type="checkbox"] {
     <p id="sat-bodies" class="fine"></p>
     <p id="sat-key" class="fine" hidden="">The chosen satellite is above the horizon everywhere in the shaded area. If it's a two-way one and that includes you, those are the people you could reach. The bright dots show where it's going and the faint ones where it's been, half an orbit each way. Green ones are above your horizon, and the white cross is you. The Sun and Moon sit over the places where they're straight up. Coastlines from <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
   </section>
-  <section aria-label="Chosen satellite"><p id="sat-name"></p><p id="sat-state"></p><div id="sat-big"></div>
-    <h2 id="sat-freqhead" class="anchored">Frequencies</h2><div class="scroll" id="sat-freqbox"></div>
+  <section aria-label="Chosen satellite"><p id="sat-name"></p><p id="sat-state"></p><div id="sat-big"></div><div id="sat-about"></div>
+    <h2 id="sat-freqhead" class="anchored">Frequencies</h2><div class="scroll" id="sat-freqbox"></div><div id="sat-said"></div>
   </section>
   <section id="sat-list" aria-labelledby="sat-h2"><h2 id="sat-h2" class="anchored">Next 24 hours</h2>
+    <p id="sat-marks" class="fine"><i class="st heard"></i>heard <i class="st beacon"></i>beacon or data only <i class="st silent"></i>not heard, in the last two days</p>
     <div class="scroll" id="sat-passes"></div>
   </section>
 </div>
-<p class="fine"><span id="sat-age"></span> Orbits from <a href="https://celestrak.org">CelesTrak</a>. Frequencies from <a href="https://db.satnogs.org">SatNOGS DB</a> contributors, shortened, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<p class="fine"><span id="sat-age"></span> Orbits from <a href="https://celestrak.org">CelesTrak</a>. Frequencies from <a href="https://db.satnogs.org">SatNOGS DB</a> contributors, shortened, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <span id="sat-heardage"></span> Satellite status data: <a href="https://status.amsat.org">AMSAT, https://status.amsat.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, added up by satellite.</p>
 </div>
-<script src="../../apps/satellites/js/core.js?v=15"></script>
-<script src="../../apps/satellites/js/land.js?v=15"></script>
-<script src="../../apps/satellites/js/app.js?v=15"></script>
+<script src="../../apps/satellites/js/core.js?v=18"></script>
+<script src="../../apps/satellites/js/land.js?v=18"></script>
+<script src="../../apps/satellites/js/about.js?v=18"></script>
+<script src="../../apps/satellites/js/app.js?v=18"></script>
 <section id="reading-the-sky-map" class="level2">
 <h2 class="anchored" data-anchor-id="reading-the-sky-map">Reading the sky map</h2>
 <p>Lay the map flat and turn it until north on the map points north. Then every direction on it matches the ground around you. The middle is straight up and the edge is your horizon.</p>
@@ -243,7 +246,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="hearing-your-first-one" class="level2">
 <h2 class="anchored" data-anchor-id="hearing-your-first-one">Hearing your first one</h2>
 <ul>
-<li><strong>FM satellites</strong> such as SO-50 and AO-91 need only a handheld and a small beam pointed at the satellite. Open the squelch before it rises.</li>
+<li><strong>FM satellites</strong> such as SO-50 need only a handheld and a small beam pointed at the satellite. Open the squelch before it rises.</li>
+<li><strong>Press Heard lately</strong> to see only the ones people have reported hearing in the last two days.</li>
 <li><strong>The ISS</strong> is worth watching for too. When its repeater is on, it’s one of the strongest signals up there.</li>
 <li><strong>QO-100</strong> never moves. It needs a small dish and a receiver for 10 GHz, and the same direction works all day, every day.</li>
 </ul>
@@ -257,7 +261,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="what-it-cant-tell-you" class="level2">
 <h2 class="anchored" data-anchor-id="what-it-cant-tell-you">What it can’t tell you</h2>
-<p>A frequency in the list doesn’t mean the satellite is switched on. Many are old, and some only work in sunlight. For the ones you can see, the page only has a rough idea of how bright they’ll look, and it doesn’t know about your clouds. AMSAT keeps a <a href="https://status.amsat.org/">status page</a> where people report what they’ve heard.</p>
+<p>A frequency in the list doesn’t mean the satellite is switched on. Many are old, and some only work in sunlight. The reports come from people who chose to send one to AMSAT, so no report doesn’t mean it’s silent. For the ones you can see, the page only has a rough idea of how bright they’ll look, and it doesn’t know about your clouds. If you hear one, <a href="https://status.amsat.org/">tell AMSAT</a> and the next person will know.</p>
 <p>The page works out positions on your own device with SGP4, the standard method for these orbits. Once it’s open it keeps working if you lose your signal. AO-10 is left out because its high orbit needs a different method.</p>
 
 

@@ -72,7 +72,7 @@
 #sat #sat-list td, #sat #sat-list th { white-space: nowrap; }
 #sat th.r, #sat td.r { text-align: right; }
 #sat .scroll { overflow: auto; scrollbar-gutter: stable; max-height: 560px; }
-#sat #sat-freqbox { max-height: 330px; }
+#sat #sat-freqbox { max-height: 280px; }
 #sat-freq b { color: var(--tune); font-weight: 650; }
 #sat-freq small { display: block; color: var(--dim); font-size: .88rem; }
 #sat-freq .use { overflow-wrap: anywhere; }
@@ -105,3 +105,13 @@
 
 /* Beta badge, as on Signal Explorer */
 .beta-badge { display: inline-block; vertical-align: middle; margin-left: .5rem; padding: .15em .55em; font-size: .45em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: #b45309; border-radius: 999px; }
+
+/* What has been heard: shape as well as colour */
+#sat .st { display: inline-block; width: .62em; height: .62em; margin-right: .45em; border-radius: 50%; }
+#sat .st.heard { background: var(--gr); }
+#sat .st.beacon { border: 2px solid var(--am); }
+#sat .st.silent { border-radius: 0; height: 3px; vertical-align: middle; background: var(--dim); }
+#sat #sat-marks { margin: 0 0 .4rem; } #sat-marks .st:not(:first-child) { margin-left: .9em; }
+#sat [hidden] { display: none !important; }
+#sat-about { margin-bottom: 1.2rem; } #sat #sat-about p { margin: 0 0 .5rem; } #sat #sat-about .facts { color: var(--dim); }
+#sat-said { margin-top: 1.2rem; } #sat-said ul { margin: 0; padding-left: 1.1rem; }
