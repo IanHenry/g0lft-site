@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="The Sun, Jupiter, meteors and the Milky Way’s hydrogen: what’s above you now, and what you’d need to hear it.">
+
+<title>Radio sky: what you can hear from space tonight – G0LFT</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/favicon.ico" rel="icon">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-8c57e1eabd41c64e097cf1e8088f1969.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "G0LFT",
+  "url": "https://g0lft.org",
+  "author": {
+    "@type": "Person",
+    "name": "Dr Ian Henry",
+    "alternateName": "G0LFT",
+    "url": "https://g0lft.org/about.html",
+    "image": "https://g0lft.org/images/ian-henry.jpg",
+    "knowsAbout": ["Amateur radio", "Software defined radio", "Digital signal processing", "Packet radio", "FT8"],
+    "memberOf": [{"@type": "Organization", "name": "Radio Society of Great Britain"}, {"@type": "Organization", "name": "Cambridge and District Amateur Radio Club"}],
+    "sameAs": ["https://drianhenry.co.uk", "https://www.qrz.com/db/G0LFT", "https://www.youtube.com/@G0LFT-AmateurRadio", "https://github.com/IanHenry"]
+  }
+}
+</script>
+<!-- intentionally empty — GA is handled by _cookie_consent.html -->
+
+<link rel="icon" type="image/svg+xml" href="../../images/mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../images/favicon-16x16.png">
+<link rel="manifest" href="../../images/site.webmanifest">
+<meta name="theme-color" content="#1f74bd">
+
+<link rel="stylesheet" href="../../apps/radio-sky/css/style.css?v=1">
+
+
+<link rel="stylesheet" href="../../_theme/_base.css">
+<link rel="stylesheet" href="../../_theme/_colors.css">
+<meta property="og:title" content="Radio sky: what you can hear from space tonight">
+<meta property="og:description" content="The Sun, Jupiter, meteors and the Milky Way’s hydrogen: what’s above you now, and what you’d need to hear it.">
+<meta property="og:image" content="https://g0lft.org/apps/radio-sky/meteors.jpg">
+<meta property="og:site_name" content="G0LFT">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:alt" content="A modelled waterfall, thirty seconds long, with one bright trace lasting several seconds and three short ones">
+<meta property="og:image:height" content="540">
+<meta property="og:image:width" content="960">
+<meta name="twitter:title" content="Radio sky: what you can hear from space tonight">
+<meta name="twitter:description" content="The Sun, Jupiter, meteors and the Milky Way’s hydrogen: what’s above you now, and what you’d need to hear it.">
+<meta name="twitter:image" content="https://g0lft.org/apps/radio-sky/meteors.jpg">
+<meta name="twitter:image:alt" content="A modelled waterfall, thirty seconds long, with one bright trace lasting several seconds and three short ones">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://g0lft.org/apps/radio-sky/">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo light-content">
+    <img src="../../images/logo-g0lft.svg" alt="G0LFT home" class="navbar-logo dark-content">
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../writing.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../apps.html"> 
+<span class="menu-text">Tools</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../talks.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../learn.html"> 
+<span class="menu-text">Learn</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Radio sky</h1></header>
+
+<header id="title-block-header">
+
+
+</header>
+
+
+<h1>Radio sky <span class="beta-badge">beta</span></h1>
+<p class="app-lead">What you could hear from space tonight, and what you'd need to hear it. The glow on the map is hydrogen in the Milky Way. Pick something to see when it's up, or point a dish at the sky.</p>
+<div id="rs">
+<noscript><p>This page needs JavaScript to work out what's in your sky.</p></noscript>
+
+<details id="rs-place">
+  <summary id="rs-where-now">Set your location</summary>
+  <form id="rs-form">
+    <label><span>Latitude, longitude or locator</span><input id="rs-where" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51.51, -0.13 or IO91WM"></label>
+    <label><span>Height, metres</span><input id="rs-hgt" inputmode="numeric" value="20" autocomplete="off"></label>
+    <button type="submit" class="go">Use this</button>
+    <button type="button" id="rs-device">Use this device's location</button>
+    <button type="button" id="rs-forget" hidden="">Forget my location</button>
+  </form>
+  <p id="rs-bad" role="alert"></p>
+  <p class="fine">Your location stays in this browser, and is shared with <a href="../../apps/satellites/">Satellites overhead</a> so you only set it once. It isn't sent to me or anyone else. If you use the button, your device may ask Apple, Google or Microsoft to work out where it is.</p>
+</details>
+
+<div class="bar">
+  <div class="kinds" role="group" aria-label="What to look at"><button type="button" data-pick="milky">Milky Way</button><button type="button" data-pick="sun">Sun</button><button type="button" data-pick="jupiter">Jupiter</button><button type="button" data-pick="casa">Cas A</button><button type="button" data-pick="cyga">Cyg A</button><button type="button" data-pick="crab">Crab</button><button type="button" data-pick="moon">Moon</button></div>
+  <div class="seg" role="group" aria-label="Clock"><button type="button" data-tz="utc">UTC</button><button type="button" data-tz="local">Local</button></div>
+  <div class="seg" role="group" aria-label="Colours"><button type="button" data-look-to="dark">Dark</button><button type="button" data-look-to="light">Light</button></div>
+  <span id="rs-clock"></span>
+</div>
+
+<div class="cols">
+  <section aria-labelledby="rs-h1"><h2 id="rs-h1" class="anchored">Your radio sky now</h2>
+    <svg id="rs-sky" viewbox="-272 -272 544 544" role="img" aria-label="Map of your sky. The middle is straight up, the edge is the horizon, and north is at the top. Brighter areas have more hydrogen. The same things are in the table beside it."></svg>
+    <p class="fine">Brighter means more hydrogen. The white dots run along the middle of the Milky Way. The amber ring is what your dish takes in: click anywhere on the map to point it there.</p>
+  </section>
+  <section aria-label="What you picked"><p id="rs-name"></p><p id="rs-state"></p><div id="rs-big"></div>
+    <div id="rs-about" hidden="">
+      <p data-about="milky">Cold hydrogen gas all along the Milky Way gives out a faint signal at 1420.4 MHz. A dish of about a metre, a filtered amplifier and an SDR can pick it up. See <a href="#point-a-dish">point a dish</a> below.</p>
+      <p data-about="sun">The easiest thing to hear. A satellite TV dish hears it as a rise in noise. <b>Never look at the Sun to line the dish up.</b> Use the shadow of the dish's arm.</p>
+      <p data-about="jupiter">Jupiter sends storms of radio noise between about 10 and 40 MHz. Listen near 20 MHz at night, with the Sun well down. Storms come and go, so it takes patience.</p>
+      <p data-about="casa">What's left of a star that blew up, about 11,000 light years away. It's one of the two strongest radio sources in the northern sky.</p>
+      <p data-about="cyga">A galaxy about 750 million light years away, and still one of the strongest radio sources in the sky. It's close to the Milky Way on the map, so a small dish can easily mistake one for the other.</p>
+      <p data-about="crab">The remains of a star that people saw explode in the year 1054. It's about half as strong as Cas A at 1.4 GHz.</p>
+      <p data-about="moon">The Moon is warm enough to give a tiny rise on a TV dish at 10 GHz. Amateurs also bounce signals off it.</p>
+    </div>
+    <h2 class="anchored">Next 24 hours</h2>
+    <div id="rs-tablebox"></div>
+  </section>
+</div>
+
+<section class="dish" id="point-a-dish" aria-labelledby="rs-h2"><h2 id="rs-h2" class="anchored">Point a dish at the Milky Way</h2>
+  <p>Set where your dish points. This works out what it would hear from hydrogen now, and through the next day if you leave it still.</p>
+  <div class="aim">
+    <label><span>Direction, °</span><input id="rs-az" inputmode="numeric" autocomplete="off"></label>
+    <label><span>Height, °</span><input id="rs-el" inputmode="numeric" autocomplete="off"></label>
+    <label><span>Dish</span><select id="rs-dish"><option value="0.7">0.7 m</option><option value="1">1 m</option><option value="1.2">1.2 m</option><option value="1.5">1.5 m</option><option value="1.9">1.9 m</option><option value="3">3 m</option></select></label>
+    <button type="button" id="rs-best">Strongest now</button>
+    <button type="button" id="rs-south">Due south, best height</button>
+  </div>
+  <div id="rs-dishsays" aria-live="polite"></div>
+  <div class="charts">
+    <div><h3 class="anchored">The hydrogen line now, modelled</h3><svg id="rs-line" class="chart" viewbox="0 0 640 250" role="img" aria-label="Modelled strength of the hydrogen line against frequency. The strongest frequency is given in the text above."></svg><p class="fine">Received frequency in MHz, allowing for the Earth's own movement.</p></div>
+    <div><h3 class="anchored">If you leave the dish still</h3><svg id="rs-drift" class="chart" viewbox="0 0 640 250" role="img" aria-label="How much hydrogen the dish would see over the next 24 hours. The best times are given in the text above."></svg><p class="fine">How much hydrogen is in view over the next 24 hours, against the most this dish could ever see.</p></div>
+  </div>
+  <p class="fine">How much hydrogen there is comes from a real survey, HI4PI. The shape of the line comes from a simple model of the galaxy, so treat the height as a rough guide: it could be out by half. Hydrogen map: <a href="https://doi.org/10.1051/0004-6361/201629178">HI4PI Collaboration 2016</a>, served by <a href="https://cds.unistra.fr/">CDS, Strasbourg</a>, averaged to 3° squares, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</p>
+</section>
+</div>
+
+<h2 id="things-to-try" class="anchored">Things to try</h2>
+<p>Easiest first. The pictures are modelled, to show what to look for.</p>
+<div class="try">
+<article><img src="meteors.jpg" width="960" height="540" alt="A modelled waterfall, thirty seconds long, with one bright trace lasting several seconds and three short ones" loading="lazy"><div class="in">
+<h3 class="anchored">1. Meteors, on 50.408 MHz</h3>
+<p>The <a href="https://ukmeteorbeacon.org/">UK Meteor Beacon</a>, GB3MBA, points straight up from near Mansfield. When a meteor burns up overhead, its trail bounces the signal back down, and you see a ping. They come day and night, two or three a minute.</p>
+<p><b>You need:</b> any receiver that tunes 6 m, or a cheap SDR dongle. A simple wire dipole will do within about 200 km. Further out, use a small beam aimed at the sky above the beacon. Tune to 50.407 MHz, upper sideband, with the AGC off.</p></div></article>
+<article><img src="sun.jpg" width="960" height="540" alt="A modelled chart of signal strength rising and falling smoothly as the Sun drifts through a dish's beam over about twenty minutes" loading="lazy"><div class="in">
+<h3 class="anchored">2. The Sun, on a satellite dish</h3>
+<p>Point a TV dish just ahead of the Sun and leave it still. As the Sun drifts through, the noise rises and falls, and you've measured the width of your dish's beam. Dishes of 45 to 85 cm see a rise of about 2 to 6 dB.</p>
+<p><b>You need:</b> a small satellite dish, its LNB, and a satellite signal meter or an SDR.</p>
+<p><b>Take care:</b> never look at the Sun, or along the dish towards it. Line up using the shadow of the LNB on the dish. A shiny or wet dish can focus enough heat to damage the LNB, so turn it away when you've finished.</p></div></article>
+<article><img src="jupiter.jpg" width="960" height="540" alt="A modelled waterfall from 18 to 24 MHz showing broad bursts of noise, a second or so long, crossed by thin steady lines from shortwave stations" loading="lazy"><div class="in">
+<h3 class="anchored">3. Jupiter, near 20 MHz</h3>
+<p>Jupiter's storms sound like waves breaking on a beach, or like popcorn. They're more likely when its moon Io is in certain places, and NASA's volunteers publish <a href="https://radiojove.net/predictions/">predictions</a>.</p>
+<p><b>You need:</b> a shortwave receiver, a dipole cut for 20.1 MHz, darkness and a quiet site. The months around its closest approach are best, and the next is in February 2027. <a href="https://radiojove.gsfc.nasa.gov/faq/">Radio JOVE</a> is the place to start.</p></div></article>
+<article><div class="in">
+<h3 class="anchored">4. The Milky Way's hydrogen, on 1420.4 MHz</h3>
+<p>This is how astronomers first traced the galaxy's spiral arms, in the 1950s. Gas coming towards us arrives slightly high in frequency, and gas moving away slightly low. A home station can see that shift.</p>
+<p><b>You need:</b> a dish of about a metre or a horn, an amplifier with a hydrogen filter fitted right at the feed, an SDR, and software that averages for five minutes or more. People have managed it with <a href="https://www.rtl-sdr.com/cheap-and-easy-hydrogen-line-radio-astronomy-with-a-rtl-sdr-wifi-parabolic-grid-dish-lna-and-sdrsharp/">a Wi-Fi dish and an RTL-SDR</a>.</p>
+<p>Nobody is allowed to transmit between 1400 and 1427 MHz, anywhere in the world, so that astronomers can hear it.</p></div></article>
+<article><div class="in">
+<h3 class="anchored">5. Cassiopeia A and Cygnus A</h3>
+<p>Much harder. A single dish of 1.5 to 1.9 m has picked up Cas A as it drifted past. Two dishes several metres apart, with their signals combined, do far better: one amateur in Norway sees over 50 sources that way. I haven't found anyone who has done it from home in the UK.</p></div></article>
+<article><div class="in">
+<h3 class="anchored">6. Moonbounce</h3>
+<p>Amateurs send signals to the Moon and listen for them coming back, two and a half seconds later. Listen on 2 m between 144.100 and 144.150 MHz for digital modes, and on 23 cm from 1296.000 to 1296.025 MHz. You'll need a beam or a dish that can follow the Moon.</p>
+<p>Pulsars can be heard by amateurs too, but they usually need a few square metres of antenna and hours of averaging.</p></div></article>
+</div>
+<script src="../../apps/satellites/js/core.js?v=23"></script>
+<script src="../../apps/radio-sky/js/hydrogen.js?v=1"></script>
+<script src="../../apps/radio-sky/js/sky.js?v=1"></script>
+<script src="../../apps/radio-sky/js/app.js?v=3"></script>
+<section id="when-to-listen-for-meteors" class="level2">
+<h2 class="anchored" data-anchor-id="when-to-listen-for-meteors">When to listen for meteors</h2>
+<p>There are meteors every day, but many more when the Earth passes through a comet’s dust. These are the busiest times, from the <a href="https://www.imo.net/files/meteor-shower/cal2027.pdf">International Meteor Organization</a>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Shower</th>
+<th>Busiest</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ursids</td>
+<td>22 December 2026</td>
+</tr>
+<tr class="even">
+<td>Quadrantids</td>
+<td>4 January 2027</td>
+</tr>
+<tr class="odd">
+<td>Lyrids</td>
+<td>23 April</td>
+</tr>
+<tr class="even">
+<td>Eta Aquariids</td>
+<td>6 May</td>
+</tr>
+<tr class="odd">
+<td>Perseids</td>
+<td>13 August</td>
+</tr>
+<tr class="even">
+<td>Orionids</td>
+<td>22 October</td>
+</tr>
+<tr class="odd">
+<td>Leonids</td>
+<td>18 November</td>
+</tr>
+<tr class="even">
+<td>Geminids</td>
+<td>14 December</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="where-to-learn-more" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-learn-more">Where to learn more</h2>
+<ul>
+<li>The <a href="https://britastro.org/sections/radio-astronomy">British Astronomical Association’s radio section</a> runs talks and helps beginners.</li>
+<li>The <a href="https://www.ukraa.com/">UK Radio Astronomy Association</a> is a charity that sells kits.</li>
+<li>The <a href="https://www.radio-astronomy.org/">Society of Amateur Radio Astronomers</a> is based in America and has members everywhere.</li>
+</ul>
+<p>The positions here are worked out on your own device. I checked them against NASA’s JPL, and they’re within a tenth of a degree. They ignore the bending of signals near the horizon.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Cookie / Privacy Banner: nothing loads unless the reader says yes, and no is remembered -->
+<div id="cookie-banner" role="region" aria-label="Cookies" style="position: fixed; bottom: 0; left:0; width:100%; background:#0f2e4f; color:#fff; padding:0.55rem 1rem; display:none; flex-wrap:wrap; justify-content:center; align-items:center; gap:0.4rem 1rem; z-index:9999; font-size:0.95rem; line-height:1.35;">
+  <span>May I count visits with Google Analytics? <a href="https://g0lft.org/privacy.html" style="color:#8fd0f5; text-decoration:underline;">What it collects</a></span>
+  <span style="display:flex; gap:0.6rem;">
+    <button id="refuse-cookies" style="background:transparent; color:#fff; border:1px solid #fff; border-radius:4px; padding:0.35rem 0.9rem; cursor:pointer;">No thanks</button>
+    <button id="accept-cookies" style="background:transparent; color:#fff; border:1px solid #fff; border-radius:4px; padding:0.35rem 0.9rem; cursor:pointer;">Yes, that's fine</button>
+  </span>
+</div>
+
+<script>
+(function() {
+  const GA_MEASUREMENT_ID = "G-VLN605GS0J"; // Change per domain if needed
+
+  // Load GA4 *only* after consent
+  function loadGA() {
+    if (window.GA_LOADED) return;
+    window.GA_LOADED = true;
+
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    s.onload = () => {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
+    };
+    document.head.appendChild(s);
+  }
+
+  const banner = document.getElementById('cookie-banner');
+  const hasConsent = document.cookie.split('; ').find(row => row.startsWith('cookies_accepted='));
+
+  const answer = hasConsent ? hasConsent.split('=')[1] : null;
+  function remember(value) {
+    document.cookie = "cookies_accepted=" + value + "; path=/; max-age=" + (60*60*24*365) + "; SameSite=Lax";
+    banner.style.display = 'none';
+  }
+  if (answer === 'true') {
+    loadGA(); // said yes before
+  } else if (answer !== 'false') {
+    banner.style.display = 'flex';
+    document.getElementById('accept-cookies').addEventListener('click', () => { remember('true'); loadGA(); });
+    document.getElementById('refuse-cookies').addEventListener('click', () => remember('false'));
+  }
+})();
+</script>
+
+<div class="site-footer">
+ <div class="footer-content">
+   © 2026 Dr Ian Henry, G0LFT. All rights reserved.<br>
+   <a href="../../privacy.html">Privacy Policy</a> |
+   <a href="../../credits.html">Image Credits</a> |
+   <a href="../../about.html">About</a> |
+   <a href="../../station.html">Station</a> |
+   <a href="../../contact.html">Contact</a> |
+   <a href="../../writing.xml">RSS feed</a> |
+   <a href="https://www.qrz.com/db/G0LFT">QRZ</a> |
+   <a href="https://www.youtube.com/@G0LFT-AmateurRadio">YouTube</a>
+  </div>
+</div>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/g0lft\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

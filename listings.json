@@ -21,39 +21,6 @@
     ]
   },
   {
-    "listing": "/guides.html",
-    "items": [
-      "/guides-posts/2026-12-05-on-air-sign/2026-12-05-on-air-sign.html",
-      "/guides-posts/2026-07-27-repeater-memory-files/2026-07-27-repeater-memory-files.html",
-      "/guides-posts/2026-05-10-visualising-iq-setup/2026-05-10-visualising-iq-setup.html"
-    ]
-  },
-  {
-    "listing": "/learn.html",
-    "items": [
-      "/guides-posts/2026-12-05-on-air-sign/2026-12-05-on-air-sign.html",
-      "/guides-posts/2026-07-27-repeater-memory-files/2026-07-27-repeater-memory-files.html",
-      "/guides-posts/2026-05-10-visualising-iq-setup/2026-05-10-visualising-iq-setup.html"
-    ]
-  },
-  {
-    "listing": "/notebook.html",
-    "items": [
-      "/notebook-posts/2026-08-08-the-edges-i-could-not-see/2026-08-08-the-edges-i-could-not-see.html",
-      "/notebook-posts/2026-07-24-packet-networks-and-protein-networks/2026-07-24-packet-networks-and-protein-networks.html"
-    ]
-  },
-  {
-    "listing": "/thinking.html",
-    "items": [
-      "/thinking-posts/2026-09-06-four-networks-one-prefix/2026-09-06-four-networks-one-prefix.html",
-      "/thinking-posts/2026-08-16-combining-ask-fsk-psk/2026-08-16-combining-ask-fsk-psk.html",
-      "/thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.html",
-      "/thinking-posts/2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.html",
-      "/thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.html"
-    ]
-  },
-  {
     "listing": "/writing.html",
     "items": [
       "/guides-posts/2026-12-05-on-air-sign/2026-12-05-on-air-sign.html",
@@ -70,6 +37,39 @@
       "/thinking-posts/2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.html",
       "/blog-posts/2025-12-26-a_year_of_listening.html",
       "/thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.html"
+    ]
+  },
+  {
+    "listing": "/thinking.html",
+    "items": [
+      "/thinking-posts/2026-09-06-four-networks-one-prefix/2026-09-06-four-networks-one-prefix.html",
+      "/thinking-posts/2026-08-16-combining-ask-fsk-psk/2026-08-16-combining-ask-fsk-psk.html",
+      "/thinking-posts/2026-01-06-exploring-repeater-iq/2026-01-06-exploring-repeater-iq.html",
+      "/thinking-posts/2026-01-05-exploring-fm-iq/2026-01-05-exploring-fm-iq.html",
+      "/thinking-posts/2025-12-19-sdr_theory/2025-12-19-sdr_theory.html"
+    ]
+  },
+  {
+    "listing": "/notebook.html",
+    "items": [
+      "/notebook-posts/2026-08-08-the-edges-i-could-not-see/2026-08-08-the-edges-i-could-not-see.html",
+      "/notebook-posts/2026-07-24-packet-networks-and-protein-networks/2026-07-24-packet-networks-and-protein-networks.html"
+    ]
+  },
+  {
+    "listing": "/learn.html",
+    "items": [
+      "/guides-posts/2026-12-05-on-air-sign/2026-12-05-on-air-sign.html",
+      "/guides-posts/2026-07-27-repeater-memory-files/2026-07-27-repeater-memory-files.html",
+      "/guides-posts/2026-05-10-visualising-iq-setup/2026-05-10-visualising-iq-setup.html"
+    ]
+  },
+  {
+    "listing": "/guides.html",
+    "items": [
+      "/guides-posts/2026-12-05-on-air-sign/2026-12-05-on-air-sign.html",
+      "/guides-posts/2026-07-27-repeater-memory-files/2026-07-27-repeater-memory-files.html",
+      "/guides-posts/2026-05-10-visualising-iq-setup/2026-05-10-visualising-iq-setup.html"
     ]
   },
   {
