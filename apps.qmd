@@ -41,6 +41,13 @@ those you can see with your own eyes.
 It works on a phone, so you can take it outside with a handheld and an antenna.
 Your location stays in your browser.
 
+## [Radio sky](apps/radio-sky/index.qmd)
+
+What you could hear from space tonight, and what you'd need. A live map shows
+the Milky Way's hydrogen, the Sun, Jupiter and the strongest radio sources
+above you. Point a pretend dish at the sky and it works out when the Milky Way
+will drift through and roughly where to tune.
+
 ## [How Information Survives Noise](errors/index.html)
 
 Nine tools on how radio detects and corrects errors, from "say again?" to

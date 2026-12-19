@@ -19,15 +19,17 @@ You may withdraw consent at any time by clearing your cookies.
 
 ## Your location
 
-[Satellites overhead](apps/satellites/index.qmd) asks where you are so it can
-work out what's in your sky. The sums are done on your own device.
+[Satellites overhead](apps/satellites/index.qmd) and
+[Radio sky](apps/radio-sky/index.qmd) ask where you are so they can work out
+what's in your sky. They share one setting, and the sums are done on your own
+device.
 
 - **What is stored:** the location and settings you choose, in your own
   browser. They aren't sent to me or anyone else
 - **The device location button:** if you press it, your phone or computer may
   ask its own provider, such as Apple, Google or Microsoft, to work out where
   you are, under their privacy policy
-- **To remove it:** press "Forget my location" on the page, or clear this
+- **To remove it:** press "Forget my location" on either page, or clear this
   site's data in your browser
 
 ## Comments

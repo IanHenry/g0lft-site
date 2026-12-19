@@ -1,0 +1,139 @@
+---
+title: "Radio sky"
+pagetitle: "Radio sky: what you can hear from space tonight"
+description: "The Sun, Jupiter, meteors and the Milky Way's hydrogen: what's above you now, and what you'd need to hear it."
+page-layout: full
+include-in-header:
+  text: |
+    <link rel="stylesheet" href="/apps/radio-sky/css/style.css?v=1">
+---
+
+```{=html}
+<h1>Radio sky <span class="beta-badge">beta</span></h1>
+<p class="app-lead">What you could hear from space tonight, and what you'd need to hear it. The glow on the map is hydrogen in the Milky Way. Pick something to see when it's up, or point a dish at the sky.</p>
+<div id="rs">
+<noscript><p>This page needs JavaScript to work out what's in your sky.</p></noscript>
+
+<details id="rs-place">
+  <summary id="rs-where-now">Set your location</summary>
+  <form id="rs-form">
+    <label><span>Latitude, longitude or locator</span><input id="rs-where" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51.51, -0.13 or IO91WM"></label>
+    <label><span>Height, metres</span><input id="rs-hgt" inputmode="numeric" value="20" autocomplete="off"></label>
+    <button type="submit" class="go">Use this</button>
+    <button type="button" id="rs-device">Use this device's location</button>
+    <button type="button" id="rs-forget" hidden>Forget my location</button>
+  </form>
+  <p id="rs-bad" role="alert"></p>
+  <p class="fine">Your location stays in this browser, and is shared with <a href="/apps/satellites/">Satellites overhead</a> so you only set it once. It isn't sent to me or anyone else. If you use the button, your device may ask Apple, Google or Microsoft to work out where it is.</p>
+</details>
+
+<div class="bar">
+  <div class="kinds" role="group" aria-label="What to look at"><button type="button" data-pick="milky">Milky Way</button><button type="button" data-pick="sun">Sun</button><button type="button" data-pick="jupiter">Jupiter</button><button type="button" data-pick="casa">Cas A</button><button type="button" data-pick="cyga">Cyg A</button><button type="button" data-pick="crab">Crab</button><button type="button" data-pick="moon">Moon</button></div>
+  <div class="seg" role="group" aria-label="Clock"><button type="button" data-tz="utc">UTC</button><button type="button" data-tz="local">Local</button></div>
+  <div class="seg" role="group" aria-label="Colours"><button type="button" data-look-to="dark">Dark</button><button type="button" data-look-to="light">Light</button></div>
+  <span id="rs-clock"></span>
+</div>
+
+<div class="cols">
+  <section aria-labelledby="rs-h1"><h2 id="rs-h1">Your radio sky now</h2>
+    <svg id="rs-sky" viewBox="-272 -272 544 544" role="img" aria-label="Map of your sky. The middle is straight up, the edge is the horizon, and north is at the top. Brighter areas have more hydrogen. The same things are in the table beside it."></svg>
+    <p class="fine">Brighter means more hydrogen. The white dots run along the middle of the Milky Way. The amber ring is what your dish takes in: click anywhere on the map to point it there.</p>
+  </section>
+  <section aria-label="What you picked"><p id="rs-name"></p><p id="rs-state"></p><div id="rs-big"></div>
+    <div id="rs-about" hidden>
+      <p data-about="milky">Cold hydrogen gas all along the Milky Way gives out a faint signal at 1420.4 MHz. A dish of about a metre, a filtered amplifier and an SDR can pick it up. See <a href="#point-a-dish">point a dish</a> below.</p>
+      <p data-about="sun">The easiest thing to hear. A satellite TV dish hears it as a rise in noise. <b>Never look at the Sun to line the dish up.</b> Use the shadow of the dish's arm.</p>
+      <p data-about="jupiter">Jupiter sends storms of radio noise between about 10 and 40 MHz. Listen near 20 MHz at night, with the Sun well down. Storms come and go, so it takes patience.</p>
+      <p data-about="casa">What's left of a star that blew up, about 11,000 light years away. It's one of the two strongest radio sources in the northern sky.</p>
+      <p data-about="cyga">A galaxy about 750 million light years away, and still one of the strongest radio sources in the sky. It's close to the Milky Way on the map, so a small dish can easily mistake one for the other.</p>
+      <p data-about="crab">The remains of a star that people saw explode in the year 1054. It's about half as strong as Cas A at 1.4 GHz.</p>
+      <p data-about="moon">The Moon is warm enough to give a tiny rise on a TV dish at 10 GHz. Amateurs also bounce signals off it.</p>
+    </div>
+    <h2>Next 24 hours</h2>
+    <div id="rs-tablebox"></div>
+  </section>
+</div>
+
+<section class="dish" id="point-a-dish" aria-labelledby="rs-h2"><h2 id="rs-h2">Point a dish at the Milky Way</h2>
+  <p>Set where your dish points. This works out what it would hear from hydrogen now, and through the next day if you leave it still.</p>
+  <div class="aim">
+    <label><span>Direction, °</span><input id="rs-az" inputmode="numeric" autocomplete="off"></label>
+    <label><span>Height, °</span><input id="rs-el" inputmode="numeric" autocomplete="off"></label>
+    <label><span>Dish</span><select id="rs-dish"><option value="0.7">0.7 m</option><option value="1">1 m</option><option value="1.2">1.2 m</option><option value="1.5">1.5 m</option><option value="1.9">1.9 m</option><option value="3">3 m</option></select></label>
+    <button type="button" id="rs-best">Strongest now</button>
+    <button type="button" id="rs-south">Due south, best height</button>
+  </div>
+  <div id="rs-dishsays" aria-live="polite"></div>
+  <div class="charts">
+    <div><h3>The hydrogen line now, modelled</h3><svg id="rs-line" class="chart" viewBox="0 0 640 250" role="img" aria-label="Modelled strength of the hydrogen line against frequency. The strongest frequency is given in the text above."></svg><p class="fine">Received frequency in MHz, allowing for the Earth's own movement.</p></div>
+    <div><h3>If you leave the dish still</h3><svg id="rs-drift" class="chart" viewBox="0 0 640 250" role="img" aria-label="How much hydrogen the dish would see over the next 24 hours. The best times are given in the text above."></svg><p class="fine">How much hydrogen is in view over the next 24 hours, against the most this dish could ever see.</p></div>
+  </div>
+  <p class="fine">How much hydrogen there is comes from a real survey, HI4PI. The shape of the line comes from a simple model of the galaxy, so treat the height as a rough guide: it could be out by half. Hydrogen map: <a href="https://doi.org/10.1051/0004-6361/201629178">HI4PI Collaboration 2016</a>, served by <a href="https://cds.unistra.fr/">CDS, Strasbourg</a>, averaged to 3° squares, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</p>
+</section>
+</div>
+
+<h2 id="things-to-try">Things to try</h2>
+<p>Easiest first. The pictures are modelled, to show what to look for.</p>
+<div class="try">
+<article><img src="meteors.jpg" width="960" height="540" alt="A modelled waterfall, thirty seconds long, with one bright trace lasting several seconds and three short ones" loading="lazy"><div class="in">
+<h3>1. Meteors, on 50.408 MHz</h3>
+<p>The <a href="https://ukmeteorbeacon.org/">UK Meteor Beacon</a>, GB3MBA, points straight up from near Mansfield. When a meteor burns up overhead, its trail bounces the signal back down, and you see a ping. They come day and night, two or three a minute.</p>
+<p><b>You need:</b> any receiver that tunes 6 m, or a cheap SDR dongle. A simple wire dipole will do within about 200 km. Further out, use a small beam aimed at the sky above the beacon. Tune to 50.407 MHz, upper sideband, with the AGC off.</p></div></article>
+<article><img src="sun.jpg" width="960" height="540" alt="A modelled chart of signal strength rising and falling smoothly as the Sun drifts through a dish's beam over about twenty minutes" loading="lazy"><div class="in">
+<h3>2. The Sun, on a satellite dish</h3>
+<p>Point a TV dish just ahead of the Sun and leave it still. As the Sun drifts through, the noise rises and falls, and you've measured the width of your dish's beam. Dishes of 45 to 85 cm see a rise of about 2 to 6 dB.</p>
+<p><b>You need:</b> a small satellite dish, its LNB, and a satellite signal meter or an SDR.</p>
+<p><b>Take care:</b> never look at the Sun, or along the dish towards it. Line up using the shadow of the LNB on the dish. A shiny or wet dish can focus enough heat to damage the LNB, so turn it away when you've finished.</p></div></article>
+<article><img src="jupiter.jpg" width="960" height="540" alt="A modelled waterfall from 18 to 24 MHz showing broad bursts of noise, a second or so long, crossed by thin steady lines from shortwave stations" loading="lazy"><div class="in">
+<h3>3. Jupiter, near 20 MHz</h3>
+<p>Jupiter's storms sound like waves breaking on a beach, or like popcorn. They're more likely when its moon Io is in certain places, and NASA's volunteers publish <a href="https://radiojove.net/predictions/">predictions</a>.</p>
+<p><b>You need:</b> a shortwave receiver, a dipole cut for 20.1 MHz, darkness and a quiet site. The months around its closest approach are best, and the next is in February 2027. <a href="https://radiojove.gsfc.nasa.gov/faq/">Radio JOVE</a> is the place to start.</p></div></article>
+<article><div class="in">
+<h3>4. The Milky Way's hydrogen, on 1420.4 MHz</h3>
+<p>This is how astronomers first traced the galaxy's spiral arms, in the 1950s. Gas coming towards us arrives slightly high in frequency, and gas moving away slightly low. A home station can see that shift.</p>
+<p><b>You need:</b> a dish of about a metre or a horn, an amplifier with a hydrogen filter fitted right at the feed, an SDR, and software that averages for five minutes or more. People have managed it with <a href="https://www.rtl-sdr.com/cheap-and-easy-hydrogen-line-radio-astronomy-with-a-rtl-sdr-wifi-parabolic-grid-dish-lna-and-sdrsharp/">a Wi-Fi dish and an RTL-SDR</a>.</p>
+<p>Nobody is allowed to transmit between 1400 and 1427 MHz, anywhere in the world, so that astronomers can hear it.</p></div></article>
+<article><div class="in">
+<h3>5. Cassiopeia A and Cygnus A</h3>
+<p>Much harder. A single dish of 1.5 to 1.9 m has picked up Cas A as it drifted past. Two dishes several metres apart, with their signals combined, do far better: one amateur in Norway sees over 50 sources that way. I haven't found anyone who has done it from home in the UK.</p></div></article>
+<article><div class="in">
+<h3>6. Moonbounce</h3>
+<p>Amateurs send signals to the Moon and listen for them coming back, two and a half seconds later. Listen on 2 m between 144.100 and 144.150 MHz for digital modes, and on 23 cm from 1296.000 to 1296.025 MHz. You'll need a beam or a dish that can follow the Moon.</p>
+<p>Pulsars can be heard by amateurs too, but they usually need a few square metres of antenna and hours of averaging.</p></div></article>
+</div>
+<script src="/apps/satellites/js/core.js?v=23"></script>
+<script src="/apps/radio-sky/js/hydrogen.js?v=1"></script>
+<script src="/apps/radio-sky/js/sky.js?v=1"></script>
+<script src="/apps/radio-sky/js/app.js?v=3"></script>
+```
+
+## When to listen for meteors
+
+There are meteors every day, but many more when the Earth passes through a comet's
+dust. These are the busiest times, from the [International Meteor
+Organization](https://www.imo.net/files/meteor-shower/cal2027.pdf).
+
+| Shower | Busiest |
+|---|---|
+| Ursids | 22 December 2026 |
+| Quadrantids | 4 January 2027 |
+| Lyrids | 23 April |
+| Eta Aquariids | 6 May |
+| Perseids | 13 August |
+| Orionids | 22 October |
+| Leonids | 18 November |
+| Geminids | 14 December |
+
+## Where to learn more
+
+- The [British Astronomical Association's radio
+  section](https://britastro.org/sections/radio-astronomy) runs talks and helps
+  beginners.
+- The [UK Radio Astronomy Association](https://www.ukraa.com/) is a charity that
+  sells kits.
+- The [Society of Amateur Radio Astronomers](https://www.radio-astronomy.org/) is
+  based in America and has members everywhere.
+
+The positions here are worked out on your own device. I checked them against
+NASA's JPL, and they're within a tenth of a degree. They ignore the bending of
+signals near the horizon.

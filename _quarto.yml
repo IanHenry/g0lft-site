@@ -15,6 +15,9 @@ project:
     - apps/satellites/css
     - apps/satellites/js
     - apps/satellites/data
+    # Radio sky: same arrangement. It also uses apps/satellites/js/core.js.
+    - apps/radio-sky/css
+    - apps/radio-sky/js
     # The tools that go with the RadCom series "How Information Survives
     # Noise", served at g0lft.org/errors as the articles print it. Built in
     # the Error_correction repository by tools/deploy.py and copied in whole:

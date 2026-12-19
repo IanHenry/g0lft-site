@@ -31,7 +31,9 @@ jobs:
           node tools/satellite_data.js apps/satellites/data --keep "$RUNNER_TEMP/live"
 
       - name: Check the satellite calculations
-        run: node tools/satellite_check.js
+        run: |
+          node tools/satellite_check.js
+          node tools/radio_sky_check.js
 
       - name: Render site
         run: quarto render
