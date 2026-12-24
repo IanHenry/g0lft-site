@@ -208,6 +208,12 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <p>I spent a lot of this year on IQ. I wrote about it for RadCom, and I built my own SDR devices, including <a href="../../projects/raspberry-pi-sdr.html">one made from a Raspberry Pi 5</a>, a touchscreen and a cheap USB dongle. It shows you the IQ data and plays you the audio at the same time. An AM carrier traces out a line. An FM signal goes round in a circle. I’d read all of that before, but I understood it much better once I had something on the bench doing it in front of me.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../images/pi-sdr-build.jpg" class="img-fluid figure-img" alt="A Raspberry Pi 5 mounted on the back of a touchscreen, with a USB radio dongle and a round speaker, on a G0LFT desk mat"></p>
+<figcaption>The Raspberry Pi SDR from behind. The speaker plays whatever the screen is showing.</figcaption>
+</figure>
+</div>
 <p>That was the other thing I wrote about last December. Books fall short because so much of radio moves, and I hoped this site could become a place where you see how things behave instead of only reading about them. So this year I built some things that move.</p>
 <p><a href="../../apps/signal-explorer/index.html">Signal Explorer</a> is a radio simulator that runs in your browser. Pick a mode, add some noise and listen to it fall apart. <a href="https://bench.g0lft.org">Bench Test</a> does much the same for circuits: change a component value and the page works everything out again. And in November I put a free <a href="https://course.g0lft.org">licence course</a> online, covering Foundation, Intermediate and Full. It’s fifty sessions, with diagrams you can play with, and it’s close to what I’d have liked in front of me when I was studying.</p>
 <p>The other thing I’ve learned about is using AI on radio signals. I work with data for a living, so I thought I had a head start. I trained a model to tell one mode from another and it was right 99% of the time, on signals I had made myself. On a real receiver it was useless. So I went back and <a href="../../blog-posts/2026-10-14-the-signals-were-real-this-time/2026-10-14-the-signals-were-real-this-time.html">recorded real signals instead</a>. Along the way I found that a mistake in my own code was putting a click into the audio every 43 milliseconds. No accuracy score had told me that. I had to look at what the model was being fed, and listen to it. I probably should have seen that coming, given what I called last year’s post.</p>
