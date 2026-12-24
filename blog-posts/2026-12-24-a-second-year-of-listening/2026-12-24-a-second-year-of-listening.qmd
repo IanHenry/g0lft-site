@@ -25,6 +25,8 @@ In October I did it again, twice, at the RSGB Convention in Milton Keynes. One t
 
 I spent a lot of this year on IQ. I wrote about it for RadCom, and I built my own SDR devices, including [one made from a Raspberry Pi 5](../../projects/raspberry-pi-sdr.qmd), a touchscreen and a cheap USB dongle. It shows you the IQ data and plays you the audio at the same time. An AM carrier traces out a line. An FM signal goes round in a circle. I'd read all of that before, but I understood it much better once I had something on the bench doing it in front of me.
 
+![The Raspberry Pi SDR from behind. The speaker plays whatever the screen is showing.](../../images/pi-sdr-build.jpg){fig-alt="A Raspberry Pi 5 mounted on the back of a touchscreen, with a USB radio dongle and a round speaker, on a G0LFT desk mat"}
+
 That was the other thing I wrote about last December. Books fall short because so much of radio moves, and I hoped this site could become a place where you see how things behave instead of only reading about them. So this year I built some things that move.
 
 [Signal Explorer](../../apps/signal-explorer/index.qmd) is a radio simulator that runs in your browser. Pick a mode, add some noise and listen to it fall apart. [Bench Test](https://bench.g0lft.org) does much the same for circuits: change a component value and the page works everything out again. And in November I put a free [licence course](https://course.g0lft.org) online, covering Foundation, Intermediate and Full. It's fifty sessions, with diagrams you can play with, and it's close to what I'd have liked in front of me when I was studying.
